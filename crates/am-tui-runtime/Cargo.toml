@@ -1,0 +1,19 @@
+[package]
+name = "am-tui-runtime"
+description = "A terminal app runtime: the message loop, effects on workers, layers, focus, keymaps, commands and mouse"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+am-tui-kit = { path = "../am-tui-kit" }
+crossterm.workspace = true
+ratatui.workspace = true
+unicode-width = "0.2"
+
+[dev-dependencies]
+am-tokens = { path = "../am-tokens" }
+
+[lints]
+workspace = true
