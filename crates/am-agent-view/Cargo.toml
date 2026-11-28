@@ -1,0 +1,19 @@
+[package]
+name = "am-agent-view"
+description = "The agent screen of a harness frontend: the transcript of a session's events, the composer and the approval layer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+am-session-proto = { path = "../am-session-proto" }
+am-tui-kit = { path = "../am-tui-kit" }
+am-tui-runtime = { path = "../am-tui-runtime" }
+ratatui.workspace = true
+
+[dev-dependencies]
+am-tokens = { path = "../am-tokens" }
+
+[lints]
+workspace = true

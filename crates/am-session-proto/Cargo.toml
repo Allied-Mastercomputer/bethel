@@ -1,0 +1,17 @@
+[package]
+name = "am-session-proto"
+description = "The session protocol of a harness frontend: inputs, events, the session list and the SessionClient port"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

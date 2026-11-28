@@ -1,0 +1,61 @@
+ › check 023
+
+ ● Running the checks.
+
+ ? Bash nyx check 023
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ╭ Allow this tool call? ───────────────────────────────────────────────╮
+ │ ? Bash nyx check 023                                                 │
+ │ it calls a model                                                     │
+ │                                                                      │
+ │ y allow  n deny                                                      │
+ ╰──────────────────────────────────────────────────────────────────────╯
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ❯ type a message · / commands
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ? waiting for you                                                                                           sonnet-5-5
+--
+ 0 _/-×1 accent/-×1 _/-×1 t1/-×5 _/-×1 t1/-×3 _/-×108
+ 1 _/-×120
+ 2 _/-×1 t1/-×1 _/-×1 t1/-×7 _/-×1 t1/-×3 _/-×1 t1/-×7 _/-×98
+ 3 _/-×120
+ 4 _/-×1 warn/-×1 _/-×1 t1/-b×4 _/-×1 t2/-×3 _/-×1 t2/-×5 _/-×1 t2/-×3 _/-×99
+ 5 _/-×120
+ 6 _/-×120
+ 7 _/-×120
+ 8 _/-×120
+ 9 _/-×120
+10 _/-×120
+11 _/-×120
+12 _/-×120
+13 _/-×120
+14 _/-×120
+15 _/-×120
+16 _/-×120
+17 _/-×120
+18 _/-×120
+19 _/-×120
+20 _/-×1 input_border/float_bg×1 _/float_bg×1 t2/float_bg×5 _/float_bg×1 t2/float_bg×4 _/float_bg×1 t2/float_bg×4 _/float_bg×1 t2/float_bg×5 _/float_bg×1 input_border/float_bg×48 _/-×47
+21 _/-×1 input_border/float_bg×1 _/float_bg×1 gold/float_bg×1 _/float_bg×1 t1/float_bgb×4 _/float_bg×1 t2/float_bg×3 _/float_bg×1 t2/float_bg×5 _/float_bg×1 t2/float_bg×3 _/float_bg×49 input_border/float_bg×1 _/-×47
+22 _/-×1 input_border/float_bg×1 _/float_bg×1 t3/float_bg×2 _/float_bg×1 t3/float_bg×5 _/float_bg×1 t3/float_bg×1 _/float_bg×1 t3/float_bg×5 _/float_bg×53 input_border/float_bg×1 _/-×47
+23 _/-×1 input_border/float_bg×1 _/float_bg×70 input_border/float_bg×1 _/-×47
+24 _/-×1 input_border/float_bg×1 _/float_bg×1 t1/float_bgb×1 _/float_bg×1 t3/float_bg×5 _/float_bg×2 t1/float_bgb×1 _/float_bg×1 t3/float_bg×4 _/float_bg×54 input_border/float_bg×1 _/-×47
+25 _/-×1 input_border/float_bg×72 _/-×47
+26 rule/-×120
+27 _/-×1 accent/-×1 _/-×1 t3/-r×1 t3/-×3 _/-×1 t3/-×1 _/-×1 t3/-×7 _/-×1 t3/-×1 _/-×1 t3/-×1 _/-×1 t3/-×8 _/-×90
+28 rule/-×120
+29 _/-×1 gold/-×1 _/-×1 gold/-×7 _/-×1 gold/-×3 _/-×1 gold/-×3 _/-×91 t3/-×10 _/-×1
