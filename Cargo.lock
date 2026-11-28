@@ -25,7 +25,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "am-agent-view"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "am-session-proto",
  "am-tokens",
@@ -36,15 +36,15 @@ dependencies = [
 
 [[package]]
 name = "am-pets"
-version = "0.1.0"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.1.0#4bb9c641ed8faee125a924ac36f2c8c73b529089"
+version = "0.1.1"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.1.1#b1b709f87fee514bd1d7cba8e01ecf01aa4b50fd"
 dependencies = [
  "am-tokens",
 ]
 
 [[package]]
 name = "am-session-proto"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -53,13 +53,13 @@ dependencies = [
 
 [[package]]
 name = "am-tokens"
-version = "0.1.0"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.1.0#4bb9c641ed8faee125a924ac36f2c8c73b529089"
+version = "0.1.1"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.1.1#b1b709f87fee514bd1d7cba8e01ecf01aa4b50fd"
 
 [[package]]
 name = "am-tui-kit"
-version = "0.1.0"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.1.0#4bb9c641ed8faee125a924ac36f2c8c73b529089"
+version = "0.1.1"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.1.1#b1b709f87fee514bd1d7cba8e01ecf01aa4b50fd"
 dependencies = [
  "am-pets",
  "am-tokens",
@@ -71,7 +71,7 @@ dependencies = [
 
 [[package]]
 name = "am-tui-runtime"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "am-tokens",
  "am-tui-kit",

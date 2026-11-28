@@ -4,15 +4,15 @@ resolver = "2"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Allied-Mastercomputer/bethel"
 publish = false
 
 [workspace.dependencies]
-am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.1.0" }
-am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.1.0" }
+am-tokens = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.1.1" }
+am-tui-kit = { git = "https://github.com/Allied-Mastercomputer/roselle", tag = "v0.1.1" }
 crossterm = "0.29"
 ratatui = "0.30"
 serde = { version = "1", features = ["derive"] }
