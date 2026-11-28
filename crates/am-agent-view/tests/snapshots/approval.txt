@@ -2,7 +2,7 @@
 
  ● Running the checks.
 
- ? Bash nyx check 023
+ ? Bash cargo test
 
 
 
@@ -19,7 +19,7 @@
 
 
  ╭ Allow this tool call? ───────────────────────────────────────────────╮
- │ ? Bash nyx check 023                                                 │
+ │ ? Bash cargo test                                                    │
  │ it calls a model                                                     │
  │                                                                      │
  │ y allow  n deny                                                      │
@@ -33,7 +33,7 @@
  1 _/-×120
  2 _/-×1 t1/-×1 _/-×1 t1/-×7 _/-×1 t1/-×3 _/-×1 t1/-×7 _/-×98
  3 _/-×120
- 4 _/-×1 warn/-×1 _/-×1 t1/-b×4 _/-×1 t2/-×3 _/-×1 t2/-×5 _/-×1 t2/-×3 _/-×99
+ 4 _/-×1 warn/-×1 _/-×1 t1/-b×4 _/-×1 t2/-×5 _/-×1 t2/-×4 _/-×102
  5 _/-×120
  6 _/-×120
  7 _/-×120
@@ -50,7 +50,7 @@
 18 _/-×120
 19 _/-×120
 20 _/-×1 input_border/float_bg×1 _/float_bg×1 t2/float_bg×5 _/float_bg×1 t2/float_bg×4 _/float_bg×1 t2/float_bg×4 _/float_bg×1 t2/float_bg×5 _/float_bg×1 input_border/float_bg×48 _/-×47
-21 _/-×1 input_border/float_bg×1 _/float_bg×1 gold/float_bg×1 _/float_bg×1 t1/float_bgb×4 _/float_bg×1 t2/float_bg×3 _/float_bg×1 t2/float_bg×5 _/float_bg×1 t2/float_bg×3 _/float_bg×49 input_border/float_bg×1 _/-×47
+21 _/-×1 input_border/float_bg×1 _/float_bg×1 gold/float_bg×1 _/float_bg×1 t1/float_bgb×4 _/float_bg×1 t2/float_bg×5 _/float_bg×1 t2/float_bg×4 _/float_bg×52 input_border/float_bg×1 _/-×47
 22 _/-×1 input_border/float_bg×1 _/float_bg×1 t3/float_bg×2 _/float_bg×1 t3/float_bg×5 _/float_bg×1 t3/float_bg×1 _/float_bg×1 t3/float_bg×5 _/float_bg×53 input_border/float_bg×1 _/-×47
 23 _/-×1 input_border/float_bg×1 _/float_bg×70 input_border/float_bg×1 _/-×47
 24 _/-×1 input_border/float_bg×1 _/float_bg×1 t1/float_bgb×1 _/float_bg×1 t3/float_bg×5 _/float_bg×2 t1/float_bgb×1 _/float_bg×1 t3/float_bg×4 _/float_bg×54 input_border/float_bg×1 _/-×47

@@ -175,7 +175,7 @@ mod tests {
     }
 
     fn themes(prefix: &str) -> Vec<String> {
-        ["neutral", "nyx-ink"].iter().filter(|t| t.starts_with(prefix)).map(ToString::to_string).collect()
+        ["neutral", "noir"].iter().filter(|t| t.starts_with(prefix)).map(ToString::to_string).collect()
     }
 
     const SPECS: &[CommandSpec<Act>] = &[
@@ -215,7 +215,7 @@ mod tests {
     fn a_line_resolves_to_its_action() {
         let c = commands();
         assert_eq!(c.resolve(":q"), Ok(Act::Quit));
-        assert_eq!(c.resolve("/theme  nyx-ink "), Ok(Act::Theme("nyx-ink".into())));
+        assert_eq!(c.resolve("/theme  noir "), Ok(Act::Theme("noir".into())));
         assert_eq!(c.resolve("g 12"), Ok(Act::Goto(12)));
         assert_eq!(c.resolve(":"), Err(CommandError::Empty));
         assert_eq!(c.resolve("goto x"), Err(CommandError::Args { name: "goto", usage: "<n>" }));
@@ -230,8 +230,8 @@ mod tests {
         assert_eq!(names, vec!["goto"]);
         assert_eq!(c.complete(":").len(), 3);
         assert!(c.complete(":theme n").is_empty());
-        assert_eq!(c.complete_args(":theme n"), vec!["neutral", "nyx-ink"]);
-        assert_eq!(c.complete_args(":theme nyx"), vec!["nyx-ink"]);
+        assert_eq!(c.complete_args(":theme n"), vec!["neutral", "noir"]);
+        assert_eq!(c.complete_args(":theme no"), vec!["noir"]);
         assert_eq!(c.complete_args(":quit x"), Vec::<String>::new());
     }
 

@@ -1,0 +1,18 @@
+id: no-colour-outside-tokens
+language: rust
+severity: error
+message: a ratatui colour named outside the token conversion
+note: |
+  Colours are design tokens (crates/am-tokens). A widget or screen asks the theme for a role (`t.accent`,
+  `t.caption()`); only the module that converts tokens to ratatui (`theme.rs`) names a `Color` variant.
+files:
+  - crates/*/src/**/*.rs
+ignores:
+  - crates/am-tokens/**
+  - crates/am-tui-kit/src/theme.rs
+rule:
+  any:
+    - kind: scoped_identifier
+      regex: "^(ratatui::style::)?Color::[A-Z]"
+    - kind: scoped_type_identifier
+      regex: "^(ratatui::style::)?Color::[A-Z]"

@@ -141,11 +141,11 @@ fn a_streamed_turn_at_the_three_tiers() {
 fn a_tool_call_waits_on_the_approval_layer() {
     let script = Script::new().turn(vec![
         text("Running the checks."),
-        tool(1, "Bash", "nyx check 023"),
+        tool(1, "Bash", "cargo test"),
         SessionEvent::Approval {
             call: CallId(1),
             name: "Bash".into(),
-            detail: "nyx check 023".into(),
+            detail: "cargo test".into(),
             reason: Some("it calls a model".into()),
         },
         SessionEvent::ToolOutput { call: CallId(1), text: "3 findings".into() },

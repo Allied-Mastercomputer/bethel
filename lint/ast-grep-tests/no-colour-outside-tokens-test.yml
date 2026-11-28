@@ -1,0 +1,15 @@
+id: no-colour-outside-tokens
+valid:
+  - |
+    fn f(t: &Theme) -> Style { Style::new().fg(t.accent) }
+  - |
+    fn g(c: Color) -> Paint { crate::theme::paint(c) }
+  - |
+    fn h() -> tiny_skia::Color { tiny_skia::Color::from_rgba8(1, 2, 3, 4) }
+invalid:
+  - |
+    fn f() -> Style { Style::new().fg(Color::Rgb(1, 2, 3)) }
+  - |
+    fn g(c: Color) -> bool { c == Color::Reset }
+  - |
+    fn h(c: ratatui::style::Color) -> u8 { match c { ratatui::style::Color::Indexed(i) => i, _ => 0 } }
