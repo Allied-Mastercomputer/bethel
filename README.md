@@ -1,26 +1,51 @@
 # bethel
 
-The harness side of Allied-Mastercomputer's terminal harnesses: the app runtime, the protocol an agent session
-speaks and the agent screen, generic over the application. Built on roselle's design crates.
+The harness layer for terminal AI harnesses: the app runtime, the protocol an agent session speaks and the agent
+screen, generic over the application.
 
-| Crate | What |
+bethel is part of [Allied Mastercomputer](https://github.com/Allied-Mastercomputer). It is built on the design crates
+of [roselle](https://github.com/Allied-Mastercomputer/roselle) and
+[ratatui](https://ratatui.rs).
+
+## Crates
+
+| Crate | Purpose |
 |---|---|
-| `am-tui-runtime` | the loop over one message channel, effects on workers, layers, focus, keymaps (chords, profiles, which-key), the command registry, mouse and OSC 52 copy; generic over the app's `Action` |
-| `am-session-proto` | `SessionInput` / `SessionEvent` / `SessionInfo` (serde, versioned), the `SessionClient` port and a scripted fake host |
-| `am-agent-view` | the agent screen: transcript (streamed text, thinking, tool cards, diffs, questions), composer, approval layer |
+| `am-tui-runtime` | The terminal app runtime: one message channel and loop, effects on workers, layers, focus, keymaps (chords, profiles, which-key), the command registry, mouse input and OSC 52 copy. Generic over the application's `Action`. |
+| `am-session-proto` | The session protocol: `SessionInput`, `SessionEvent` and `SessionInfo` (serde, versioned), the `SessionClient` port and a scripted fake host. |
+| `am-agent-view` | The agent screen: the transcript of a session (streamed text, thinking, tool cards, diffs, questions), the composer and the approval layer. |
 
-A harness implements `SessionClient` for its own core and maps its model events into `SessionEvent`; the agent screen
-then works unchanged.
+## How it fits together
+
+A harness implements `SessionClient` for its own core and maps its model events into `SessionEvent`. The agent
+screen then works unchanged, whichever model or backend produces the events. The runtime hosts the screen and anything
+else the application adds.
+
+## Use
+
+The crates are taken by git tag:
+
+```toml
+[dependencies]
+am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.1.3" }
+am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.1.3" }
+am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.1.3" }
+```
 
 ## Develop
 
-`nix develop` for the toolchain and tools (or any Rust stable with clippy and rustfmt), then:
+Run `nix develop` for the toolchain and tools, or use any Rust stable with clippy and rustfmt. The gate is:
 
-- `nix flake check`: the gate (fmt, clippy pedantic `-D warnings`, doc, tests and snapshots, ast-grep rules, taplo,
-  cargo-deny, and a check that no crate names an application).
-- Snapshots: `UPDATE_SNAPSHOTS=1 cargo test` rewrites them; read the diff before committing.
-- roselle comes by git tag (`Cargo.toml`'s `[workspace.dependencies]`); to work on both, point a `[patch]` at a local
-  roselle checkout and drop it before committing.
+```sh
+nix flake check
+```
+
+It runs rustfmt, clippy (pedantic, `-D warnings`), docs, tests and snapshots, the ast-grep rules, taplo and
+cargo-deny, and checks that no crate names an application. New files must be `git add`-ed first, because a flake sees
+tracked files only. `UPDATE_SNAPSHOTS=1 cargo test` rewrites the snapshots; read the diff before committing.
+
+roselle comes by git tag (see `[workspace.dependencies]` in `Cargo.toml`). To work on both repositories, point a
+`[patch]` at a local roselle checkout and drop it before committing.
 
 ## License
 
