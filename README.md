@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/readme/logo.svg" alt="bethel" width="480">
+</p>
+
 # bethel
 
 The harness layer for terminal AI harnesses: the app runtime, the protocol an agent session speaks and the agent
