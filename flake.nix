@@ -1,8 +1,8 @@
 {
-  # bethel: the TUI runtime, the session protocol and the agent screen. A standalone Cargo workspace (crates/): `nix develop` gives its toolchain and tools,
+  # bethel: the TUI runtime, the session protocol, the API wire and the agent screen. A standalone Cargo workspace (crates/): `nix develop` gives its toolchain and tools,
   # `nix flake check` is its gate: fmt, clippy (pedantic, -D warnings), doc, tests, ast-grep rules, taplo,
   # cargo-deny and the names check.
-  description = "bethel: the TUI runtime, the session protocol and the agent screen";
+  description = "bethel: the TUI runtime, the session protocol, the API wire and the agent screen";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
