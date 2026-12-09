@@ -58,9 +58,11 @@ dependencies = [
 name = "am-session-proto"
 version = "0.1.5"
 dependencies = [
+ "schemars",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+ "ts-rs",
 ]
 
 [[package]]

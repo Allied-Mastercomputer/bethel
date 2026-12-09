@@ -2,7 +2,8 @@
 //! session broadcasts to every attached client ([`SessionEvent`]), what the session list holds ([`SessionInfo`]),
 //! and the one port a frontend reaches sessions through ([`SessionClient`]). The types are the protocol: serde
 //! enums, `#[non_exhaustive]`, with [`PROTOCOL`] in the attach handshake, so a transport serialises them and no
-//! second wire model exists. No IO, no terminal; [`fake`] is a scripted host for tests.
+//! second wire model exists. No IO, no terminal; [`fake`] is a scripted host for tests. With the `schema` and `ts`
+//! features, every wire type also derives a JSON Schema (`schemars`) and a TypeScript declaration (`ts-rs`).
 
 mod client;
 mod event;
