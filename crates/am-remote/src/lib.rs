@@ -3,9 +3,11 @@
 //! one type per method and per stream ([`Method`], [`Stream`]) with their examples ([`Examples`], [`Scripts`]),
 //! and the [`Catalog`] that lists them and derives the published documents: the `OpenAPI` document of the unary
 //! methods, the JSON Schemas and the fixtures. With the `ts` feature, [`ts`] writes the TypeScript bindings too.
-//! The application names its methods and types; this crate names none.
+//! [`common`] holds the types every namespace shares (request ids, moments, paging). The application names its
+//! methods and types; this crate names none.
 
 mod catalog;
+pub mod common;
 mod envelope;
 mod error;
 mod example;
@@ -15,6 +17,7 @@ mod mux;
 pub mod ts;
 
 pub use catalog::{ApiInfo, Catalog, FixtureError, JsonSchemas, MethodInfo, StreamInfo};
+pub use common::{Accepted, Cursor, Page, PageRequest, RequestId, Timestamp};
 pub use envelope::{Outcome, Reply, Request, RpcId};
 pub use error::{ErrorCode, WireError};
 pub use example::{Ending, Example, Examples, MethodFixture, Script, Scripts, Sequenced, StreamFixture};

@@ -3,7 +3,8 @@
 #![allow(clippy::unwrap_used, reason = "tests")]
 
 use am_remote::{
-    Down, Ending, ErrorCode, Kind, Outcome, Reply, Request, Risk, RpcId, Script, Seq, StreamId, Up, WireError,
+    Accepted, Cursor, Down, Ending, ErrorCode, Kind, Outcome, Page, PageRequest, Reply, Request, RequestId, Risk,
+    RpcId, Script, Seq, StreamId, Up, WireError,
 };
 use serde::{de::DeserializeOwned, Serialize};
 use serde_json::{json, Value};
@@ -87,4 +88,13 @@ fn a_script_numbers_its_items_from_one() {
         })
     );
     assert_eq!(Seq::FIRST.next(), Seq(2));
+}
+
+#[test]
+fn pages_leave_out_what_they_lack() {
+    wire(&PageRequest::default(), &json!({}));
+    wire(&PageRequest { cursor: Some(Cursor("c2".into())), limit: Some(20) }, &json!({"cursor": "c2", "limit": 20}));
+    wire(&Page { items: vec![1, 2], next: None }, &json!({"items": [1, 2]}));
+    wire(&Page { items: vec![3], next: Some(Cursor("c3".into())) }, &json!({"items": [3], "next": "c3"}));
+    wire(&Accepted { request_id: RequestId("q1".into()) }, &json!({"request_id": "q1"}));
 }
