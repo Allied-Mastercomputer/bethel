@@ -18,6 +18,7 @@ let
       ../taplo.toml
       ../rust-toolchain.toml
       ../crates
+      ../web
     ];
   };
   cargoDeps = rustPlatform.importCargoLock { lockFile = ../Cargo.lock; allowBuiltinFetchGit = true; };
@@ -66,6 +67,22 @@ in
     touch $out
   '';
 
+  # the TypeScript wire client (web/remote): its type check (test/compile.ts checks the generic typing) and its tests,
+  # with no package manager: Node strips the types itself
+  web-remote = pkgs.runCommand "${name}-check-web-remote"
+    {
+      nativeBuildInputs = [ pkgs.typescript pkgs.nodejs_24 ];
+      src = lib.fileset.toSource {
+        inherit root;
+        fileset = ../web/remote;
+      };
+    } ''
+    cd $src/web/remote
+    tsc --noEmit -p .
+    node --test test/*.test.ts
+    touch $out
+  '';
+
   taplo = pkgs.runCommand "${name}-check-taplo" { nativeBuildInputs = [ pkgs.taplo ]; } ''
     cd ${src}
     taplo fmt --check
@@ -74,7 +91,7 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi
