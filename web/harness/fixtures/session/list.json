@@ -1,0 +1,308 @@
+{
+  "examples": [
+    {
+      "args": {
+        "limit": 1
+      },
+      "name": "first-page",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "info": {
+                "id": "s1",
+                "model": "strong",
+                "state": "idle",
+                "title": "Plan volume two"
+              },
+              "pinned": true,
+              "settings": {
+                "effort": "high",
+                "mode": "plan",
+                "model": "strong"
+              },
+              "unread": false,
+              "updated": "2026-12-08T21:40:00+07:00",
+              "usage": {
+                "cost_micros": 61000,
+                "tokens": {
+                  "cache_read": 21000,
+                  "cache_write": 0,
+                  "input": 42000,
+                  "output": 3100
+                }
+              },
+              "waiting": null,
+              "workspace": "rain-city"
+            }
+          ],
+          "next": "p2"
+        }
+      }
+    },
+    {
+      "args": {
+        "cursor": "p2",
+        "limit": 1
+      },
+      "name": "last-page",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "info": {
+                "id": "s2",
+                "model": "fast",
+                "state": "waiting",
+                "title": "Draft chapter 12"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": "medium",
+                "mode": "ask",
+                "model": "fast"
+              },
+              "unread": false,
+              "updated": "2026-12-09T19:02:00+07:00",
+              "usage": {
+                "cost_micros": 21000,
+                "tokens": {
+                  "cache_read": 9200,
+                  "cache_write": 0,
+                  "input": 18400,
+                  "output": 960
+                }
+              },
+              "waiting": "approval",
+              "workspace": "rain-city"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {},
+      "name": "everything",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "info": {
+                "id": "s1",
+                "model": "strong",
+                "state": "idle",
+                "title": "Plan volume two"
+              },
+              "pinned": true,
+              "settings": {
+                "effort": "high",
+                "mode": "plan",
+                "model": "strong"
+              },
+              "unread": false,
+              "updated": "2026-12-08T21:40:00+07:00",
+              "usage": {
+                "cost_micros": 61000,
+                "tokens": {
+                  "cache_read": 21000,
+                  "cache_write": 0,
+                  "input": 42000,
+                  "output": 3100
+                }
+              },
+              "waiting": null,
+              "workspace": "rain-city"
+            },
+            {
+              "info": {
+                "id": "s2",
+                "model": "fast",
+                "state": "waiting",
+                "title": "Draft chapter 12"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": "medium",
+                "mode": "ask",
+                "model": "fast"
+              },
+              "unread": false,
+              "updated": "2026-12-09T19:02:00+07:00",
+              "usage": {
+                "cost_micros": 21000,
+                "tokens": {
+                  "cache_read": 9200,
+                  "cache_write": 0,
+                  "input": 18400,
+                  "output": 960
+                }
+              },
+              "waiting": "approval",
+              "workspace": "rain-city"
+            },
+            {
+              "info": {
+                "id": "s5",
+                "model": "strong",
+                "state": "idle",
+                "title": "Review chapter 11"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": "medium",
+                "mode": "auto",
+                "model": "strong"
+              },
+              "unread": true,
+              "updated": "2026-12-09T18:31:12+07:00",
+              "usage": {
+                "cost_micros": 38000,
+                "tokens": {
+                  "cache_read": 13650,
+                  "cache_write": 0,
+                  "input": 27300,
+                  "output": 1450
+                }
+              },
+              "waiting": null,
+              "workspace": "rain-city"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "query": "chapter 12"
+      },
+      "name": "search",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "info": {
+                "id": "s2",
+                "model": "fast",
+                "state": "waiting",
+                "title": "Draft chapter 12"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": "medium",
+                "mode": "ask",
+                "model": "fast"
+              },
+              "unread": false,
+              "updated": "2026-12-09T19:02:00+07:00",
+              "usage": {
+                "cost_micros": 21000,
+                "tokens": {
+                  "cache_read": 9200,
+                  "cache_write": 0,
+                  "input": 18400,
+                  "output": 960
+                }
+              },
+              "waiting": "approval",
+              "workspace": "rain-city"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "workspace": "rain-city"
+      },
+      "name": "one-workspace",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "info": {
+                "id": "s1",
+                "model": "strong",
+                "state": "idle",
+                "title": "Plan volume two"
+              },
+              "pinned": true,
+              "settings": {
+                "effort": "high",
+                "mode": "plan",
+                "model": "strong"
+              },
+              "unread": false,
+              "updated": "2026-12-08T21:40:00+07:00",
+              "usage": {
+                "cost_micros": 61000,
+                "tokens": {
+                  "cache_read": 21000,
+                  "cache_write": 0,
+                  "input": 42000,
+                  "output": 3100
+                }
+              },
+              "waiting": null,
+              "workspace": "rain-city"
+            },
+            {
+              "info": {
+                "id": "s2",
+                "model": "fast",
+                "state": "waiting",
+                "title": "Draft chapter 12"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": "medium",
+                "mode": "ask",
+                "model": "fast"
+              },
+              "unread": false,
+              "updated": "2026-12-09T19:02:00+07:00",
+              "usage": {
+                "cost_micros": 21000,
+                "tokens": {
+                  "cache_read": 9200,
+                  "cache_write": 0,
+                  "input": 18400,
+                  "output": 960
+                }
+              },
+              "waiting": "approval",
+              "workspace": "rain-city"
+            },
+            {
+              "info": {
+                "id": "s5",
+                "model": "strong",
+                "state": "idle",
+                "title": "Review chapter 11"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": "medium",
+                "mode": "auto",
+                "model": "strong"
+              },
+              "unread": true,
+              "updated": "2026-12-09T18:31:12+07:00",
+              "usage": {
+                "cost_micros": 38000,
+                "tokens": {
+                  "cache_read": 13650,
+                  "cache_write": 0,
+                  "input": 27300,
+                  "output": 1450
+                }
+              },
+              "waiting": null,
+              "workspace": "rain-city"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "method": "session/list"
+}

@@ -83,6 +83,35 @@ in
     touch $out
   '';
 
+  # the harness web parts (web/harness): their type check and tests against the versions in the package's lockfile.
+  # The pnpm store is a fixed-output derivation over the lockfile alone; after a dependency change, set its hash to
+  # "" and take the one the failed build prints.
+  web-harness = pkgs.stdenv.mkDerivation (finalAttrs: {
+    pname = "${name}-check-web-harness";
+    version = "0";
+    src = lib.fileset.toSource {
+      inherit root;
+      fileset = ../web/harness;
+    };
+    pnpmRoot = "web/harness";
+    pnpmDeps = pkgs.fetchPnpmDeps {
+      inherit (finalAttrs) pname version;
+      src = lib.fileset.toSource {
+        root = ../web/harness;
+        fileset = lib.fileset.unions [ ../web/harness/package.json ../web/harness/pnpm-lock.yaml ];
+      };
+      fetcherVersion = 5;
+      hash = "sha256-CXBZK5HkQrljM7DuBZlZXWhCVwm/tme9jjqJWBCqXqM=";
+    };
+    nativeBuildInputs = [ pkgs.nodejs pkgs.pnpm pkgs.pnpmConfigHook ];
+    buildPhase = ''
+      runHook preBuild
+      pnpm --dir web/harness run check
+      runHook postBuild
+    '';
+    installPhase = "touch $out";
+  });
+
   taplo = pkgs.runCommand "${name}-check-taplo" { nativeBuildInputs = [ pkgs.taplo ]; } ''
     cd ${src}
     taplo fmt --check

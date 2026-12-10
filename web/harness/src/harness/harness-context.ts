@@ -1,0 +1,57 @@
+import type { LucideIcon } from "lucide-react";
+import { createContext, useContext, type ReactNode } from "react";
+import type { PlainMessageKey } from "../i18n/messages";
+import type { PaletteAction } from "../lib/palette-action";
+import type { SessionRowMenuItem } from "../sessions/components/session-tree/row-menu-items";
+import type { WorkRef } from "../wire";
+
+/** One entry of the main navigation. */
+export interface NavItem {
+  readonly to: string;
+  readonly label: PlainMessageKey;
+  readonly icon: LucideIcon;
+  readonly end?: boolean;
+  /** Below the session tree with the footer entries (settings) instead of with the main ones. */
+  readonly footer?: boolean;
+  /** How many things wait behind the entry (a badge); a hook, called on every render of the sidebar. */
+  readonly useCount?: () => number;
+}
+
+/** A workspace sessions work in, as the session list names it. */
+export interface Workspace {
+  readonly id: string;
+  readonly name: string;
+}
+
+/**
+ * What the app gives the harness: its navigation, brand and header items, its workspaces, what the composer's `@`
+ * offers, the extra palette actions, the session rows' menu and the messages of its error codes.
+ */
+export interface HarnessConfig {
+  readonly nav: readonly NavItem[];
+  /** The app's wordmark, at the top of the sidebar and in the narrow header. */
+  readonly brand: ReactNode;
+  /** Controls the header shows before the panel toggle (notifications, display settings). */
+  readonly headerItems?: ReactNode;
+  /** The workspaces sessions can work in, in the order the lists show them; a hook. */
+  readonly useWorkspaces: () => readonly Workspace[];
+  /** The units of a workspace (or of every one) whose name holds `query`, for `@` in the composer; a hook. */
+  readonly useMentions?: (workspace: string | null, query: string | null) => readonly WorkRef[];
+  /** The palette's actions beyond the pages and the sessions'; hooks, called in order on every render. */
+  readonly paletteActions?: readonly (() => readonly PaletteAction[])[];
+  /** The menu of a session row: the harness's own items (`sessionRowMenu`) with the app's, in slot order. */
+  readonly sessionRowMenu: readonly SessionRowMenuItem[];
+  /** The message of each of the app's own error codes. */
+  readonly errorMessages?: Readonly<Record<string, PlainMessageKey>>;
+}
+
+export const HarnessContext = createContext<HarnessConfig | null>(null);
+
+/** The app's harness configuration; only inside a `HarnessProvider`. */
+export function useHarness(): HarnessConfig {
+  const value = useContext(HarnessContext);
+  if (!value) {
+    throw new Error("useHarness needs a HarnessProvider above it.");
+  }
+  return value;
+}

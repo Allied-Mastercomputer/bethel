@@ -1,0 +1,64 @@
+import { useEffect, useRef } from "react";
+
+/** A key with its modifiers; `mod` is Cmd on Apple systems and Ctrl elsewhere. */
+export interface Binding {
+  readonly key: string;
+  readonly mod?: boolean;
+  readonly shift?: boolean;
+}
+
+/** Every app-wide key, in one table, so the palette and the settings can show them. */
+export const keybindings = {
+  palette: { key: "k", mod: true },
+  newSession: { key: "o", mod: true, shift: true },
+  notifications: { key: "n", mod: true, shift: true },
+  toggleSidebar: { key: "b", mod: true },
+  togglePanel: { key: "j", mod: true },
+} as const satisfies Record<string, Binding>;
+
+export type KeybindingName = keyof typeof keybindings;
+
+const isApple = () => /Mac|iPhone|iPad/.test(navigator.userAgent);
+
+/** Whether a key event is the binding. */
+export function matches(binding: Binding, event: KeyboardEvent): boolean {
+  const mod = isApple() ? event.metaKey : event.ctrlKey;
+  return (
+    event.key.toLowerCase() === binding.key &&
+    mod === (binding.mod ?? false) &&
+    event.shiftKey === (binding.shift ?? false) &&
+    !event.altKey
+  );
+}
+
+/** The binding as the reader's keyboard labels it: ⌘K, or Ctrl+K. */
+export function formatBinding(binding: Binding): string {
+  const apple = isApple();
+  const parts = [
+    binding.mod ? (apple ? "⌘" : "Ctrl+") : "",
+    binding.shift ? (apple ? "⇧" : "Shift+") : "",
+    binding.key.toUpperCase(),
+  ];
+  return parts.join("");
+}
+
+/** Runs `handler` when the named key is pressed anywhere in the page. */
+export function useHotkey(name: KeybindingName, handler: () => void): void {
+  const latest = useRef(handler);
+  useEffect(() => {
+    latest.current = handler;
+  });
+  useEffect(() => {
+    const binding = keybindings[name];
+    const onKey = (event: KeyboardEvent) => {
+      if (matches(binding, event)) {
+        event.preventDefault();
+        latest.current();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [name]);
+}

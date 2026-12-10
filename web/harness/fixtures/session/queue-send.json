@@ -1,0 +1,32 @@
+{
+  "examples": [
+    {
+      "args": {
+        "id": 1,
+        "request_id": "r-queue-send",
+        "session": "s2"
+      },
+      "name": "sent",
+      "result": {
+        "ok": {
+          "request_id": "r-queue-send"
+        }
+      }
+    },
+    {
+      "args": {
+        "id": 9,
+        "request_id": "r-queue-send",
+        "session": "s2"
+      },
+      "name": "gone",
+      "result": {
+        "error": {
+          "code": "queue/not-found",
+          "message": "no queued prompt 9 in s2"
+        }
+      }
+    }
+  ],
+  "method": "session/queue-send"
+}

@@ -1,0 +1,35 @@
+import type { sessions as en } from "../en/sessions";
+
+/** The Vietnamese messages of the session list and a session's page. */
+export const sessions = {
+  "sessions.new.description": "Một phiên làm việc trên không gian đã chọn, hoặc không gắn với không gian nào.",
+  "sessions.new": "Phiên mới",
+  "sessions.new.title": "Phiên mới",
+  "sessions.new.action": "Mở",
+  "sessions.search": "Tìm phiên",
+  "sessions.book": "Không gian làm việc",
+  "sessions.everyBook": "Mọi không gian",
+  "sessions.group.pinned": "Đã ghim",
+  "sessions.group.library": "Thư viện",
+  "sessions.pinned": "Đã ghim",
+  "sessions.waiting.approval": "Chờ duyệt",
+  "sessions.waiting.question": "Có câu hỏi",
+  "sessions.actions": "Thao tác với {title}",
+  "sessions.rename": "Đổi tên",
+  "sessions.rename.title": "Đổi tên phiên",
+  "sessions.rename.description": "Tên hiện trong danh sách.",
+  "sessions.rename.action": "Đổi tên",
+  "sessions.pin": "Ghim",
+  "sessions.unpin": "Bỏ ghim",
+  "sessions.fork": "Tách nhánh",
+  "sessions.fork.title": "Tách nhánh phiên",
+  "sessions.fork.description":
+    "Một phiên mới bắt đầu từ cuộc trò chuyện của phiên này; phiên này giữ nguyên.",
+  "sessions.fork.action": "Tách nhánh",
+  "sessions.fork.initial": "{title} (nhánh)",
+  "sessions.delete": "Xoá",
+  "sessions.delete.title": "Xoá phiên này?",
+  "sessions.delete.description": "Cuộc trò chuyện bị xoá hẳn. Các tệp agent đã sửa vẫn giữ nguyên.",
+  "sessions.delete.action": "Xoá",
+  "sessions.titleField": "Tên",
+} as const satisfies Record<keyof typeof en, string>;

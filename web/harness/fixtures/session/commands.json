@@ -1,0 +1,35 @@
+{
+  "examples": [
+    {
+      "args": {
+        "session": "s2"
+      },
+      "name": "commands",
+      "result": {
+        "ok": [
+          {
+            "args": "<from>-<to>",
+            "name": "focus",
+            "summary": "Point the agent at chapters"
+          },
+          {
+            "args": "<text>",
+            "name": "idea",
+            "summary": "Hand the studio an idea"
+          },
+          {
+            "args": "<from>-<to>",
+            "name": "review",
+            "summary": "Review chapters"
+          },
+          {
+            "args": null,
+            "name": "clear",
+            "summary": "Start the conversation over"
+          }
+        ]
+      }
+    }
+  ],
+  "method": "session/commands"
+}

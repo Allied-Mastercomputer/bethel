@@ -1,0 +1,30 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-delete",
+        "session": "s1"
+      },
+      "name": "deleted",
+      "result": {
+        "ok": {
+          "request_id": "r-delete"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-delete",
+        "session": "s9"
+      },
+      "name": "unknown-session",
+      "result": {
+        "error": {
+          "code": "session/not-found",
+          "message": "no session named s9"
+        }
+      }
+    }
+  ],
+  "method": "session/delete"
+}

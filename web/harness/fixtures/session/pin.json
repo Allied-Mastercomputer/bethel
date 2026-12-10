@@ -1,0 +1,18 @@
+{
+  "examples": [
+    {
+      "args": {
+        "pinned": true,
+        "request_id": "r-pin",
+        "session": "s2"
+      },
+      "name": "pinned",
+      "result": {
+        "ok": {
+          "request_id": "r-pin"
+        }
+      }
+    }
+  ],
+  "method": "session/pin"
+}

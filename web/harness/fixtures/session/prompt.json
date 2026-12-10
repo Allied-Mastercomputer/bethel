@@ -1,0 +1,76 @@
+{
+  "examples": [
+    {
+      "args": {
+        "attachments": [],
+        "request_id": "r-prompt",
+        "session": "s2",
+        "text": "第十二章的开头再紧凑一些。",
+        "when": "steer"
+      },
+      "name": "steer",
+      "result": {
+        "ok": {
+          "request_id": "r-prompt"
+        }
+      }
+    },
+    {
+      "args": {
+        "attachments": [],
+        "request_id": "r-prompt",
+        "session": "s2",
+        "text": "第十二章的开头再紧凑一些。",
+        "when": "queue"
+      },
+      "name": "queue",
+      "result": {
+        "ok": {
+          "request_id": "r-prompt"
+        }
+      }
+    },
+    {
+      "args": {
+        "attachments": [
+          {
+            "type": "unit",
+            "unit": {
+              "key": "12",
+              "kind": "chapter",
+              "label": "第十二章 雨夜",
+              "workspace": "rain-city"
+            }
+          }
+        ],
+        "request_id": "r-prompt",
+        "session": "s1",
+        "text": "第十二章的开头再紧凑一些。",
+        "when": "steer"
+      },
+      "name": "with-a-chapter",
+      "result": {
+        "ok": {
+          "request_id": "r-prompt"
+        }
+      }
+    },
+    {
+      "args": {
+        "attachments": [],
+        "request_id": "r-prompt",
+        "session": "s9",
+        "text": "第十二章的开头再紧凑一些。",
+        "when": "steer"
+      },
+      "name": "unknown-session",
+      "result": {
+        "error": {
+          "code": "session/not-found",
+          "message": "no session named s9"
+        }
+      }
+    }
+  ],
+  "method": "session/prompt"
+}

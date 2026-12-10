@@ -1,0 +1,19 @@
+{
+  "examples": [
+    {
+      "args": {
+        "question": 4,
+        "request_id": "r-answer",
+        "session": "s2",
+        "text": "继续隐去"
+      },
+      "name": "accepted",
+      "result": {
+        "ok": {
+          "request_id": "r-answer"
+        }
+      }
+    }
+  ],
+  "method": "session/answer"
+}

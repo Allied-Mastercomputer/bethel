@@ -1,0 +1,100 @@
+import type { SessionRow } from "../../../wire";
+import { MoreHorizontalIcon, PinIcon } from "lucide-react";
+import { Link } from "react-router";
+import { useI18n } from "../../../i18n/i18n-context";
+import { cn } from "@allied/ui/cn";
+import { IconButton } from "@allied/ui/icon-button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@allied/ui/dropdown-menu";
+import type { RowMenuContext, SessionRowMenuItem } from "./row-menu-items";
+import { rowStatus, type RowStatus } from "./watermark";
+
+const dots: Readonly<Record<RowStatus, string>> = {
+  waiting: "bg-status-waiting-fg",
+  running: "bg-status-running-fg animate-pulse motion-reduce:animate-none",
+  unread: "bg-primary",
+};
+
+/** One session in the tree: a link with its status dot and pin, and its menu (shown on hover or focus where hover exists). */
+export function TreeRow({
+  row,
+  open,
+  menu,
+  context,
+  onNavigate,
+}: {
+  readonly row: SessionRow;
+  readonly open: boolean;
+  readonly menu: readonly SessionRowMenuItem[];
+  readonly context: RowMenuContext;
+  readonly onNavigate?: (() => void) | undefined;
+}) {
+  const { t } = useI18n();
+  const status = rowStatus(row);
+  const title = row.info.title.trim() === "" ? t("tree.untitled") : row.info.title;
+  return (
+    <li
+      className={cn(
+        "group flex items-center gap-1 rounded-control pr-1",
+        open
+          ? "bg-surface-active text-foreground"
+          : "[@media(hover:hover)]:hover:bg-sidebar-accent",
+      )}
+    >
+      <Link
+        to={`/sessions/${row.info.id}`}
+        aria-current={open ? "page" : undefined}
+        onClick={onNavigate}
+        className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-control pl-7 text-label outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        <span className="truncate">{title}</span>
+        {row.pinned && (
+          <PinIcon
+            className="size-3 shrink-0 text-muted-foreground"
+            aria-label={t("sessions.pinned")}
+          />
+        )}
+        {status !== null && (
+          <span
+            role="img"
+            aria-label={t(`tree.status.${status}`)}
+            className={cn("ml-auto size-2 shrink-0 rounded-full", dots[status])}
+          />
+        )}
+      </Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <IconButton
+            label={t("sessions.actions", { title })}
+            className="size-7 data-[state=open]:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
+          >
+            <MoreHorizontalIcon aria-hidden />
+          </IconButton>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          {menu.map((item) => {
+            const Icon = item.icon(row);
+            return [
+              item.separated && <DropdownMenuSeparator key={`${item.id}-separator`} />,
+              <DropdownMenuItem
+                key={item.id}
+                variant={item.destructive ? "destructive" : "default"}
+                onSelect={() => {
+                  item.select(row, context);
+                }}
+              >
+                <Icon aria-hidden />
+                {item.label(row, t)}
+              </DropdownMenuItem>,
+            ];
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </li>
+  );
+}

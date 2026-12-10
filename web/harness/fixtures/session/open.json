@@ -1,0 +1,42 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-open",
+        "title": "Review the outline",
+        "workspace": "rain-city"
+      },
+      "name": "opened",
+      "result": {
+        "ok": {
+          "info": {
+            "id": "s3",
+            "model": null,
+            "state": "idle",
+            "title": "Review the outline"
+          },
+          "pinned": false,
+          "settings": {
+            "effort": null,
+            "mode": null,
+            "model": null
+          },
+          "unread": false,
+          "updated": "2026-12-09T19:10:00+07:00",
+          "usage": {
+            "cost_micros": null,
+            "tokens": {
+              "cache_read": 0,
+              "cache_write": 0,
+              "input": 0,
+              "output": 0
+            }
+          },
+          "waiting": null,
+          "workspace": "rain-city"
+        }
+      }
+    }
+  ],
+  "method": "session/open"
+}

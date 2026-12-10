@@ -1,0 +1,573 @@
+{
+  "scripts": [
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "events": [
+              {
+                "at": "2026-12-09T19:00:00+07:00",
+                "event": {
+                  "text": "第十二章的开头再紧凑一些。",
+                  "type": "prompt"
+                }
+              },
+              {
+                "at": "2026-12-09T19:00:07+07:00",
+                "event": {
+                  "state": "running",
+                  "type": "state"
+                }
+              }
+            ],
+            "queue": [],
+            "row": {
+              "info": {
+                "id": "s2",
+                "model": "fast",
+                "state": "waiting",
+                "title": "Draft chapter 12"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": "medium",
+                "mode": "ask",
+                "model": "fast"
+              },
+              "unread": false,
+              "updated": "2026-12-09T19:02:00+07:00",
+              "usage": {
+                "cost_micros": 21000,
+                "tokens": {
+                  "cache_read": 9200,
+                  "cache_write": 0,
+                  "input": 18400,
+                  "output": 960
+                }
+              },
+              "waiting": "approval",
+              "workspace": "rain-city"
+            },
+            "type": "snapshot"
+          }
+        },
+        {
+          "seq": 2,
+          "value": {
+            "at": "2026-12-09T19:00:14+07:00",
+            "event": {
+              "text": "开头两段回忆拖慢节奏，可以直接从雨夜进入。",
+              "type": "thinking"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 3,
+          "value": {
+            "at": "2026-12-09T19:00:21+07:00",
+            "event": {
+              "call": 1,
+              "detail": "12",
+              "name": "chapter",
+              "type": "tool_call"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 4,
+          "value": {
+            "items": [
+              {
+                "attachments": [],
+                "id": 1,
+                "text": "然后把第十三章的开头也看一下。"
+              }
+            ],
+            "type": "queue"
+          }
+        },
+        {
+          "seq": 5,
+          "value": {
+            "at": "2026-12-09T19:00:28+07:00",
+            "event": {
+              "call": 1,
+              "text": "第十二章 雨夜\n那一年的雨，和今夜一样大。",
+              "type": "tool_output"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 6,
+          "value": {
+            "at": "2026-12-09T19:00:35+07:00",
+            "event": {
+              "call": 1,
+              "outcome": "ok",
+              "text": "",
+              "type": "tool_done"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 7,
+          "value": {
+            "at": "2026-12-09T19:00:42+07:00",
+            "event": {
+              "level": "info",
+              "text": "The model was busy; retried after 2 s.",
+              "type": "notice"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 8,
+          "value": {
+            "at": "2026-12-09T19:00:49+07:00",
+            "event": {
+              "text": "开头删去两段回忆，直接从雨夜进入。改动如下：",
+              "type": "text"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 9,
+          "value": {
+            "at": "2026-12-09T19:00:56+07:00",
+            "event": {
+              "call": 2,
+              "lines": [
+                {
+                  "change": "removed",
+                  "new": null,
+                  "old": 3,
+                  "text": "那一年的雨，和今夜一样大。"
+                },
+                {
+                  "change": "added",
+                  "new": 3,
+                  "old": null,
+                  "text": "雨夜，城门未关。"
+                },
+                {
+                  "change": "context",
+                  "new": 4,
+                  "old": 4,
+                  "text": "他收起伞，抬头看了一眼城楼。"
+                }
+              ],
+              "path": "chapters/0012.md",
+              "type": "diff"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 10,
+          "value": {
+            "at": "2026-12-09T19:01:03+07:00",
+            "event": {
+              "id": 4,
+              "options": [
+                "点明",
+                "继续隐去"
+              ],
+              "text": "师父的名字要在这一章点明吗？",
+              "type": "question"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 11,
+          "value": {
+            "at": "2026-12-09T19:01:10+07:00",
+            "event": {
+              "id": 4,
+              "text": "继续隐去",
+              "type": "answered"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 12,
+          "value": {
+            "at": "2026-12-09T19:01:17+07:00",
+            "event": {
+              "call": 2,
+              "detail": "chapters/0012.md: 3 lines",
+              "name": "change",
+              "reason": "writes a chapter",
+              "type": "approval"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 13,
+          "value": {
+            "at": "2026-12-09T19:01:24+07:00",
+            "event": {
+              "state": "waiting",
+              "type": "state"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 14,
+          "value": {
+            "at": "2026-12-09T19:01:31+07:00",
+            "event": {
+              "cost_micros": 21000,
+              "model": "fast",
+              "tokens": {
+                "cache_read": 12266,
+                "cache_write": 0,
+                "input": 18400,
+                "output": 960
+              },
+              "type": "usage"
+            },
+            "type": "event"
+          }
+        }
+      ],
+      "name": "live",
+      "params": {
+        "session": "s2"
+      }
+    },
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "events": [
+              {
+                "at": "2026-12-09T21:38:00+07:00",
+                "event": {
+                  "text": "第二卷按三段来排，先给我看分卷大纲。",
+                  "type": "prompt"
+                }
+              },
+              {
+                "at": "2026-12-09T21:38:07+07:00",
+                "event": {
+                  "text": "先读第一卷的结尾和现有设定，再按三段排。",
+                  "type": "thinking"
+                }
+              },
+              {
+                "at": "2026-12-09T21:38:14+07:00",
+                "event": {
+                  "call": 1,
+                  "detail": "volume 1",
+                  "name": "outline",
+                  "type": "tool_call"
+                }
+              },
+              {
+                "at": "2026-12-09T21:38:21+07:00",
+                "event": {
+                  "call": 1,
+                  "outcome": "ok",
+                  "text": "12 chapters",
+                  "type": "tool_done"
+                }
+              },
+              {
+                "at": "2026-12-09T21:38:28+07:00",
+                "event": {
+                  "text": "## 第二卷：雨城\n\n1. **入城**（13–20章）：主角初到雨城。\n2. **暗涌**（21–30章）：师父旧案浮出。\n3. **破局**（31–40章）：夜雨决战。",
+                  "type": "text"
+                }
+              },
+              {
+                "at": "2026-12-09T21:38:35+07:00",
+                "event": {
+                  "cost_micros": 61000,
+                  "model": "strong",
+                  "tokens": {
+                    "cache_read": 28000,
+                    "cache_write": 0,
+                    "input": 42000,
+                    "output": 3100
+                  },
+                  "type": "usage"
+                }
+              },
+              {
+                "at": "2026-12-09T21:38:42+07:00",
+                "event": {
+                  "outcome": {
+                    "outcome": "done"
+                  },
+                  "type": "turn_end"
+                }
+              }
+            ],
+            "queue": [],
+            "row": {
+              "info": {
+                "id": "s1",
+                "model": "strong",
+                "state": "idle",
+                "title": "Plan volume two"
+              },
+              "pinned": true,
+              "settings": {
+                "effort": "high",
+                "mode": "plan",
+                "model": "strong"
+              },
+              "unread": false,
+              "updated": "2026-12-08T21:40:00+07:00",
+              "usage": {
+                "cost_micros": 61000,
+                "tokens": {
+                  "cache_read": 21000,
+                  "cache_write": 0,
+                  "input": 42000,
+                  "output": 3100
+                }
+              },
+              "waiting": null,
+              "workspace": "rain-city"
+            },
+            "type": "snapshot"
+          }
+        }
+      ],
+      "name": "idle",
+      "params": {
+        "session": "s1"
+      }
+    },
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "events": [
+              {
+                "at": "2026-12-09T18:29:00+07:00",
+                "event": {
+                  "text": "审一下第十一章，人物称呼和时间线有没有问题。",
+                  "type": "prompt"
+                }
+              },
+              {
+                "at": "2026-12-09T18:29:07+07:00",
+                "event": {
+                  "state": "running",
+                  "type": "state"
+                }
+              },
+              {
+                "at": "2026-12-09T18:29:14+07:00",
+                "event": {
+                  "text": "先读第十一章，再对照名字表和时间线。",
+                  "type": "thinking"
+                }
+              },
+              {
+                "at": "2026-12-09T18:29:21+07:00",
+                "event": {
+                  "call": 1,
+                  "detail": "11",
+                  "name": "chapter",
+                  "type": "tool_call"
+                }
+              },
+              {
+                "at": "2026-12-09T18:29:28+07:00",
+                "event": {
+                  "call": 1,
+                  "outcome": "ok",
+                  "text": "3 412 characters",
+                  "type": "tool_done"
+                }
+              },
+              {
+                "at": "2026-12-09T18:29:35+07:00",
+                "event": {
+                  "call": 2,
+                  "detail": "rain-city",
+                  "name": "names",
+                  "type": "tool_call"
+                }
+              },
+              {
+                "at": "2026-12-09T18:29:42+07:00",
+                "event": {
+                  "call": 2,
+                  "outcome": "ok",
+                  "text": "48 names",
+                  "type": "tool_done"
+                }
+              },
+              {
+                "at": "2026-12-09T18:29:49+07:00",
+                "event": {
+                  "call": 3,
+                  "detail": "师父",
+                  "name": "search",
+                  "type": "tool_call"
+                }
+              },
+              {
+                "at": "2026-12-09T18:29:56+07:00",
+                "event": {
+                  "call": 3,
+                  "outcome": "ok",
+                  "text": "7 hits",
+                  "type": "tool_done"
+                }
+              },
+              {
+                "at": "2026-12-09T18:30:03+07:00",
+                "event": {
+                  "text": "称呼统一，没有发现问题。接着核对时间线。",
+                  "type": "text"
+                }
+              },
+              {
+                "at": "2026-12-09T18:30:10+07:00",
+                "event": {
+                  "call": 4,
+                  "detail": "chapters 9–11",
+                  "name": "timeline",
+                  "type": "tool_call"
+                }
+              },
+              {
+                "at": "2026-12-09T18:30:17+07:00",
+                "event": {
+                  "call": 4,
+                  "outcome": "ok",
+                  "text": "3 days",
+                  "type": "tool_done"
+                }
+              },
+              {
+                "at": "2026-12-09T18:30:24+07:00",
+                "event": {
+                  "call": 5,
+                  "detail": "11",
+                  "name": "review",
+                  "type": "tool_call"
+                }
+              },
+              {
+                "at": "2026-12-09T18:30:31+07:00",
+                "event": {
+                  "call": 5,
+                  "outcome": "failed",
+                  "text": "the review model timed out",
+                  "type": "tool_done"
+                }
+              },
+              {
+                "at": "2026-12-09T18:30:38+07:00",
+                "event": {
+                  "cost_micros": 38000,
+                  "model": "strong",
+                  "tokens": {
+                    "cache_read": 18200,
+                    "cache_write": 0,
+                    "input": 27300,
+                    "output": 1450
+                  },
+                  "type": "usage"
+                }
+              },
+              {
+                "at": "2026-12-09T18:30:45+07:00",
+                "event": {
+                  "outcome": {
+                    "outcome": "failed",
+                    "reason": "the review model timed out"
+                  },
+                  "type": "turn_end"
+                }
+              },
+              {
+                "at": "2026-12-09T18:30:52+07:00",
+                "event": {
+                  "state": "idle",
+                  "type": "state"
+                }
+              }
+            ],
+            "queue": [],
+            "row": {
+              "info": {
+                "id": "s5",
+                "model": "strong",
+                "state": "idle",
+                "title": "Review chapter 11"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": "medium",
+                "mode": "auto",
+                "model": "strong"
+              },
+              "unread": true,
+              "updated": "2026-12-09T18:31:12+07:00",
+              "usage": {
+                "cost_micros": 38000,
+                "tokens": {
+                  "cache_read": 13650,
+                  "cache_write": 0,
+                  "input": 27300,
+                  "output": 1450
+                }
+              },
+              "waiting": null,
+              "workspace": "rain-city"
+            },
+            "type": "snapshot"
+          }
+        }
+      ],
+      "name": "failed",
+      "params": {
+        "session": "s5"
+      }
+    },
+    {
+      "ending": {
+        "error": {
+          "code": "session/not-found",
+          "message": "no session named s9"
+        },
+        "type": "error"
+      },
+      "items": [],
+      "name": "unknown-session",
+      "params": {
+        "session": "s9"
+      }
+    }
+  ],
+  "stream": "session/follow"
+}

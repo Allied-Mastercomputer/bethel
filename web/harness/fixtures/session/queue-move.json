@@ -1,0 +1,32 @@
+{
+  "examples": [
+    {
+      "args": {
+        "before": 2,
+        "id": 1,
+        "request_id": "r-queue-move",
+        "session": "s2"
+      },
+      "name": "before-another",
+      "result": {
+        "ok": {
+          "request_id": "r-queue-move"
+        }
+      }
+    },
+    {
+      "args": {
+        "id": 1,
+        "request_id": "r-queue-move",
+        "session": "s2"
+      },
+      "name": "to-the-end",
+      "result": {
+        "ok": {
+          "request_id": "r-queue-move"
+        }
+      }
+    }
+  ],
+  "method": "session/queue-move"
+}

@@ -1,0 +1,17 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-cancel",
+        "session": "s2"
+      },
+      "name": "cancelled",
+      "result": {
+        "ok": {
+          "request_id": "r-cancel"
+        }
+      }
+    }
+  ],
+  "method": "session/cancel"
+}

@@ -1,0 +1,24 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-configure",
+        "session": "s2",
+        "settings": {
+          "effort": "high",
+          "mode": "ask",
+          "model": "strong"
+        }
+      },
+      "name": "configured",
+      "result": {
+        "ok": {
+          "effort": "high",
+          "mode": "ask",
+          "model": "strong"
+        }
+      }
+    }
+  ],
+  "method": "session/configure"
+}

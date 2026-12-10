@@ -1,0 +1,42 @@
+{
+  "examples": [
+    {
+      "args": {
+        "session": "s2"
+      },
+      "name": "every-choice",
+      "result": {
+        "ok": {
+          "efforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "models": [
+            {
+              "backend": "api",
+              "name": "strong",
+              "summary": "Planning and review"
+            },
+            {
+              "backend": "api",
+              "name": "fast",
+              "summary": "Drafting and small edits"
+            },
+            {
+              "backend": "relay",
+              "name": "local",
+              "summary": "Offline drafts"
+            }
+          ],
+          "modes": [
+            "ask",
+            "plan",
+            "auto"
+          ]
+        }
+      }
+    }
+  ],
+  "method": "session/choices"
+}

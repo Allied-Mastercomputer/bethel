@@ -1,0 +1,30 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-retry",
+        "session": "s1"
+      },
+      "name": "retried",
+      "result": {
+        "ok": {
+          "request_id": "r-retry"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-retry",
+        "session": "s9"
+      },
+      "name": "unknown-session",
+      "result": {
+        "error": {
+          "code": "session/not-found",
+          "message": "no session named s9"
+        }
+      }
+    }
+  ],
+  "method": "session/retry"
+}

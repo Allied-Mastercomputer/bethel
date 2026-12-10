@@ -1,0 +1,50 @@
+{
+  "examples": [
+    {
+      "args": {
+        "allow": true,
+        "call": 2,
+        "request_id": "r-approve",
+        "scope": "once",
+        "session": "s2"
+      },
+      "name": "allowed",
+      "result": {
+        "ok": {
+          "request_id": "r-approve"
+        }
+      }
+    },
+    {
+      "args": {
+        "allow": true,
+        "call": 2,
+        "request_id": "r-approve",
+        "scope": "always",
+        "session": "s2"
+      },
+      "name": "always",
+      "result": {
+        "ok": {
+          "request_id": "r-approve"
+        }
+      }
+    },
+    {
+      "args": {
+        "allow": false,
+        "call": 2,
+        "request_id": "r-approve",
+        "scope": "once",
+        "session": "s2"
+      },
+      "name": "denied",
+      "result": {
+        "ok": {
+          "request_id": "r-approve"
+        }
+      }
+    }
+  ],
+  "method": "session/approve"
+}

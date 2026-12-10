@@ -1,0 +1,156 @@
+import { cva } from "class-variance-authority";
+import { PanelLeftCloseIcon, PanelLeftOpenIcon, PlusIcon } from "lucide-react";
+import { useId, type ReactNode } from "react";
+import { NavLink, useMatch, useNavigate } from "react-router";
+import { useI18n } from "../i18n/i18n-context";
+import { cn } from "@allied/ui/cn";
+import { Button } from "@allied/ui/button";
+import { IconButton } from "@allied/ui/icon-button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@allied/ui/tooltip";
+import type { SidebarMode } from "./layout-store";
+import { useHarness, type NavItem } from "../harness/harness-context";
+
+const linkVariants = cva(
+  "relative flex h-(--spacing-control-height) items-center gap-3 rounded-control text-label transition-colors ease-fade outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0",
+  {
+    variants: {
+      active: {
+        true: "bg-surface-active text-foreground",
+        false:
+          "text-text-secondary [@media(hover:hover)]:hover:bg-sidebar-accent [@media(hover:hover)]:hover:text-sidebar-accent-foreground",
+      },
+      rail: { true: "justify-center px-0", false: "px-(--spacing-padding-y)" },
+    },
+  },
+);
+
+const noCount = () => 0;
+
+function NavEntry({
+  item,
+  rail,
+  onNavigate,
+}: {
+  readonly item: NavItem;
+  readonly rail: boolean;
+  readonly onNavigate?: (() => void) | undefined;
+}) {
+  const { t } = useI18n();
+  const count = (item.useCount ?? noCount)();
+  const describedBy = useId();
+  const label = t(item.label);
+  const Icon = item.icon;
+  const active = useMatch({ path: item.to, end: item.end ?? false }) !== null;
+  const link = (
+    <NavLink
+      to={item.to}
+      end={item.end ?? false}
+      onClick={onNavigate}
+      aria-describedby={count > 0 ? describedBy : undefined}
+      className={linkVariants({ active, rail })}
+    >
+      <Icon aria-hidden />
+      {rail ? <span className="sr-only">{label}</span> : label}
+      {count > 0 && (
+        <span
+          aria-hidden
+          className={cn(
+            "rounded-full bg-primary px-1.5 text-caption text-primary-foreground tabular-nums",
+            rail ? "absolute top-0.5 right-1 min-w-4 text-center" : "ml-auto",
+          )}
+        >
+          {count}
+        </span>
+      )}
+      {count > 0 && (
+        <span id={describedBy} hidden>
+          {t("sidebar.waiting", { count })}
+        </span>
+      )}
+    </NavLink>
+  );
+  if (!rail) {
+    return link;
+  }
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{link}</TooltipTrigger>
+      <TooltipContent side="right">{label}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+/**
+ * The sidebar: the wordmark and the collapse control, New session, the main entries with their counts, the session
+ * tree (`tree`), and the footer entries (settings) at the bottom. On the rail only icons show, each with a tooltip.
+ */
+export function Sidebar({
+  mode,
+  tree,
+  onNavigate,
+  onToggle,
+}: {
+  readonly mode: SidebarMode;
+  readonly tree?: ReactNode;
+  /** Runs after a link is followed (the drawer closes). */
+  readonly onNavigate?: () => void;
+  /** The collapse control; absent in the drawer. */
+  readonly onToggle?: () => void;
+}) {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  const rail = mode === "rail";
+  const { nav, brand } = useHarness();
+  const main = nav.filter((item) => item.footer !== true);
+  const footer = nav.filter((item) => item.footer === true);
+  const newSession = () => {
+    onNavigate?.();
+    void navigate("/?new=1");
+  };
+
+  return (
+    <div className={cn("flex h-full min-h-0 flex-col gap-4", rail ? "items-stretch px-2" : "px-3")}>
+      <div className={cn("flex h-12 shrink-0 items-center gap-2", rail && "justify-center")}>
+        {!rail && brand}
+        {onToggle && (
+          <IconButton
+            label={rail ? t("sidebar.expand") : t("sidebar.collapse")}
+            className={cn(!rail && "ml-auto")}
+            onClick={onToggle}
+          >
+            {rail ? <PanelLeftOpenIcon aria-hidden /> : <PanelLeftCloseIcon aria-hidden />}
+          </IconButton>
+        )}
+      </div>
+      {rail ? (
+        <IconButton
+          label={t("sidebar.newSession")}
+          variant="outline"
+          className="self-center"
+          onClick={newSession}
+        >
+          <PlusIcon aria-hidden />
+        </IconButton>
+      ) : (
+        <Button variant="outline" className="justify-start" onClick={newSession}>
+          <PlusIcon aria-hidden />
+          {t("sidebar.newSession")}
+        </Button>
+      )}
+      <nav aria-label={t("nav.label")} className="flex flex-col gap-1">
+        {main.map((item) => (
+          <NavEntry key={item.to} item={item} rail={rail} onNavigate={onNavigate} />
+        ))}
+      </nav>
+      <div className="min-h-0 flex-1 overflow-y-auto">{!rail && tree}</div>
+      <nav
+        aria-label={t("sidebar.footer")}
+        className="flex shrink-0 flex-col gap-1 border-t pt-2 pb-3"
+      >
+        {footer.map((item) => (
+          <NavEntry key={item.to} item={item} rail={rail} onNavigate={onNavigate} />
+        ))}
+      </nav>
+    </div>
+  );
+}

@@ -1,0 +1,18 @@
+{
+  "examples": [
+    {
+      "args": {
+        "id": 1,
+        "request_id": "r-queue-remove",
+        "session": "s2"
+      },
+      "name": "removed",
+      "result": {
+        "ok": {
+          "request_id": "r-queue-remove"
+        }
+      }
+    }
+  ],
+  "method": "session/queue-remove"
+}

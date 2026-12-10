@@ -1,0 +1,53 @@
+import { cn } from "@allied/ui/cn";
+
+/** One completion: what is inserted, and the line under it. */
+export interface Suggestion {
+  readonly key: string;
+  readonly label: string;
+  readonly detail: string;
+}
+
+/** The completions above the composer; the composer moves the selection with the keyboard. */
+export function SuggestionList({
+  id,
+  label,
+  items,
+  selected,
+  onPick,
+}: {
+  readonly id: string;
+  readonly label: string;
+  readonly items: readonly Suggestion[];
+  readonly selected: number;
+  readonly onPick: (index: number) => void;
+}) {
+  return (
+    <div
+      id={id}
+      role="listbox"
+      aria-label={label}
+      className="max-h-60 overflow-y-auto rounded-overlay border bg-popover p-1 shadow-popover"
+    >
+      {items.map((item, index) => (
+        <div
+          key={item.key}
+          id={`${id}-${String(index)}`}
+          role="option"
+          tabIndex={-1}
+          aria-selected={index === selected}
+          className={cn(
+            "flex cursor-default flex-col rounded-control px-2 py-1.5",
+            index === selected && "bg-accent text-accent-foreground",
+          )}
+          onMouseDown={(event) => {
+            event.preventDefault();
+            onPick(index);
+          }}
+        >
+          <span className="text-body">{item.label}</span>
+          <span className="text-caption text-muted-foreground">{item.detail}</span>
+        </div>
+      ))}
+    </div>
+  );
+}

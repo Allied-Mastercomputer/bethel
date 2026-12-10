@@ -1,0 +1,32 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-rename",
+        "session": "s2",
+        "title": "Tighten chapter 12"
+      },
+      "name": "renamed",
+      "result": {
+        "ok": {
+          "request_id": "r-rename"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-rename",
+        "session": "s9",
+        "title": "Tighten chapter 12"
+      },
+      "name": "unknown-session",
+      "result": {
+        "error": {
+          "code": "session/not-found",
+          "message": "no session named s9"
+        }
+      }
+    }
+  ],
+  "method": "session/rename"
+}

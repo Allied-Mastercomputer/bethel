@@ -1,0 +1,33 @@
+import type { core as en } from "../en/core";
+
+/** The Vietnamese messages of the shell, the errors and the screens' common words. */
+export const core = {
+  "nav.label": "Chính",
+  "nav.open": "Mở điều hướng",
+  "overlay.close": "Đóng",
+  "sessions.title": "Phiên",
+  "sessions.description": "Các phiên agent trên máy này.",
+  "session.title": "Phiên",
+  "session.description": "Phiên {id}.",
+  "connection.connecting": "Đang kết nối",
+  "connection.open": "Đã kết nối",
+  "connection.reconnecting": "Đang kết nối lại",
+  "connection.closed": "Mất kết nối",
+  "apiError.transport": "Không kết nối được tới máy chủ.",
+  "apiError.requestInvalid": "Máy chủ từ chối yêu cầu.",
+  "apiError.methodUnknown": "Máy chủ không biết thao tác này.",
+  "apiError.methodUnavailable": "Máy chủ này chưa có thao tác này.",
+  "apiError.protocolMismatch": "Ứng dụng và máy chủ dùng hai phiên bản giao thức khác nhau.",
+  "apiError.internal": "Máy chủ gặp lỗi.",
+  "apiError.sessionNotFound": "Phiên này không tồn tại.",
+  "sessions.empty": "Chưa có phiên nào.",
+  "session.state.idle": "Rảnh",
+  "session.state.running": "Đang chạy",
+  "session.state.waiting": "Đang chờ",
+  "session.state.ended": "Đã kết thúc",
+  "apiError.sessionBusy": "Phiên đang chạy một lượt; hãy chờ lượt kết thúc hoặc huỷ nó.",
+  "apiError.queueNotFound": "Lời nhắn này đã đến agent rồi.",
+  "confirm.cancel": "Huỷ",
+  "list.separator": " · ",
+  "list.more": "Xem thêm",
+} as const satisfies Record<keyof typeof en, string>;

@@ -1,0 +1,74 @@
+{
+  "examples": [
+    {
+      "args": {
+        "session": "s1"
+      },
+      "name": "one-turn",
+      "result": {
+        "ok": {
+          "context": {
+            "limit": 200000,
+            "used": 45100
+          },
+          "total": {
+            "cost_micros": 61000,
+            "tokens": {
+              "cache_read": 21000,
+              "cache_write": 0,
+              "input": 42000,
+              "output": 3100
+            }
+          },
+          "turns": [
+            {
+              "cost_micros": 61000,
+              "model": "strong",
+              "seq": 6,
+              "tokens": {
+                "cache_read": 28000,
+                "cache_write": 0,
+                "input": 42000,
+                "output": 3100
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "session": "s2"
+      },
+      "name": "drafting",
+      "result": {
+        "ok": {
+          "context": null,
+          "total": {
+            "cost_micros": 21000,
+            "tokens": {
+              "cache_read": 9200,
+              "cache_write": 0,
+              "input": 18400,
+              "output": 960
+            }
+          },
+          "turns": []
+        }
+      }
+    },
+    {
+      "args": {
+        "session": "s9"
+      },
+      "name": "unknown-session",
+      "result": {
+        "error": {
+          "code": "session/not-found",
+          "message": "no session named s9"
+        }
+      }
+    }
+  ],
+  "method": "session/usage"
+}

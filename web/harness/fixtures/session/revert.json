@@ -1,0 +1,32 @@
+{
+  "examples": [
+    {
+      "args": {
+        "at": 1,
+        "request_id": "r-revert",
+        "session": "s1"
+      },
+      "name": "reverted",
+      "result": {
+        "ok": {
+          "request_id": "r-revert"
+        }
+      }
+    },
+    {
+      "args": {
+        "at": 1,
+        "request_id": "r-revert",
+        "session": "s2"
+      },
+      "name": "busy",
+      "result": {
+        "error": {
+          "code": "session/busy",
+          "message": "session s2 is in a turn"
+        }
+      }
+    }
+  ],
+  "method": "session/revert"
+}

@@ -1,0 +1,45 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-mark",
+        "session": "s5",
+        "unread": false
+      },
+      "name": "read",
+      "result": {
+        "ok": {
+          "request_id": "r-mark"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-mark",
+        "session": "s1",
+        "unread": true
+      },
+      "name": "unread",
+      "result": {
+        "ok": {
+          "request_id": "r-mark"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-mark",
+        "session": "s9",
+        "unread": false
+      },
+      "name": "unknown-session",
+      "result": {
+        "error": {
+          "code": "session/not-found",
+          "message": "no session named s9"
+        }
+      }
+    }
+  ],
+  "method": "session/mark"
+}

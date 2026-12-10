@@ -1,0 +1,43 @@
+{
+  "examples": [
+    {
+      "args": {
+        "at": 1,
+        "request_id": "r-fork",
+        "session": "s2",
+        "title": "Draft chapter 12 (fork)"
+      },
+      "name": "forked",
+      "result": {
+        "ok": {
+          "info": {
+            "id": "s4",
+            "model": null,
+            "state": "idle",
+            "title": "Draft chapter 12 (fork)"
+          },
+          "pinned": false,
+          "settings": {
+            "effort": null,
+            "mode": null,
+            "model": null
+          },
+          "unread": false,
+          "updated": "2026-12-09T19:10:00+07:00",
+          "usage": {
+            "cost_micros": null,
+            "tokens": {
+              "cache_read": 0,
+              "cache_write": 0,
+              "input": 0,
+              "output": 0
+            }
+          },
+          "waiting": null,
+          "workspace": "rain-city"
+        }
+      }
+    }
+  ],
+  "method": "session/fork"
+}
