@@ -1,10 +1,11 @@
-# bethel: the TUI runtime, the session protocol, the API wire and its router, the session contract and the agent screen
+# bethel: the TUI runtime, the session protocol, the API wire and its router, its blocking client, the session contract
+# and the agent screen
 [workspace]
 resolver = "2"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.7.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Allied-Mastercomputer/bethel"
