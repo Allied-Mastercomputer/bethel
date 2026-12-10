@@ -1,6 +1,6 @@
 [package]
 name = "am-remote"
-description = "The wire of a harness API: the call envelope, wire errors, stream frames, typed methods and their catalog"
+description = "The wire of a harness API: the call envelope, wire errors, stream frames, typed methods, their catalog and a host router"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -17,6 +17,8 @@ impl ErrorCode {
     pub const REQUEST_INVALID: ErrorCode = ErrorCode::from_static("request/invalid");
     /// No method or stream has the name the client asked for.
     pub const METHOD_UNKNOWN: ErrorCode = ErrorCode::from_static("method/unknown");
+    /// The method or stream is part of the API, but this host does not serve it yet.
+    pub const METHOD_UNAVAILABLE: ErrorCode = ErrorCode::from_static("method/unavailable");
     /// The client and the host speak different versions of the protocol.
     pub const PROTOCOL_MISMATCH: ErrorCode = ErrorCode::from_static("protocol/mismatch");
     /// The host failed in a way the client cannot fix.

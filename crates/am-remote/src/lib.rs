@@ -3,7 +3,7 @@
 //! one type per method and per stream ([`Method`], [`Stream`]) with their examples ([`Examples`], [`Scripts`]),
 //! and the [`Catalog`] that lists them and derives the published documents: the `OpenAPI` document of the unary
 //! methods, the JSON Schemas and the fixtures. With the `ts` feature, [`ts`] writes the TypeScript bindings too.
-//! [`common`] holds the types every namespace shares (request ids, moments, paging). The application names its
+//! [`host`] dispatches calls and streams by name to the application's handlers. [`common`] holds the types every namespace shares (request ids, moments, paging). The application names its
 //! methods and types; this crate names none.
 
 mod catalog;
@@ -11,6 +11,7 @@ pub mod common;
 mod envelope;
 mod error;
 mod example;
+pub mod host;
 mod method;
 mod mux;
 #[cfg(feature = "ts")]
