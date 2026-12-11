@@ -25,7 +25,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "am-agent-view"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "am-session-proto",
  "am-tokens",
@@ -36,8 +36,8 @@ dependencies = [
 
 [[package]]
 name = "am-pets"
-version = "0.2.1"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.2.1#cd124f3282aff9ecf49ca27fc5dd0d390dc8f037"
+version = "0.5.1"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.5.1#d79cd0edc148e90de964ed4c83eda3c696b34d40"
 dependencies = [
  "am-tokens",
  "aseprite-loader",
@@ -45,7 +45,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "schemars",
  "serde",
@@ -56,7 +56,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote-client"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -70,7 +70,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-api"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "am-remote",
  "am-session-proto",
@@ -82,7 +82,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-proto"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "schemars",
  "serde",
@@ -93,13 +93,13 @@ dependencies = [
 
 [[package]]
 name = "am-tokens"
-version = "0.2.1"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.2.1#cd124f3282aff9ecf49ca27fc5dd0d390dc8f037"
+version = "0.5.1"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.5.1#d79cd0edc148e90de964ed4c83eda3c696b34d40"
 
 [[package]]
 name = "am-tui-kit"
-version = "0.2.1"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.2.1#cd124f3282aff9ecf49ca27fc5dd0d390dc8f037"
+version = "0.5.1"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.5.1#d79cd0edc148e90de964ed4c83eda3c696b34d40"
 dependencies = [
  "am-pets",
  "am-tokens",
@@ -111,7 +111,7 @@ dependencies = [
 
 [[package]]
 name = "am-tui-runtime"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "am-tokens",
  "am-tui-kit",
