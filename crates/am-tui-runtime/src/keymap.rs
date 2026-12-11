@@ -236,8 +236,17 @@ impl<A: Clone> Keymap<A> {
                 continue;
             }
             let group = b.chord.len() > n + 1;
-            let label =
-                if group { groups.iter().find(|(g, _)| *g == b.chord[..=n]).map_or("…", |(_, l)| l) } else { b.help };
+            let label = if group {
+                groups.iter().find(|(g, _)| *g == b.chord[..=n]).map_or_else(
+                    || {
+                        let t = am_tui_kit::theme::theme();
+                        t.glyph(t.glyphs.ellipsis)
+                    },
+                    |(_, l)| l,
+                )
+            } else {
+                b.help
+            };
             out.push(Hint { key, label, group });
         }
         out

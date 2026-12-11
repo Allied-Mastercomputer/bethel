@@ -297,7 +297,7 @@ impl AgentView {
         if cost > 0 {
             right.push(format!("${}.{:02}", cost / 1_000_000, cost % 1_000_000 / 10_000));
         }
-        let text = right.join(" · ");
+        let text = right.join(&format!(" {} ", t.glyph(t.glyphs.separator_dot)));
         let w = width(&text) as u16;
         put_right(buf, row.right(), row.y, w, vec![Span::styled(text, t.caption())]);
     }
@@ -384,9 +384,12 @@ impl AgentView {
         let lead = |s: &str, style: Style| [Span::styled(s.to_string(), style)];
         let pad = [Span::raw("  ")];
         match e {
-            Entry::Prompt(text) => {
-                flow(&[Span::styled(text.clone(), t.body())], wide + 2, &lead("› ", t.hue(t.accent)), &pad)
-            }
+            Entry::Prompt(text) => flow(
+                &[Span::styled(text.clone(), t.body())],
+                wide + 2,
+                &lead(&format!("{} ", t.glyph(t.glyphs.chevron)), t.hue(t.accent)),
+                &pad,
+            ),
             Entry::Reply(text) => {
                 let mut out = markdown(t, text, w.saturating_sub(2));
                 for (i, line) in out.iter_mut().enumerate() {
@@ -402,10 +405,19 @@ impl AgentView {
             Entry::Thinking(text) => {
                 let style = t.caption().add_modifier(Modifier::ITALIC);
                 if self.show_thinking {
-                    flow(&[Span::styled(text.trim().to_string(), style)], wide + 2, &lead("✻ ", style), &pad)
+                    flow(
+                        &[Span::styled(text.trim().to_string(), style)],
+                        wide + 2,
+                        &lead(&format!("{} ", t.glyph(t.glyphs.thinking)), style),
+                        &pad,
+                    )
                 } else {
                     let n = text.trim().lines().count();
-                    vec![Line::from(vec![Span::styled(format!("✻ {} · {n} {}", words.thinking, words.lines), style)])]
+                    let (mark, sep) = (t.glyph(t.glyphs.thinking), t.glyph(t.glyphs.separator_dot));
+                    vec![Line::from(vec![Span::styled(
+                        format!("{mark} {} {sep} {n} {}", words.thinking, words.lines),
+                        style,
+                    )])]
                 }
             }
             Entry::Diff { path, lines } => diff(t, path, lines, w, Self::max_output(cx.tier) * 3, &words.lines),
@@ -517,7 +529,10 @@ fn diff(
         out.push(line);
     }
     if hidden > 0 {
-        out.push(Line::from(vec![Span::styled(format!("    … {hidden} {lines}"), t.caption())]));
+        out.push(Line::from(vec![Span::styled(
+            format!("    {} {hidden} {lines}", t.glyph(t.glyphs.ellipsis)),
+            t.caption(),
+        )]));
     }
     out
 }
