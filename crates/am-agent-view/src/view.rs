@@ -244,7 +244,7 @@ impl AgentView {
             _ => &self.texts.placeholder,
         };
         let input = InputBox {
-            prompt: "❯",
+            prompt: t.glyph(t.glyphs.prompt),
             text: self.composer.text(),
             cursor: self.composer.cursor(),
             placeholder,
@@ -256,7 +256,13 @@ impl AgentView {
         let foot = input_h + 3;
         let body = Rect { height: area.height - foot, ..inner };
         let rule = |y: u16, buf: &mut Buffer| {
-            put(buf, area.x, y, area.width, vec![Span::styled("─".repeat(area.width as usize), t.hue(t.rule))]);
+            put(
+                buf,
+                area.x,
+                y,
+                area.width,
+                vec![Span::styled(t.glyph(t.glyphs.rule).repeat(area.width as usize), t.hue(t.rule))],
+            );
         };
         rule(body.bottom(), buf);
         let cursor = input.draw(t, Rect { y: body.bottom() + 1, height: input_h, ..inner }, buf);
@@ -275,8 +281,8 @@ impl AgentView {
         let (icon, word, hue) = match self.state {
             Some(SessionState::Running) => (spinner(cx.tick * 33, true), &words.working, t.run),
             Some(SessionState::Waiting) => ("?", &words.waiting, t.gold),
-            Some(SessionState::Ended) => ("·", &words.ended, t.t3),
-            _ => ("○", &words.idle, t.t3),
+            Some(SessionState::Ended) => (t.glyph(t.glyphs.separator_dot), &words.ended, t.t3),
+            _ => (t.glyph(t.glyphs.status_waiting), &words.idle, t.t3),
         };
         put(buf, row.x, row.y, row.width, vec![Span::styled(format!("{icon} {word}"), t.hue(hue))]);
         let mut right = Vec::new();
@@ -384,7 +390,11 @@ impl AgentView {
             Entry::Reply(text) => {
                 let mut out = markdown(t, text, w.saturating_sub(2));
                 for (i, line) in out.iter_mut().enumerate() {
-                    let head = if i == 0 { Span::styled("● ", t.body()) } else { Span::raw("  ") };
+                    let head = if i == 0 {
+                        Span::styled(format!("{} ", t.glyph(t.glyphs.dot)), t.body())
+                    } else {
+                        Span::raw("  ")
+                    };
                     line.spans.insert(0, head);
                 }
                 out
@@ -455,10 +465,16 @@ impl AgentView {
     }
 }
 
+/// The steady dot of a running tool, as the terminal draws it.
+fn dot() -> &'static str {
+    let t = am_tui_kit::theme::theme();
+    t.glyph(t.glyphs.dot)
+}
+
 fn card<'a>(tool: &'a Tool, output: &'a [&'a str], max_output: usize) -> ToolCard<'a> {
     let state = match tool.status {
         ToolStatus::Asking => ToolState::Asking,
-        ToolStatus::Running => ToolState::Running { frame: "●" },
+        ToolStatus::Running => ToolState::Running { frame: dot() },
         ToolStatus::Done => ToolState::Done,
         ToolStatus::Failed => ToolState::Failed,
         ToolStatus::Denied => ToolState::Denied,

@@ -1,0 +1,17 @@
+id: no-glyph-literals
+valid:
+  - |
+    fn f(t: &Theme) -> &'static str { t.glyph(t.glyphs.status_done) }
+  - |
+    fn g() -> &'static str { "plain text, no glyph" }
+  - |
+    mod tests {
+        fn h() { assert_eq!(spinner(0, false), "●"); }
+    }
+invalid:
+  - |
+    fn f() -> &'static str { "✓" }
+  - |
+    fn g(w: usize) -> String { "─".repeat(w) }
+  - |
+    fn h() -> String { format!("▸ {}", 1) }

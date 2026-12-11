@@ -1,0 +1,16 @@
+id: no-glyph-literals
+language: rust
+severity: error
+message: a box-drawing or status glyph written in a string
+note: |
+  Glyphs are design tokens: a widget draws a glyph role (`t.glyph(t.glyphs.status_done)`), which falls back to ASCII
+  on a terminal without Unicode. Only the token crates (roselle) hold the characters; tests may name the glyphs they expect.
+files:
+  - crates/*/src/**/*.rs
+rule:
+  kind: string_literal
+  regex: "[─│╭╮╰╯┌┐└┘├┤━┃•▸◆●○✓✗▲▌▎❯⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]"
+  not:
+    inside:
+      pattern: mod tests { $$$ }
+      stopBy: end
