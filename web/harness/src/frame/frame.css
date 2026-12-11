@@ -1,0 +1,105 @@
+/*
+ * The harness frame's own styles, imported once by the app's stylesheet after Tailwind and the tokens:
+ *   @import "@allied/harness-web/frame/frame.css";
+ */
+
+@layer base {
+  /* the prose size the reader picked: the body scales the token's prose size, set on the root */
+  :root {
+    --prose-base: var(--text-prose);
+  }
+
+  body[data-prose="large"] {
+    --text-prose: calc(var(--prose-base) * 1.125);
+  }
+
+  body[data-prose="larger"] {
+    --text-prose: calc(var(--prose-base) * 1.25);
+  }
+}
+
+/*
+ * The app frame's columns: sidebar, main, right panel. The layout store sets data-sidebar, data-panel and the width
+ * properties; CSS decides the column sizes from the component tokens. The centre keeps its minimum: the panel
+ * shrinks to its own minimum before that.
+ */
+@layer components {
+  .app-frame {
+    --frame-sidebar: 0px;
+    --frame-panel: 0px;
+    display: grid;
+    grid-template-columns: var(--frame-sidebar) minmax(0, 1fr) var(--frame-panel);
+    min-height: 100dvh;
+    transition: grid-template-columns 200ms ease;
+  }
+
+  .frame-sidebar {
+    display: none;
+    grid-column: 1;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .frame-main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .frame-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+  }
+
+  @media (min-width: 768px) {
+    .app-frame[data-sidebar="rail"] {
+      --frame-sidebar: var(--am-component-sidebar-rail);
+    }
+
+    .app-frame[data-sidebar="expanded"] {
+      --frame-sidebar: var(--frame-sidebar-width);
+    }
+
+    .app-frame[data-sidebar="rail"] .frame-sidebar,
+    .app-frame[data-sidebar="expanded"] .frame-sidebar {
+      display: block;
+    }
+
+    .app-frame[data-panel="push"] {
+      --frame-panel: clamp(
+        var(--am-component-panel-min),
+        var(--frame-panel-width),
+        min(
+          calc(var(--am-component-panel-max-share) * 100vw),
+          calc(100vw - var(--frame-sidebar) - var(--am-component-centre-min))
+        )
+      );
+    }
+
+    .app-frame[data-panel="push"] .frame-panel {
+      position: sticky;
+      top: 0;
+      grid-column: 3;
+      grid-row: 1;
+      height: 100dvh;
+      z-index: auto;
+    }
+
+    .app-frame[data-panel="full"] .frame-panel {
+      position: sticky;
+      top: 0;
+      grid-column: 2 / 4;
+      grid-row: 1;
+      height: 100dvh;
+      z-index: 45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app-frame {
+      transition: none;
+    }
+  }
+}

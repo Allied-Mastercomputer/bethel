@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@allied/tokens/theme.css";
+@import "@allied/tokens/themes.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/noto-sans-sc";
+@import "@fontsource-variable/noto-serif-sc";
+@import "../../harness/src/frame/frame.css";
+
+/* The bundled faces come first so the UI looks the same on every machine; the Latin monospace precedes the CJK one,
+   since a CJK monospace first gives tall line boxes and mismatched glyphs. */
+@theme {
+  --font-sans:
+    "Inter Variable", "Noto Sans SC Variable", "Inter", "Noto Sans SC", "Source Han Sans SC",
+    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif:
+    "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "DejaVu Sans Mono", "Noto Sans Mono", "Noto Sans Mono CJK SC", monospace;
+}
+
+/* the classes of the harness, of the UI primitives, of the stories and of the markdown renderer */
+@source "../../harness/src";
+@source "../node_modules/@allied/ui/src";
+@source "../node_modules/streamdown/dist/*.js";
+@source "../src";
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-body;
+  }
+}

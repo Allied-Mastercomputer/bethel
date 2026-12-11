@@ -10,12 +10,13 @@ function modules(dir: string): string[] {
     if (statSync(path).isDirectory()) {
       return name === "gen" ? [] : modules(path);
     }
-    return /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name) ? [relative(root, path)] : [];
+    return /\.(tsx?|css)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [relative(root, path)] : [];
   });
 }
 
 describe("the package's exports", () => {
-  it("name every module under its path", () => {
+  // a stylesheet keeps its extension in its export: it is imported by its file name
+  it("name every module and stylesheet under its path", () => {
     const { exports } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
       exports: Record<string, string>;
     };

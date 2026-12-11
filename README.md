@@ -27,7 +27,8 @@ of [roselle](https://github.com/Allied-Mastercomputer/roselle) and
 | Package | Purpose |
 |---|---|
 | `@allied/remote` (`web/remote`) | The TypeScript client of an `am-remote` API: `createClient` posts calls and `openMux` follows streams over one WebSocket, resuming after gaps and lost connections; `ApiError` for wire and transport errors. Generic over the API's generated `Methods`, `METHODS` and `Streams`. Its wire types in `src/gen` are generated from `am-remote` (`AM_REMOTE_BLESS=1 cargo test -p am-remote --features ts --test web`). |
-| `@allied/harness-web` (`web/harness`) | The web parts of a harness, in React on `@allied/ui`: the app frame (sidebar, header, resizable right panel, drawers on phones), the panel registry and slots, the command palette, client preferences, commands with their confirm policy, followed streams, error texts, i18n (English and Vietnamese tables an app spreads into its own), and the agent sessions (tree, list, transcript, composer, approvals, questions). The app plugs in through `HarnessProvider` (navigation, brand, header items, workspaces, `@` mentions, palette actions, row menu, error texts) and types the hooks by its API and messages through declaration merging on `@allied/harness-web/register`; device state goes under `setStoragePrefix`. Its session types and fixtures are generated from `am-session-api` (`AM_SESSION_API_BLESS=1 cargo test -p am-session-api --test web`). One import path per module, as `@allied/harness-web/frame/app-frame`. |
+| `@allied/harness-web` (`web/harness`) | The web parts of a harness, in React on `@allied/ui`: the app frame (sidebar, header, resizable right panel, drawers on phones), the panel registry and slots, the command palette, client preferences, commands with their confirm policy, followed streams, error texts, i18n (English and Vietnamese tables an app spreads into its own), and the agent sessions (tree, list, transcript, composer, approvals, questions). The app plugs in through `HarnessProvider` (navigation, brand, header items, workspaces, `@` mentions, palette actions, row menu, error texts) and types the hooks by its API and messages through declaration merging on `@allied/harness-web/register`; device state goes under `setStoragePrefix`. Its session types and fixtures are generated from `am-session-api` (`AM_SESSION_API_BLESS=1 cargo test -p am-session-api --test web`). One import path per module, as `@allied/harness-web/frame/app-frame`; the frame's layout styles are `@allied/harness-web/frame/frame.css`, imported once by the app's stylesheet. |
+| `@allied/harness-storybook` (`web/storybook`, private) | The harness frame in Storybook on mocked session data (the methods answer from `web/harness/fixtures`), with roselle's `@allied/workshop` look switches, `pnpm shot` and `pnpm a11y`. Not published; see its README. |
 
 ## How it fits together
 
@@ -44,12 +45,12 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.1" }
-am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.1" }
-am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.1", features = ["ts"] }
-am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.1" }
-am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.1" }
-am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.1" }
+am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
+am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
+am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2", features = ["ts"] }
+am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
+am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
+am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
 ```
 
 The web packages are TypeScript sources taken by tag and path (pnpm):

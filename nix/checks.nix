@@ -112,6 +112,52 @@ in
     installPhase = "touch $out";
   });
 
+  # the harness frame in Storybook (web/storybook): its type check and static build over the linked web/harness and
+  # web/remote, with roselle's web packages from the lockfile. Its pnpm store is pinned the same way as web-harness's.
+  web-storybook = pkgs.stdenv.mkDerivation (finalAttrs: {
+    pname = "${name}-check-web-storybook";
+    version = "0";
+    src = lib.fileset.toSource {
+      inherit root;
+      fileset = lib.fileset.unions [
+        ../web/storybook/package.json
+        ../web/storybook/pnpm-lock.yaml
+        ../web/storybook/pnpm-workspace.yaml
+        ../web/storybook/tsconfig.json
+        ../web/storybook/.storybook
+        ../web/storybook/src
+        ../web/harness/package.json
+        ../web/harness/src
+        ../web/harness/fixtures
+        ../web/remote/package.json
+        ../web/remote/src
+      ];
+    };
+    pnpmRoot = "web/storybook";
+    pnpmDeps = pkgs.fetchPnpmDeps {
+      inherit (finalAttrs) pname version;
+      src = lib.fileset.toSource {
+        root = ../web/storybook;
+        fileset = lib.fileset.unions [
+          ../web/storybook/package.json
+          ../web/storybook/pnpm-lock.yaml
+          ../web/storybook/pnpm-workspace.yaml
+        ];
+      };
+      fetcherVersion = 5;
+      hash = "sha256-plcKj8iFuXrkbamepxxMbJ4b5UEdADK+XVyqjJRrw0o=";
+    };
+    nativeBuildInputs = [ pkgs.nodejs pkgs.pnpm pkgs.pnpmConfigHook ];
+    buildPhase = ''
+      runHook preBuild
+      export HOME=$TMPDIR STORYBOOK_DISABLE_TELEMETRY=1
+      pnpm --dir web/storybook run typecheck
+      pnpm --dir web/storybook run build
+      runHook postBuild
+    '';
+    installPhase = "touch $out";
+  });
+
   taplo = pkgs.runCommand "${name}-check-taplo" { nativeBuildInputs = [ pkgs.taplo ]; } ''
     cd ${src}
     taplo fmt --check

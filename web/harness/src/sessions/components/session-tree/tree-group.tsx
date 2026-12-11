@@ -36,7 +36,7 @@ export function TreeGroup({
   const [shown, setShown] = useState(STEP);
   const visible = watermark(rows, shown, open);
   return (
-    <section aria-label={name} className="flex flex-col">
+    <div role="group" aria-label={name} className="flex flex-col">
       <div className="group/header flex items-center gap-1 rounded-control pr-1 [@media(hover:hover)]:hover:bg-sidebar-accent">
         <button
           type="button"
@@ -108,6 +108,6 @@ export function TreeGroup({
           )}
         </div>
       )}
-    </section>
+    </div>
   );
 }

@@ -78,12 +78,8 @@ export function ProcessGroup({
               <Icon aria-hidden className="size-4" />
             )}
           </span>
-          <span
-            className={cn(
-              "min-w-0 truncate",
-              running && "animate-pulse motion-reduce:animate-none",
-            )}
-          >
+          {/* the spinner shows the run; the title keeps full contrast */}
+          <span className="min-w-0 truncate">
             {title}
             {detail !== "" && (
               <span className="text-caption">

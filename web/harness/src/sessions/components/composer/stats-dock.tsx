@@ -34,8 +34,9 @@ export function StatsDock({
     <div className="flex flex-wrap items-center justify-end gap-1 text-caption text-muted-foreground">
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="ghost" size="sm" aria-label={t("dock.activity")}>
+          <Button variant="ghost" size="sm">
             <ActivityIcon aria-hidden />
+            <span className="sr-only">{t("dock.activity")}: </span>
             {speed === null ? t("dock.noSpeed") : t("dock.speed", { speed })}
           </Button>
         </DialogTrigger>
@@ -58,8 +59,9 @@ export function StatsDock({
       {usage !== null && (
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="ghost" size="sm" aria-label={t("usage.open")}>
+            <Button variant="ghost" size="sm">
               <GaugeIcon aria-hidden />
+              <span className="sr-only">{t("usage.open")}: </span>
               {percent === null ? t("usage.unknown") : t("usage.percent", { percent })}
               {hit !== null && `${t("list.separator")}${t("dock.cache", { hit })}`}
             </Button>
