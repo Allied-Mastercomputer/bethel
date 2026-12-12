@@ -20,6 +20,7 @@ of [roselle](https://github.com/Allied-Mastercomputer/roselle) and
 | `am-remote` | The wire of a harness API, with no transport: the call envelope, wire errors and their codes, the stream multiplexer frames, one type per method or stream with its examples, the catalog that derives the OpenAPI document, the JSON Schemas and the fixtures, and the host-side router that answers calls and opens streams by name with the application's handlers. With the `ts` feature it also writes the TypeScript bindings. |
 | `am-session-api` | The session contract of a harness API: the `session/*` methods (list, open, history, prompt, answer, approve, queue, rename, pin, fork, revert, settings, usage) and the `session/follow` stream as `am-remote` types, their error codes and fixtures, over workspaces the harness names. `register` adds them to an API's method table. |
 | `am-remote-client` | The blocking client of an `am-remote` API: typed calls and streams, in process over a host router or to a server over HTTP and one WebSocket with its token, and `ContractSessions`, the `SessionClient` port over the session contract, so an agent screen drives a host in another process unchanged. |
+| `am-mcp-server` | The protocol parts of an MCP tool server over stdio, with no SDK: the line filter in front of the SDK (parse, request and method errors, unknown tools, a lenient `initialize`) and the protocol versions, the portable cut of a tool schema with the MCP annotations of the tool's `Effect`, the byte size a model reads of a tool, and the check of arguments against the full schema with typed refusals. |
 | `am-agent-view` | The agent screen: the transcript of a session (streamed text, thinking, tool cards, diffs, questions), the composer and the approval layer. |
 
 ## Web packages
@@ -45,12 +46,13 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
-am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
-am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0", features = ["ts"] }
-am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
-am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
-am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
+am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.10.0" }
+am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.10.0" }
+am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.10.0", features = ["ts"] }
+am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.10.0" }
+am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.10.0" }
+am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.10.0" }
+am-mcp-server = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.10.0" }
 ```
 
 The web packages are TypeScript sources taken by tag and path (pnpm):

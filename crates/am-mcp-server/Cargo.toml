@@ -1,0 +1,16 @@
+[package]
+name = "am-mcp-server"
+description = "The protocol parts of an MCP tool server: the line filter and handshake, the portable schema cut, argument checks against a tool schema and the tool annotations of an effect"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+regex.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
