@@ -36,7 +36,35 @@
       "inputs": {
         "advisory-db": "advisory-db",
         "nixpkgs": "nixpkgs",
+        "roselle": "roselle",
         "rust-overlay": "rust-overlay"
+      }
+    },
+    "roselle": {
+      "inputs": {
+        "advisory-db": [
+          "advisory-db"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797047791,
+        "narHash": "sha256-JgJuvGYsddkb3iX1xeYWobxq2t6tZybuxC9pU2ja4Q8=",
+        "owner": "Allied-Mastercomputer",
+        "repo": "roselle",
+        "rev": "643b0fc76d6b7736d1ef1b5573f66e1bb95fd96c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Allied-Mastercomputer",
+        "ref": "v0.8.0",
+        "repo": "roselle",
+        "type": "github"
       }
     },
     "rust-overlay": {

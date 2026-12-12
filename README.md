@@ -45,12 +45,12 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
-am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
-am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2", features = ["ts"] }
-am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
-am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
-am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.8.2" }
+am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
+am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
+am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0", features = ["ts"] }
+am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
+am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
+am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.9.0" }
 ```
 
 The web packages are TypeScript sources taken by tag and path (pnpm):

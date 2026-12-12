@@ -5,7 +5,7 @@
         "at": 1,
         "request_id": "r-fork",
         "session": "s2",
-        "title": "Draft chapter 12 (fork)"
+        "title": "Edit section 12 (fork)"
       },
       "name": "forked",
       "result": {
@@ -14,7 +14,7 @@
             "id": "s4",
             "model": null,
             "state": "idle",
-            "title": "Draft chapter 12 (fork)"
+            "title": "Edit section 12 (fork)"
           },
           "pinned": false,
           "settings": {
@@ -34,7 +34,7 @@
             }
           },
           "waiting": null,
-          "workspace": "rain-city"
+          "workspace": "handbook"
         }
       }
     }

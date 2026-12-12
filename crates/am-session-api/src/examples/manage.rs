@@ -33,7 +33,7 @@ impl Examples for List {
             ),
             Example::ok(
                 "search",
-                SessionListParams { query: Some("chapter 12".into()), ..SessionListParams::default() },
+                SessionListParams { query: Some("section 12".into()), ..SessionListParams::default() },
                 Page { items: vec![drafting_row()], next: None },
             ),
             Example::ok(
@@ -92,7 +92,7 @@ impl Examples for Rename {
         let params = |session| SessionRenameParams {
             request_id: request("r-rename"),
             session,
-            title: "Tighten chapter 12".into(),
+            title: "Tighten section 12".into(),
         };
         vec![
             Example::ok("renamed", params(drafting().id), accepted("r-rename")),
@@ -135,9 +135,9 @@ impl Examples for Fork {
             request_id: request("r-fork"),
             session: drafting().id,
             at: Some(Seq::FIRST),
-            title: "Draft chapter 12 (fork)".into(),
+            title: "Edit section 12 (fork)".into(),
         };
-        vec![Example::ok("forked", params, fresh("s4", "Draft chapter 12 (fork)"))]
+        vec![Example::ok("forked", params, fresh("s4", "Edit section 12 (fork)"))]
     }
 }
 

@@ -12,7 +12,7 @@
               {
                 "at": "2026-12-09T19:00:00+07:00",
                 "event": {
-                  "text": "第十二章的开头再紧凑一些。",
+                  "text": "Make the start of section 12 tighter.",
                   "type": "prompt"
                 }
               },
@@ -30,7 +30,7 @@
                 "id": "s2",
                 "model": "fast",
                 "state": "waiting",
-                "title": "Draft chapter 12"
+                "title": "Edit section 12"
               },
               "pinned": false,
               "settings": {
@@ -50,7 +50,7 @@
                 }
               },
               "waiting": "approval",
-              "workspace": "rain-city"
+              "workspace": "handbook"
             },
             "type": "snapshot"
           }
@@ -60,7 +60,7 @@
           "value": {
             "at": "2026-12-09T19:00:14+07:00",
             "event": {
-              "text": "开头两段回忆拖慢节奏，可以直接从雨夜进入。",
+              "text": "The two opening paragraphs repeat the previous section; start from the first command.",
               "type": "thinking"
             },
             "type": "event"
@@ -73,7 +73,7 @@
             "event": {
               "call": 1,
               "detail": "12",
-              "name": "chapter",
+              "name": "section",
               "type": "tool_call"
             },
             "type": "event"
@@ -86,7 +86,7 @@
               {
                 "attachments": [],
                 "id": 1,
-                "text": "然后把第十三章的开头也看一下。"
+                "text": "Then look at the start of section 13 too."
               }
             ],
             "type": "queue"
@@ -98,7 +98,7 @@
             "at": "2026-12-09T19:00:28+07:00",
             "event": {
               "call": 1,
-              "text": "第十二章 雨夜\n那一年的雨，和今夜一样大。",
+              "text": "## 12. Local setup\nBefore you start, make sure you have read the previous section.",
               "type": "tool_output"
             },
             "type": "event"
@@ -134,7 +134,7 @@
           "value": {
             "at": "2026-12-09T19:00:49+07:00",
             "event": {
-              "text": "开头删去两段回忆，直接从雨夜进入。改动如下：",
+              "text": "I dropped the two repeated paragraphs; the section now starts from the first command:",
               "type": "text"
             },
             "type": "event"
@@ -151,22 +151,22 @@
                   "change": "removed",
                   "new": null,
                   "old": 3,
-                  "text": "那一年的雨，和今夜一样大。"
+                  "text": "Before you start, make sure you have read the previous section."
                 },
                 {
                   "change": "added",
                   "new": 3,
                   "old": null,
-                  "text": "雨夜，城门未关。"
+                  "text": "Run `make setup` from the repository root."
                 },
                 {
                   "change": "context",
                   "new": 4,
                   "old": 4,
-                  "text": "他收起伞，抬头看了一眼城楼。"
+                  "text": "It installs the toolchain and the commit hooks."
                 }
               ],
-              "path": "chapters/0012.md",
+              "path": "guide/12-local-setup.md",
               "type": "diff"
             },
             "type": "event"
@@ -179,10 +179,10 @@
             "event": {
               "id": 4,
               "options": [
-                "点明",
-                "继续隐去"
+                "Name it",
+                "Leave it out"
               ],
-              "text": "师父的名字要在这一章点明吗？",
+              "text": "Should this section name the support channel?",
               "type": "question"
             },
             "type": "event"
@@ -194,7 +194,7 @@
             "at": "2026-12-09T19:01:10+07:00",
             "event": {
               "id": 4,
-              "text": "继续隐去",
+              "text": "Leave it out",
               "type": "answered"
             },
             "type": "event"
@@ -206,9 +206,9 @@
             "at": "2026-12-09T19:01:17+07:00",
             "event": {
               "call": 2,
-              "detail": "chapters/0012.md: 3 lines",
+              "detail": "guide/12-local-setup.md: 3 lines",
               "name": "change",
-              "reason": "writes a chapter",
+              "reason": "writes a section",
               "type": "approval"
             },
             "type": "event"
@@ -261,14 +261,14 @@
               {
                 "at": "2026-12-09T21:38:00+07:00",
                 "event": {
-                  "text": "第二卷按三段来排，先给我看分卷大纲。",
+                  "text": "Split the onboarding guide into three parts; show me the outline first.",
                   "type": "prompt"
                 }
               },
               {
                 "at": "2026-12-09T21:38:07+07:00",
                 "event": {
-                  "text": "先读第一卷的结尾和现有设定，再按三段排。",
+                  "text": "Read the current guide and its index first, then split it in three.",
                   "type": "thinking"
                 }
               },
@@ -276,7 +276,7 @@
                 "at": "2026-12-09T21:38:14+07:00",
                 "event": {
                   "call": 1,
-                  "detail": "volume 1",
+                  "detail": "onboarding guide",
                   "name": "outline",
                   "type": "tool_call"
                 }
@@ -286,14 +286,14 @@
                 "event": {
                   "call": 1,
                   "outcome": "ok",
-                  "text": "12 chapters",
+                  "text": "12 sections",
                   "type": "tool_done"
                 }
               },
               {
                 "at": "2026-12-09T21:38:28+07:00",
                 "event": {
-                  "text": "## 第二卷：雨城\n\n1. **入城**（13–20章）：主角初到雨城。\n2. **暗涌**（21–30章）：师父旧案浮出。\n3. **破局**（31–40章）：夜雨决战。",
+                  "text": "## Onboarding guide\n\n1. **Setup** (sections 1–4): accounts and tools.\n2. **First week** (sections 5–8): the codebase and the review flow.\n3. **On call** (sections 9–12): alerts and hand-offs.",
                   "type": "text"
                 }
               },
@@ -327,7 +327,7 @@
                 "id": "s1",
                 "model": "strong",
                 "state": "idle",
-                "title": "Plan volume two"
+                "title": "Plan the onboarding guide"
               },
               "pinned": true,
               "settings": {
@@ -347,7 +347,7 @@
                 }
               },
               "waiting": null,
-              "workspace": "rain-city"
+              "workspace": "handbook"
             },
             "type": "snapshot"
           }
@@ -370,7 +370,7 @@
               {
                 "at": "2026-12-09T18:29:00+07:00",
                 "event": {
-                  "text": "审一下第十一章，人物称呼和时间线有没有问题。",
+                  "text": "Review section 11: are its terms and its steps consistent?",
                   "type": "prompt"
                 }
               },
@@ -384,7 +384,7 @@
               {
                 "at": "2026-12-09T18:29:14+07:00",
                 "event": {
-                  "text": "先读第十一章，再对照名字表和时间线。",
+                  "text": "Read section 11, then check it against the glossary and the steps before it.",
                   "type": "thinking"
                 }
               },
@@ -393,7 +393,7 @@
                 "event": {
                   "call": 1,
                   "detail": "11",
-                  "name": "chapter",
+                  "name": "section",
                   "type": "tool_call"
                 }
               },
@@ -410,8 +410,8 @@
                 "at": "2026-12-09T18:29:35+07:00",
                 "event": {
                   "call": 2,
-                  "detail": "rain-city",
-                  "name": "names",
+                  "detail": "handbook",
+                  "name": "glossary",
                   "type": "tool_call"
                 }
               },
@@ -420,7 +420,7 @@
                 "event": {
                   "call": 2,
                   "outcome": "ok",
-                  "text": "48 names",
+                  "text": "48 terms",
                   "type": "tool_done"
                 }
               },
@@ -428,7 +428,7 @@
                 "at": "2026-12-09T18:29:49+07:00",
                 "event": {
                   "call": 3,
-                  "detail": "师父",
+                  "detail": "deploy",
                   "name": "search",
                   "type": "tool_call"
                 }
@@ -445,7 +445,7 @@
               {
                 "at": "2026-12-09T18:30:03+07:00",
                 "event": {
-                  "text": "称呼统一，没有发现问题。接着核对时间线。",
+                  "text": "The terms are consistent. Checking the steps next.",
                   "type": "text"
                 }
               },
@@ -453,8 +453,8 @@
                 "at": "2026-12-09T18:30:10+07:00",
                 "event": {
                   "call": 4,
-                  "detail": "chapters 9–11",
-                  "name": "timeline",
+                  "detail": "sections 9–11",
+                  "name": "steps",
                   "type": "tool_call"
                 }
               },
@@ -463,7 +463,7 @@
                 "event": {
                   "call": 4,
                   "outcome": "ok",
-                  "text": "3 days",
+                  "text": "14 steps",
                   "type": "tool_done"
                 }
               },
@@ -523,7 +523,7 @@
                 "id": "s5",
                 "model": "strong",
                 "state": "idle",
-                "title": "Review chapter 11"
+                "title": "Review section 11"
               },
               "pinned": false,
               "settings": {
@@ -543,7 +543,7 @@
                 }
               },
               "waiting": null,
-              "workspace": "rain-city"
+              "workspace": "handbook"
             },
             "type": "snapshot"
           }

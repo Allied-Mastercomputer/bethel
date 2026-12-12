@@ -1,0 +1,3 @@
+# a one-package workspace, like every Allied web package; Vitest's bundler fetches its binary in an install script
+allowBuilds:
+  esbuild: true

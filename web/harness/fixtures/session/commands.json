@@ -10,7 +10,7 @@
           {
             "args": "<from>-<to>",
             "name": "focus",
-            "summary": "Point the agent at chapters"
+            "summary": "Point the agent at sections"
           },
           {
             "args": "<text>",
@@ -20,7 +20,7 @@
           {
             "args": "<from>-<to>",
             "name": "review",
-            "summary": "Review chapters"
+            "summary": "Review sections"
           },
           {
             "args": null,

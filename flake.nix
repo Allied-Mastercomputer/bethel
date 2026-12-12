@@ -15,9 +15,16 @@
       url = "github:rustsec/advisory-db";
       flake = false;
     };
+    # the shared web setup's nix side (lib.web: a web package's pnpm store and check), at the tag the web packages use
+    roselle = {
+      url = "github:Allied-Mastercomputer/roselle/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.rust-overlay.follows = "rust-overlay";
+      inputs.advisory-db.follows = "advisory-db";
+    };
   };
 
-  outputs = { self, nixpkgs, rust-overlay, advisory-db }:
+  outputs = { self, nixpkgs, rust-overlay, advisory-db, roselle }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system:
@@ -26,7 +33,12 @@
     in
     {
       checks = forAllSystems (pkgs:
-        import ./nix/checks.nix { inherit pkgs advisory-db; name = "bethel"; toolchain = toolchainFor pkgs; });
+        import ./nix/checks.nix {
+          inherit pkgs advisory-db;
+          inherit (roselle.lib) web;
+          name = "bethel";
+          toolchain = toolchainFor pkgs;
+        });
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {

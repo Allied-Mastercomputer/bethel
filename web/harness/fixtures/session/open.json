@@ -4,7 +4,7 @@
       "args": {
         "request_id": "r-open",
         "title": "Review the outline",
-        "workspace": "rain-city"
+        "workspace": "handbook"
       },
       "name": "opened",
       "result": {
@@ -33,7 +33,7 @@
             }
           },
           "waiting": null,
-          "workspace": "rain-city"
+          "workspace": "handbook"
         }
       }
     }

@@ -1,6 +1,6 @@
 {
   "name": "@allied/harness-web",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "The web parts of a harness: the app frame, the right panel and slots, client preferences, commands with their confirm policy, followed streams, i18n, and the agent sessions (tree, transcript, composer), generic over the API's method table",
   "license": "MIT OR Apache-2.0",
   "type": "module",
@@ -12,6 +12,7 @@
     "./api/api-provider": "./src/api/api-provider.tsx",
     "./api/confirm-policy": "./src/api/confirm-policy.ts",
     "./api/connection": "./src/api/connection.ts",
+    "./api/fixture-connection": "./src/api/fixture-connection.ts",
     "./api/keys": "./src/api/keys.ts",
     "./api/query-view": "./src/api/query-view.tsx",
     "./api/use-command": "./src/api/use-command.ts",

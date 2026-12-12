@@ -5,7 +5,7 @@
         "attachments": [],
         "request_id": "r-prompt",
         "session": "s2",
-        "text": "第十二章的开头再紧凑一些。",
+        "text": "Make the start of section 12 tighter.",
         "when": "steer"
       },
       "name": "steer",
@@ -20,7 +20,7 @@
         "attachments": [],
         "request_id": "r-prompt",
         "session": "s2",
-        "text": "第十二章的开头再紧凑一些。",
+        "text": "Make the start of section 12 tighter.",
         "when": "queue"
       },
       "name": "queue",
@@ -37,18 +37,18 @@
             "type": "unit",
             "unit": {
               "key": "12",
-              "kind": "chapter",
-              "label": "第十二章 雨夜",
-              "workspace": "rain-city"
+              "kind": "section",
+              "label": "12. Local setup",
+              "workspace": "handbook"
             }
           }
         ],
         "request_id": "r-prompt",
         "session": "s1",
-        "text": "第十二章的开头再紧凑一些。",
+        "text": "Make the start of section 12 tighter.",
         "when": "steer"
       },
-      "name": "with-a-chapter",
+      "name": "with-a-section",
       "result": {
         "ok": {
           "request_id": "r-prompt"
@@ -60,7 +60,7 @@
         "attachments": [],
         "request_id": "r-prompt",
         "session": "s9",
-        "text": "第十二章的开头再紧凑一些。",
+        "text": "Make the start of section 12 tighter.",
         "when": "steer"
       },
       "name": "unknown-session",

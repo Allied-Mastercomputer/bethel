@@ -4,7 +4,7 @@
       "args": {
         "request_id": "r-rename",
         "session": "s2",
-        "title": "Tighten chapter 12"
+        "title": "Tighten section 12"
       },
       "name": "renamed",
       "result": {
@@ -17,7 +17,7 @@
       "args": {
         "request_id": "r-rename",
         "session": "s9",
-        "title": "Tighten chapter 12"
+        "title": "Tighten section 12"
       },
       "name": "unknown-session",
       "result": {

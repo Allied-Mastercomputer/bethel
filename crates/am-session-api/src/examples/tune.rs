@@ -52,9 +52,9 @@ impl Examples for Commands {
             args: args.map(Into::into),
         };
         let commands = vec![
-            command("focus", "Point the agent at chapters", Some("<from>-<to>")),
+            command("focus", "Point the agent at sections", Some("<from>-<to>")),
             command("idea", "Hand the studio an idea", Some("<text>")),
-            command("review", "Review chapters", Some("<from>-<to>")),
+            command("review", "Review sections", Some("<from>-<to>")),
             command("clear", "Start the conversation over", None),
         ];
         vec![Example::ok("commands", SessionCommandsParams { session: drafting().id }, commands)]

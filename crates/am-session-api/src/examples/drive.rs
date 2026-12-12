@@ -15,24 +15,24 @@ impl Examples for Prompt {
         let params = |session, when, attachments| SessionPromptParams {
             request_id: request("r-prompt"),
             session,
-            text: "第十二章的开头再紧凑一些。".into(),
+            text: "Make the start of section 12 tighter.".into(),
             when,
             attachments,
         };
-        let chapter = Attachment::Unit {
+        let section = Attachment::Unit {
             unit: WorkRef {
-                kind: "chapter".into(),
+                kind: "section".into(),
                 workspace: sample(),
                 key: "12".into(),
-                label: "第十二章 雨夜".into(),
+                label: "12. Local setup".into(),
             },
         };
         vec![
             Example::ok("steer", params(drafting().id, Delivery::Steer, Vec::new()), accepted("r-prompt")),
             Example::ok("queue", params(drafting().id, Delivery::Queue, Vec::new()), accepted("r-prompt")),
             Example::ok(
-                "with-a-chapter",
-                params(SessionId("s1".into()), Delivery::Steer, vec![chapter]),
+                "with-a-section",
+                params(SessionId("s1".into()), Delivery::Steer, vec![section]),
                 accepted("r-prompt"),
             ),
             Example::error("unknown-session", params(unknown_session(), Delivery::Steer, Vec::new()), not_found()),
@@ -46,7 +46,7 @@ impl Examples for Answer {
             request_id: request("r-answer"),
             session: drafting().id,
             question: QuestionId(4),
-            text: "继续隐去".into(),
+            text: "Leave it out".into(),
         };
         vec![Example::ok("accepted", params, accepted("r-answer"))]
     }
@@ -92,7 +92,7 @@ impl Examples for QueueEdit {
             request_id: request("r-queue-edit"),
             session: drafting().id,
             id,
-            text: "然后把第十三章的开头也紧凑一下。".into(),
+            text: "Then tighten the start of section 13 too.".into(),
         };
         vec![
             Example::ok("edited", params(queued().id), accepted("r-queue-edit")),

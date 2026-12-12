@@ -5,7 +5,7 @@
         "id": 1,
         "request_id": "r-queue-edit",
         "session": "s2",
-        "text": "然后把第十三章的开头也紧凑一下。"
+        "text": "Then tighten the start of section 13 too."
       },
       "name": "edited",
       "result": {
@@ -19,7 +19,7 @@
         "id": 9,
         "request_id": "r-queue-edit",
         "session": "s2",
-        "text": "然后把第十三章的开头也紧凑一下。"
+        "text": "Then tighten the start of section 13 too."
       },
       "name": "gone",
       "result": {

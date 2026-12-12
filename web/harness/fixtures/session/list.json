@@ -13,7 +13,7 @@
                 "id": "s1",
                 "model": "strong",
                 "state": "idle",
-                "title": "Plan volume two"
+                "title": "Plan the onboarding guide"
               },
               "pinned": true,
               "settings": {
@@ -33,7 +33,7 @@
                 }
               },
               "waiting": null,
-              "workspace": "rain-city"
+              "workspace": "handbook"
             }
           ],
           "next": "p2"
@@ -54,7 +54,7 @@
                 "id": "s2",
                 "model": "fast",
                 "state": "waiting",
-                "title": "Draft chapter 12"
+                "title": "Edit section 12"
               },
               "pinned": false,
               "settings": {
@@ -74,7 +74,7 @@
                 }
               },
               "waiting": "approval",
-              "workspace": "rain-city"
+              "workspace": "handbook"
             }
           ]
         }
@@ -91,7 +91,7 @@
                 "id": "s1",
                 "model": "strong",
                 "state": "idle",
-                "title": "Plan volume two"
+                "title": "Plan the onboarding guide"
               },
               "pinned": true,
               "settings": {
@@ -111,14 +111,14 @@
                 }
               },
               "waiting": null,
-              "workspace": "rain-city"
+              "workspace": "handbook"
             },
             {
               "info": {
                 "id": "s2",
                 "model": "fast",
                 "state": "waiting",
-                "title": "Draft chapter 12"
+                "title": "Edit section 12"
               },
               "pinned": false,
               "settings": {
@@ -138,14 +138,14 @@
                 }
               },
               "waiting": "approval",
-              "workspace": "rain-city"
+              "workspace": "handbook"
             },
             {
               "info": {
                 "id": "s5",
                 "model": "strong",
                 "state": "idle",
-                "title": "Review chapter 11"
+                "title": "Review section 11"
               },
               "pinned": false,
               "settings": {
@@ -165,7 +165,7 @@
                 }
               },
               "waiting": null,
-              "workspace": "rain-city"
+              "workspace": "handbook"
             }
           ]
         }
@@ -173,7 +173,7 @@
     },
     {
       "args": {
-        "query": "chapter 12"
+        "query": "section 12"
       },
       "name": "search",
       "result": {
@@ -184,7 +184,7 @@
                 "id": "s2",
                 "model": "fast",
                 "state": "waiting",
-                "title": "Draft chapter 12"
+                "title": "Edit section 12"
               },
               "pinned": false,
               "settings": {
@@ -204,7 +204,7 @@
                 }
               },
               "waiting": "approval",
-              "workspace": "rain-city"
+              "workspace": "handbook"
             }
           ]
         }
@@ -212,7 +212,7 @@
     },
     {
       "args": {
-        "workspace": "rain-city"
+        "workspace": "handbook"
       },
       "name": "one-workspace",
       "result": {
@@ -223,7 +223,7 @@
                 "id": "s1",
                 "model": "strong",
                 "state": "idle",
-                "title": "Plan volume two"
+                "title": "Plan the onboarding guide"
               },
               "pinned": true,
               "settings": {
@@ -243,14 +243,14 @@
                 }
               },
               "waiting": null,
-              "workspace": "rain-city"
+              "workspace": "handbook"
             },
             {
               "info": {
                 "id": "s2",
                 "model": "fast",
                 "state": "waiting",
-                "title": "Draft chapter 12"
+                "title": "Edit section 12"
               },
               "pinned": false,
               "settings": {
@@ -270,14 +270,14 @@
                 }
               },
               "waiting": "approval",
-              "workspace": "rain-city"
+              "workspace": "handbook"
             },
             {
               "info": {
                 "id": "s5",
                 "model": "strong",
                 "state": "idle",
-                "title": "Review chapter 11"
+                "title": "Review section 11"
               },
               "pinned": false,
               "settings": {
@@ -297,7 +297,7 @@
                 }
               },
               "waiting": null,
-              "workspace": "rain-city"
+              "workspace": "handbook"
             }
           ]
         }

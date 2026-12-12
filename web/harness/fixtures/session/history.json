@@ -11,7 +11,7 @@
             {
               "at": "2026-12-09T19:00:00+07:00",
               "event": {
-                "text": "第十二章的开头再紧凑一些。",
+                "text": "Make the start of section 12 tighter.",
                 "type": "prompt"
               },
               "seq": 1
@@ -27,7 +27,7 @@
             {
               "at": "2026-12-09T19:00:14+07:00",
               "event": {
-                "text": "开头两段回忆拖慢节奏，可以直接从雨夜进入。",
+                "text": "The two opening paragraphs repeat the previous section; start from the first command.",
                 "type": "thinking"
               },
               "seq": 3
@@ -37,7 +37,7 @@
               "event": {
                 "call": 1,
                 "detail": "12",
-                "name": "chapter",
+                "name": "section",
                 "type": "tool_call"
               },
               "seq": 4
@@ -46,7 +46,7 @@
               "at": "2026-12-09T19:00:28+07:00",
               "event": {
                 "call": 1,
-                "text": "第十二章 雨夜\n那一年的雨，和今夜一样大。",
+                "text": "## 12. Local setup\nBefore you start, make sure you have read the previous section.",
                 "type": "tool_output"
               },
               "seq": 5
@@ -73,7 +73,7 @@
             {
               "at": "2026-12-09T19:00:49+07:00",
               "event": {
-                "text": "开头删去两段回忆，直接从雨夜进入。改动如下：",
+                "text": "I dropped the two repeated paragraphs; the section now starts from the first command:",
                 "type": "text"
               },
               "seq": 8
@@ -87,22 +87,22 @@
                     "change": "removed",
                     "new": null,
                     "old": 3,
-                    "text": "那一年的雨，和今夜一样大。"
+                    "text": "Before you start, make sure you have read the previous section."
                   },
                   {
                     "change": "added",
                     "new": 3,
                     "old": null,
-                    "text": "雨夜，城门未关。"
+                    "text": "Run `make setup` from the repository root."
                   },
                   {
                     "change": "context",
                     "new": 4,
                     "old": 4,
-                    "text": "他收起伞，抬头看了一眼城楼。"
+                    "text": "It installs the toolchain and the commit hooks."
                   }
                 ],
-                "path": "chapters/0012.md",
+                "path": "guide/12-local-setup.md",
                 "type": "diff"
               },
               "seq": 9
@@ -112,10 +112,10 @@
               "event": {
                 "id": 4,
                 "options": [
-                  "点明",
-                  "继续隐去"
+                  "Name it",
+                  "Leave it out"
                 ],
-                "text": "师父的名字要在这一章点明吗？",
+                "text": "Should this section name the support channel?",
                 "type": "question"
               },
               "seq": 10
@@ -124,7 +124,7 @@
               "at": "2026-12-09T19:01:10+07:00",
               "event": {
                 "id": 4,
-                "text": "继续隐去",
+                "text": "Leave it out",
                 "type": "answered"
               },
               "seq": 11
@@ -133,9 +133,9 @@
               "at": "2026-12-09T19:01:17+07:00",
               "event": {
                 "call": 2,
-                "detail": "chapters/0012.md: 3 lines",
+                "detail": "guide/12-local-setup.md: 3 lines",
                 "name": "change",
-                "reason": "writes a chapter",
+                "reason": "writes a section",
                 "type": "approval"
               },
               "seq": 12
