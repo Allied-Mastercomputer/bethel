@@ -28,7 +28,7 @@ export function SessionFilters({
         <span className="sr-only">{t("sessions.search")}</span>
         <SearchIcon
           aria-hidden
-          className="pointer-events-none absolute top-inset-tight/2 left-inset-wide size-icon -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute inset-y-0 left-inset-wide my-auto size-icon text-muted-foreground"
         />
         <Input
           type="search"

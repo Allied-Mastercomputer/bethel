@@ -25,7 +25,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "am-agent-view"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "am-session-proto",
  "am-tokens",
@@ -36,7 +36,7 @@ dependencies = [
 
 [[package]]
 name = "am-mcp-server"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "regex",
  "serde_json",
@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "schemars",
  "serde",
@@ -65,7 +65,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote-client"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -79,7 +79,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-api"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "am-remote",
  "am-session-proto",
@@ -91,7 +91,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-proto"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "schemars",
  "serde",
@@ -120,7 +120,7 @@ dependencies = [
 
 [[package]]
 name = "am-tui-runtime"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "am-tokens",
  "am-tui-kit",
