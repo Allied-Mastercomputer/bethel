@@ -12,9 +12,9 @@ import type { PartProps } from "./part-props";
 export function QuestionPart({ part, actions }: PartProps<"question">) {
   const { t } = useI18n();
   return (
-    <div className="flex flex-col gap-1 py-1">
-      <div className="flex min-w-0 flex-wrap items-center gap-2 text-label">
-        <MessageCircleQuestionIcon aria-hidden className="size-4 shrink-0 text-status-info-fg" />
+    <div className="flex flex-col gap-inline-gap py-item-padding-y">
+      <div className="flex min-w-0 flex-wrap items-center gap-row-gap text-label">
+        <MessageCircleQuestionIcon aria-hidden className="size-icon shrink-0 text-status-info-fg" />
         <span className="min-w-0">{part.text}</span>
         {part.answer === null && (
           <>
@@ -32,7 +32,7 @@ export function QuestionPart({ part, actions }: PartProps<"question">) {
         )}
       </div>
       {part.answer !== null && (
-        <p className="ml-auto max-w-[85%] rounded-card bg-agent-user-message px-3 py-2 text-body whitespace-pre-wrap">
+        <p className="ml-auto max-w-reader-measure rounded-card bg-agent-user-message px-padding-x py-padding-y text-body whitespace-pre-wrap">
           <span className="sr-only">{t("transcript.question.answeredLabel")}</span>
           {part.answer === "" ? t("transcript.question.skipped") : part.answer}
         </p>

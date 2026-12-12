@@ -156,7 +156,7 @@ function FrameBody() {
           side="left"
           closeLabel={t("overlay.close")}
           aria-describedby={undefined}
-          className="w-(--frame-sidebar-width) max-w-[85vw] gap-0 bg-sidebar p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground"
+          className="w-(--frame-sidebar-width) max-w-full gap-0 bg-sidebar p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-sidebar-foreground"
         >
           <SheetTitle className="sr-only">{t("sidebar.label")}</SheetTitle>
           <Sidebar

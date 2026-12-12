@@ -23,25 +23,25 @@ export function SessionFilters({
 }) {
   const { t } = useI18n();
   return (
-    <div className="flex flex-col gap-2 sm:flex-row">
+    <div className="flex flex-col gap-row-gap sm:flex-row">
       <label className="relative flex-1">
         <span className="sr-only">{t("sessions.search")}</span>
         <SearchIcon
           aria-hidden
-          className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute top-inset-tight/2 left-inset-wide size-icon -translate-y-1/2 text-muted-foreground"
         />
         <Input
           type="search"
           value={query}
           placeholder={t("sessions.search")}
-          className="pl-8"
+          className="pl-control-sm"
           onChange={(event) => {
             onQuery(event.target.value);
           }}
         />
       </label>
       <Select value={book} onValueChange={onBook}>
-        <SelectTrigger className="w-full sm:w-56" aria-label={t("sessions.book")}>
+        <SelectTrigger className="w-full sm:w-menu-width" aria-label={t("sessions.book")}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

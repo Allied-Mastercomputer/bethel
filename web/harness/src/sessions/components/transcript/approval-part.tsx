@@ -9,8 +9,8 @@ import type { PartProps } from "./part-props";
 export function ApprovalPart({ part, actions }: PartProps<"approval">) {
   const { t } = useI18n();
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-2 py-1 text-label">
-      <ShieldQuestionIcon aria-hidden className="size-4 shrink-0 text-harness-approval" />
+    <div className="flex min-w-0 flex-wrap items-center gap-row-gap py-item-padding-y text-label">
+      <ShieldQuestionIcon aria-hidden className="size-icon shrink-0 text-harness-approval" />
       <span className="font-medium">{t("transcript.approval.title", { name: part.name })}</span>
       <span className="min-w-0 truncate font-mono text-caption text-muted-foreground">
         {part.detail}

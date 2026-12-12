@@ -32,7 +32,7 @@ function PromptBubble({
   const prompt = turn.prompt ?? "";
   if (editing !== null) {
     return (
-      <div className="ml-auto flex w-full max-w-[85%] flex-col gap-2">
+      <div className="ml-auto flex w-full max-w-reader-measure flex-col gap-row-gap">
         <Textarea
           aria-label={t("transcript.edit.field")}
           value={editing}
@@ -40,7 +40,7 @@ function PromptBubble({
             setEditing(event.target.value);
           }}
         />
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-row-gap">
           <Button
             variant="outline"
             onClick={() => {
@@ -63,11 +63,11 @@ function PromptBubble({
     );
   }
   return (
-    <div className="group/prompt ml-auto flex max-w-[85%] flex-col items-end gap-1 sm:flex-row-reverse sm:items-start">
-      <p className="rounded-card bg-agent-user-message px-3 py-2 text-body whitespace-pre-wrap">
+    <div className="group/prompt ml-auto flex max-w-reader-measure flex-col items-end gap-inline-gap sm:flex-row-reverse sm:items-start">
+      <p className="rounded-card bg-agent-user-message px-padding-x py-padding-y text-body whitespace-pre-wrap">
         {prompt}
       </p>
-      <div className="flex shrink-0 gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-focus-within/prompt:opacity-100 sm:group-hover/prompt:opacity-100">
+      <div className="flex shrink-0 gap-inline-gap opacity-100 transition-opacity sm:opacity-0 sm:group-focus-within/prompt:opacity-100 sm:group-hover/prompt:opacity-100">
         <IconButton
           label={t("transcript.copy")}
           onClick={() => {
@@ -143,7 +143,7 @@ export function TurnView({
   return (
     <article
       className={cn(
-        "group/turn flex scroll-mt-20 flex-col gap-3 rounded-card",
+        "group/turn flex scroll-mt-20 flex-col gap-stack-gap rounded-card",
         focused && "ring-2 ring-ring ring-offset-4 ring-offset-background",
       )}
       data-seq={turn.seq}
@@ -186,15 +186,15 @@ export function TurnView({
       })}
       {live && <RunningStatus startedAt={turn.startedAt} />}
       {turn.end?.outcome === "failed" && (
-        <p role="alert" className="flex items-center gap-2 text-caption text-status-danger-fg">
-          <span aria-hidden className="size-2 shrink-0 rounded-full bg-status-danger-fg" />
+        <p role="alert" className="flex items-center gap-row-gap text-caption text-status-danger-fg">
+          <span aria-hidden className="size-indicator shrink-0 rounded-pill bg-status-danger-fg" />
           {t("transcript.failed", { reason: turn.end.reason })}
         </p>
       )}
       {turn.end !== null && (
         <footer
           className={cn(
-            "flex flex-wrap items-center gap-2 text-caption text-muted-foreground",
+            "flex flex-wrap items-center gap-row-gap text-caption text-muted-foreground",
             !last &&
               "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/turn:opacity-100 [@media(hover:hover)]:group-hover/turn:opacity-100",
           )}

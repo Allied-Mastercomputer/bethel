@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 /** The value of a choice that leaves the setting to the host. */
 const HOST_DEFAULT = "*";
 
-const chip = "h-8 gap-1 rounded-pill px-3 text-label";
+const chip = "h-control-sm gap-inline-gap rounded-pill px-padding-x text-label";
 
 /** The mode of the session's next turns as a compact choice (the model and effort live in the model seat). */
 export function SessionChips({
@@ -20,7 +20,7 @@ export function SessionChips({
   const { t } = useI18n();
   const value = (current: string | null) => current ?? HOST_DEFAULT;
   return (
-    <div className="flex min-w-0 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto">
+    <div className="flex min-w-0 [scrollbar-width:none] items-center gap-row-gap overflow-x-auto">
       <Select
         value={value(settings.mode)}
         onValueChange={(picked) => {

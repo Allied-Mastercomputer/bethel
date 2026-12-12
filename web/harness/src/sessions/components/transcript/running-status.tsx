@@ -21,11 +21,11 @@ export function RunningStatus({ startedAt }: { readonly startedAt: string | null
   const started = startedAt === null ? null : Date.parse(startedAt);
   const elapsed = started === null || Number.isNaN(started) ? null : Math.max(now - started, 1000);
   return (
-    <div className="flex items-center gap-2 text-caption text-muted-foreground">
+    <div className="flex items-center gap-row-gap text-caption text-muted-foreground">
       <span role="status" className="sr-only">
         {t("transcript.running.started")}
       </span>
-      <LoaderCircleIcon aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />
+      <LoaderCircleIcon aria-hidden className="size-icon animate-spin motion-reduce:animate-none" />
       <span aria-hidden>{t("transcript.running")}</span>
       {elapsed !== null && (
         <span aria-hidden className="tabular-nums">

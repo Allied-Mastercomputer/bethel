@@ -28,9 +28,9 @@ export function SessionGroups({
     }
   };
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-region-gap">
       {groups.map((group) => (
-        <section key={group.key} aria-label={heading(group)} className="flex flex-col gap-2">
+        <section key={group.key} aria-label={heading(group)} className="flex flex-col gap-row-gap">
           <h2 className="text-label text-text-section">{heading(group)}</h2>
           <ul className="flex flex-col divide-y rounded-card border">
             {group.rows.map((row) => (

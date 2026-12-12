@@ -20,38 +20,38 @@ export function AttachmentChips({
     return null;
   }
   const chip =
-    "flex items-center gap-1 rounded-pill border bg-secondary py-0.5 pr-1 pl-2 text-caption";
+    "flex items-center gap-inline-gap rounded-pill border bg-secondary py-inset-tight pr-inset-tight pl-inset text-caption";
   return (
-    <ul aria-label={t("composer.attachments")} className="flex flex-wrap gap-1.5">
+    <ul aria-label={t("composer.attachments")} className="flex flex-wrap gap-row-gap">
       {units.map((unit, index) => (
         <li key={`${unit.kind}:${unit.key}`} className={chip}>
-          <AtSignIcon aria-hidden className="size-3" />
+          <AtSignIcon aria-hidden className="size-icon-sm" />
           {unit.label}
           <button
             type="button"
-            className="rounded-pill p-0.5 hover:bg-surface-hover"
+            className="rounded-pill p-inset-tight hover:bg-surface-hover"
             aria-label={t("composer.remove", { name: unit.label })}
             onClick={() => {
               onRemoveUnit(index);
             }}
           >
-            <XIcon aria-hidden className="size-3" />
+            <XIcon aria-hidden className="size-icon-sm" />
           </button>
         </li>
       ))}
       {images.map((image, index) => (
         <li key={`${image.name}:${String(index)}`} className={chip}>
-          <ImageIcon aria-hidden className="size-3" />
+          <ImageIcon aria-hidden className="size-icon-sm" />
           {image.name}
           <button
             type="button"
-            className="rounded-pill p-0.5 hover:bg-surface-hover"
+            className="rounded-pill p-inset-tight hover:bg-surface-hover"
             aria-label={t("composer.remove", { name: image.name })}
             onClick={() => {
               onRemoveImage(index);
             }}
           >
-            <XIcon aria-hidden className="size-3" />
+            <XIcon aria-hidden className="size-icon-sm" />
           </button>
         </li>
       ))}

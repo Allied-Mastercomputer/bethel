@@ -27,7 +27,7 @@ export function ShellHeader({
   const { brand, headerItems } = useHarness();
   const drawer = sidebarMode === "drawer";
   return (
-    <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-background/95 px-(--spacing-padding-x) backdrop-blur">
+    <header className="sticky top-0 z-40 flex h-header-height items-center gap-row-gap border-b bg-background/95 px-(--spacing-padding-x) backdrop-blur">
       {drawer && (
         <>
           <IconButton label={t("nav.open")} onClick={onOpenNavigation}>
@@ -38,7 +38,7 @@ export function ShellHeader({
           </div>
         </>
       )}
-      <div className="ml-auto flex items-center gap-1 sm:gap-2">
+      <div className="ml-auto flex items-center gap-inline-gap sm:gap-row-gap">
         <ConnectionBadge />
         <IconButton label={t("palette.open")} onClick={onOpenPalette}>
           <SearchIcon aria-hidden />

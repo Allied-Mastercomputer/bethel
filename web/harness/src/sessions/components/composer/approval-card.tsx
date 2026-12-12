@@ -63,14 +63,14 @@ export function ApprovalCard({
     <section
       ref={setCard}
       aria-label={title}
-      className="flex flex-col gap-3 rounded-card border border-harness-approval bg-background p-3"
+      className="flex flex-col gap-stack-gap rounded-card border border-harness-approval bg-background p-inset-wide"
     >
-      <header className="flex items-center gap-2">
-        <ShieldQuestionIcon aria-hidden className="size-4 text-harness-approval" />
+      <header className="flex items-center gap-row-gap">
+        <ShieldQuestionIcon aria-hidden className="size-icon text-harness-approval" />
         <h2 className="text-label font-medium">{title}</h2>
         <IconButton
           label={t("transcript.pending.close")}
-          className="ml-auto size-7"
+          className="ml-auto size-control-sm"
           onClick={onClose}
         >
           <XIcon aria-hidden />
@@ -81,7 +81,7 @@ export function ApprovalCard({
         <p className="text-caption text-muted-foreground">{request.reason}</p>
       )}
       <p className="text-caption text-muted-foreground">{t("transcript.approval.keys")}</p>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-row-gap">
         <Button
           disabled={sent}
           onClick={() => {

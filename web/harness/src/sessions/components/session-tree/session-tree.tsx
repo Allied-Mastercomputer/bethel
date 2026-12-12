@@ -68,9 +68,9 @@ export function SessionTree({
   const bookGroups = groups.filter((group) => group.kind === "book");
 
   return (
-    <nav aria-label={t("tree.label")} className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 className="px-1 text-caption font-medium text-text-section">{t("tree.books")}</h2>
+    <nav aria-label={t("tree.label")} className="flex flex-col gap-section-gap">
+      <div className="flex flex-col gap-inline-gap">
+        <h2 className="px-inset-tight text-caption font-medium text-text-section">{t("tree.books")}</h2>
         {bookGroups.map((group) => (
           <TreeGroup
             key={group.key}

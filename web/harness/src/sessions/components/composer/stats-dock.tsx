@@ -31,7 +31,7 @@ export function StatsDock({
   const context = usage?.context ?? null;
   const percent = context === null ? null : Math.round((context.used / context.limit) * 100);
   return (
-    <div className="flex flex-wrap items-center justify-end gap-1 text-caption text-muted-foreground">
+    <div className="flex flex-wrap items-center justify-end gap-inline-gap text-caption text-muted-foreground">
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="ghost" size="sm">
@@ -44,7 +44,7 @@ export function StatsDock({
           <DialogHeader>
             <DialogTitle>{t("dock.activity")}</DialogTitle>
           </DialogHeader>
-          <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-body">
+          <dl className="grid grid-cols-[1fr_auto] gap-x-section-gap gap-y-inline-gap text-body">
             <dt className="text-muted-foreground">{t("dock.turns")}</dt>
             <dd className="tabular-nums">{activity.turns}</dd>
             <dt className="text-muted-foreground">{t("dock.steps")}</dt>
@@ -71,7 +71,7 @@ export function StatsDock({
               <DialogTitle>{t("usage.title")}</DialogTitle>
             </DialogHeader>
             {context !== null && percent !== null && (
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-inline-gap">
                 <Progress value={percent} aria-label={t("usage.context")} />
                 <p className="text-caption text-muted-foreground">
                   {t("usage.contextLine", {
@@ -81,7 +81,7 @@ export function StatsDock({
                 </p>
               </div>
             )}
-            <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-body">
+            <dl className="grid grid-cols-[1fr_auto] gap-x-section-gap gap-y-inline-gap text-body">
               <dt className="text-muted-foreground">{t("usage.input")}</dt>
               <dd className="tabular-nums">{formatTokens(usage.total.tokens.input, language)}</dd>
               <dt className="text-muted-foreground">{t("usage.output")}</dt>

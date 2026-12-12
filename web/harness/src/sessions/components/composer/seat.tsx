@@ -35,9 +35,9 @@ export function ComposerSeat({
   const reopen = pending[0];
   if (first === undefined) {
     return (
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-row-gap">
         {reopen !== undefined && (
-          <p className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-row-gap text-caption text-muted-foreground">
             {t("transcript.pending.closed", { count: pending.length })}
             <Button
               variant="link"
@@ -57,7 +57,7 @@ export function ComposerSeat({
   }
   const waiting = pending.length - 1;
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-row-gap">
       {first.kind === "approval" ? (
         <ApprovalCard
           key={first.key}

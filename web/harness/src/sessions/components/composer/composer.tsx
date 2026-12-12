@@ -184,7 +184,7 @@ export function Composer({
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-row-gap">
       {open && (
         <SuggestionList
           id={listId}
@@ -204,12 +204,12 @@ export function Composer({
           setImages((current) => current.filter((_, i) => i !== index));
         }}
       />
-      <div className="flex flex-col gap-2 rounded-card border bg-card p-2 focus-within:border-ring">
+      <div className="flex flex-col gap-row-gap rounded-card border bg-card p-inset focus-within:border-ring">
         <Textarea
           ref={field}
           aria-label={t("composer.field")}
           placeholder={t(running ? "composer.placeholder.running" : "composer.placeholder")}
-          className="max-h-(--spacing-composer-max-height) min-h-(--spacing-composer-min-height) resize-none border-0 bg-transparent p-1 text-prose shadow-none focus-visible:ring-0 dark:bg-transparent"
+          className="max-h-(--spacing-composer-max-height) min-h-(--spacing-composer-min-height) resize-none border-0 bg-transparent p-inset-tight text-prose shadow-none focus-visible:ring-0 dark:bg-transparent"
           value={text}
           role="combobox"
           aria-expanded={open}
@@ -228,7 +228,7 @@ export function Composer({
             }
           }}
         />
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-row-gap">
           <input
             ref={picker}
             type="file"
@@ -247,7 +247,7 @@ export function Composer({
             <div
               role="radiogroup"
               aria-label={t("composer.when")}
-              className="flex rounded-control border p-0.5"
+              className="flex rounded-control border p-inset-tight"
             >
               {(["steer", "queue"] as const).map((choice) => (
                 <button
@@ -255,7 +255,7 @@ export function Composer({
                   type="button"
                   role="radio"
                   aria-checked={when === choice}
-                  className="rounded-control px-2 py-1 text-label aria-checked:bg-accent aria-checked:text-accent-foreground"
+                  className="rounded-control px-item-padding-x py-item-padding-y text-label aria-checked:bg-accent aria-checked:text-accent-foreground"
                   onClick={() => {
                     setWhen(choice);
                   }}

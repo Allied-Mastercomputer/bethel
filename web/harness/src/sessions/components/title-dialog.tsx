@@ -45,7 +45,7 @@ export function TitleDialog({
       }}
     >
       <DialogContent closeLabel={t("overlay.close")}>
-        <form onSubmit={submit} className="flex flex-col gap-4">
+        <form onSubmit={submit} className="flex flex-col gap-section-gap">
           <DialogHeader>
             <DialogTitle>{heading}</DialogTitle>
             <DialogDescription>{description}</DialogDescription>

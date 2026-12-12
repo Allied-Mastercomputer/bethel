@@ -74,7 +74,7 @@ export function SessionsPage() {
   return (
     <Page width="chat">
       <PageHeader title={t("sessions.title")} description={t("sessions.description")}>
-        <div className="pt-2">
+        <div className="pt-inset">
           <Button
             onClick={() => {
               setParam("new", "1", "");
@@ -96,7 +96,7 @@ export function SessionsPage() {
           setParam("book", value, EVERY_BOOK);
         }}
       />
-      {sessions.isPending && <Skeleton className="h-24" />}
+      {sessions.isPending && <Skeleton className="h-placeholder-height" />}
       {sessions.isError && (
         <p role="alert" className="text-body text-destructive">
           {message(sessions.error)}

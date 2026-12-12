@@ -20,7 +20,7 @@ export const diffPanel: PanelTabKind<DiffTab> = {
   format: ({ session, seq }) => `${session}/${String(seq)}`,
   title: ({ seq }, t) => t("panel.kind.diff", { seq }),
   View: ({ params }) => (
-    <div className="p-4">
+    <div className="p-panel-padding">
       <DiffView session={params.session} seq={params.seq} />
     </div>
   ),

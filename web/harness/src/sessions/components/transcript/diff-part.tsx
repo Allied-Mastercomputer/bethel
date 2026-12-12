@@ -30,11 +30,11 @@ export function DiffTable({
   const { t } = useI18n();
   return (
     <figure className="overflow-hidden rounded-card border">
-      <figcaption className="flex items-center gap-2 border-b px-3 py-1 font-mono text-caption">
-        <FileDiffIcon aria-hidden className="size-4 text-tool-write" />
+      <figcaption className="flex items-center gap-row-gap border-b px-padding-x py-item-padding-y font-mono text-caption">
+        <FileDiffIcon aria-hidden className="size-icon text-tool-write" />
         <span className="min-w-0 flex-1 break-all">{path}</span>
         {onOpen && (
-          <IconButton label={t("transcript.diff.open")} className="size-7" onClick={onOpen}>
+          <IconButton label={t("transcript.diff.open")} className="size-control-sm" onClick={onOpen}>
             <PanelRightOpenIcon aria-hidden />
           </IconButton>
         )}
@@ -44,14 +44,14 @@ export function DiffTable({
           <tbody>
             {lines.map((line, index) => (
               <tr key={index} className={cn(rowClass[line.change])}>
-                <td className="hidden w-10 px-2 text-right text-diff-line-number select-none sm:table-cell">
+                <td className="hidden w-control-lg px-item-padding-x text-right text-diff-line-number select-none sm:table-cell">
                   {line.old ?? ""}
                 </td>
-                <td className="hidden w-10 px-2 text-right text-diff-line-number select-none sm:table-cell">
+                <td className="hidden w-control-lg px-item-padding-x text-right text-diff-line-number select-none sm:table-cell">
                   {line.new ?? ""}
                 </td>
-                <td className="w-4 px-1 text-diff-line-number select-none">{marks[line.change]}</td>
-                <td className="pr-3 whitespace-pre-wrap">{line.text}</td>
+                <td className="w-icon px-inset-tight text-diff-line-number select-none">{marks[line.change]}</td>
+                <td className="pr-inset-wide whitespace-pre-wrap">{line.text}</td>
               </tr>
             ))}
           </tbody>

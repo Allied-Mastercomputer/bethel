@@ -162,7 +162,7 @@ export function SessionConversation({
           {message(stream.error)}
         </p>
       )}
-      {!transcript && !stream.error && <Skeleton className="h-24" />}
+      {!transcript && !stream.error && <Skeleton className="h-placeholder-height" />}
       {transcript?.turns.length === 0 && (
         <p className="text-body text-muted-foreground">{t("transcript.empty")}</p>
       )}
@@ -187,10 +187,10 @@ export function SessionConversation({
         />
       )}
       {session && (
-        <div className="sticky bottom-0 -mx-(--spacing-padding-x) mt-auto flex flex-col gap-2 bg-background/95 px-(--spacing-padding-x) pt-2 pb-[max(env(safe-area-inset-bottom),--spacing(3))] backdrop-blur md:-mx-6 md:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="sticky bottom-0 -mx-(--spacing-padding-x) mt-auto flex flex-col gap-row-gap bg-background/95 px-(--spacing-padding-x) pt-inset pb-[max(env(safe-area-inset-bottom),var(--spacing-stack-gap))] backdrop-blur md:-mx-region-gap md:px-card-padding">
+          <div className="flex flex-wrap items-center justify-between gap-row-gap">
             {settings && choices.data && (
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-row-gap">
                 <ModelSeat
                   settings={settings}
                   choices={choices.data}

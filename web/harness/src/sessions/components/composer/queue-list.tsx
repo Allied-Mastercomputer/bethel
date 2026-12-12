@@ -36,13 +36,13 @@ export function QueueList({
     return null;
   }
   return (
-    <section aria-label={t("composer.queue")} className="flex flex-col gap-1">
+    <section aria-label={t("composer.queue")} className="flex flex-col gap-inline-gap">
       <h2 className="text-caption text-muted-foreground">{t("composer.queue")}</h2>
-      <ol className="flex flex-col gap-1">
+      <ol className="flex flex-col gap-inline-gap">
         {queue.map((item, index) => (
           <li
             key={item.id}
-            className="flex items-center gap-2 rounded-control border bg-surface-sunken px-2 py-1"
+            className="flex items-center gap-row-gap rounded-control border bg-surface-sunken px-item-padding-x py-item-padding-y"
           >
             {editing?.id === item.id ? (
               <Input

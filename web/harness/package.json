@@ -1,6 +1,6 @@
 {
   "name": "@allied/harness-web",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "The web parts of a harness: the app frame, the right panel and slots, client preferences, commands with their confirm policy, followed streams, i18n, and the agent sessions (tree, transcript, composer), generic over the API's method table",
   "license": "MIT OR Apache-2.0",
   "type": "module",
@@ -17,6 +17,10 @@
     "./api/query-view": "./src/api/query-view.tsx",
     "./api/use-command": "./src/api/use-command.ts",
     "./api/use-follow": "./src/api/use-follow.ts",
+    "./appearance/appearance-context": "./src/appearance/appearance-context.ts",
+    "./appearance/appearance-menu": "./src/appearance/appearance-menu.tsx",
+    "./appearance/appearance-provider": "./src/appearance/appearance-provider.tsx",
+    "./appearance/settings": "./src/appearance/settings.ts",
     "./confirm/confirm-context": "./src/confirm/confirm-context.ts",
     "./confirm/confirm-provider": "./src/confirm/confirm-provider.tsx",
     "./fixtures": "./fixtures/index.ts",
@@ -141,8 +145,9 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
+    "lint:tokens": "allied-lint src",
     "test": "vitest run",
-    "check": "pnpm typecheck && pnpm test"
+    "check": "pnpm typecheck && pnpm lint:tokens && pnpm test"
   },
   "peerDependencies": {
     "react": "^19.3.1",
@@ -157,9 +162,10 @@
     "@allied/ui": "*"
   },
   "devDependencies": {
+    "@allied/lint": "github:Allied-Mastercomputer/roselle#v0.9.1&path:/web/lint",
     "@allied/remote": "github:Allied-Mastercomputer/bethel#v0.5.0&path:/web/remote",
-    "@allied/tokens": "github:Allied-Mastercomputer/roselle#v0.3.0&path:/web/tokens",
-    "@allied/ui": "github:Allied-Mastercomputer/roselle#v0.3.0&path:/web/ui",
+    "@allied/tokens": "github:Allied-Mastercomputer/roselle#v0.9.1&path:/web/tokens",
+    "@allied/ui": "github:Allied-Mastercomputer/roselle#v0.9.1&path:/web/ui",
     "@streamdown/cjk": "1.0.5",
     "@tanstack/react-query": "5.108.7",
     "@testing-library/dom": "10.4.2",

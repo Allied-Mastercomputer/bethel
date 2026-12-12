@@ -21,20 +21,20 @@ export function EchoList({
     return null;
   }
   return (
-    <ol aria-label={t("composer.echo.sending")} className="flex flex-col gap-2">
+    <ol aria-label={t("composer.echo.sending")} className="flex flex-col gap-row-gap">
       {echoes.map((echo) => (
-        <li key={echo.id} className="ml-auto flex max-w-[85%] flex-col items-end gap-1">
+        <li key={echo.id} className="ml-auto flex max-w-reader-measure flex-col items-end gap-inline-gap">
           <p
             className={cn(
-              "rounded-card bg-agent-user-message px-3 py-2 text-body whitespace-pre-wrap",
+              "rounded-card bg-agent-user-message px-padding-x py-padding-y text-body whitespace-pre-wrap",
               !echo.failed && "opacity-60",
             )}
           >
             {echo.text}
           </p>
           {echo.failed ? (
-            <p role="alert" className="flex items-center gap-2 text-caption text-status-danger-fg">
-              <span aria-hidden className="size-2 rounded-full bg-status-danger-fg" />
+            <p role="alert" className="flex items-center gap-row-gap text-caption text-status-danger-fg">
+              <span aria-hidden className="size-indicator rounded-pill bg-status-danger-fg" />
               {t("composer.echo.failed")}
               <Button
                 variant="link"

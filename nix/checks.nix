@@ -94,7 +94,7 @@ in
       inherit pkgs;
       pname = "${name}-web-harness";
       root = ../web/harness;
-      hash = "sha256-uKlxmjzVHXhtzyr9C9EVJQqvB+1BC50HayznMhgQ2ss=";
+      hash = "sha256-204a8MPvSLzCtJLUUIjcuf+AHUlANGWfo9mHW1j1bRI=";
     };
   };
 

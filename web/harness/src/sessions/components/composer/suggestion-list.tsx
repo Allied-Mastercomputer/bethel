@@ -26,7 +26,7 @@ export function SuggestionList({
       id={id}
       role="listbox"
       aria-label={label}
-      className="max-h-60 overflow-y-auto rounded-overlay border bg-popover p-1 shadow-popover"
+      className="max-h-menu-max-height overflow-y-auto rounded-overlay border bg-popover p-inset-tight shadow-popover"
     >
       {items.map((item, index) => (
         <div
@@ -36,7 +36,7 @@ export function SuggestionList({
           tabIndex={-1}
           aria-selected={index === selected}
           className={cn(
-            "flex cursor-default flex-col rounded-control px-2 py-1.5",
+            "flex cursor-default flex-col rounded-control px-item-padding-x py-item-padding-y",
             index === selected && "bg-accent text-accent-foreground",
           )}
           onMouseDown={(event) => {

@@ -37,17 +37,17 @@ export function RightPanel({
     }
     event.preventDefault();
     panel.focus(tabId(next));
-    strip.current?.querySelectorAll<HTMLElement>("[role=tab]")[tabs.indexOf(next)]?.focus();
+    strip.current?.querySelectorAll<HTMLElement>("[data-panel-tab]")[tabs.indexOf(next)]?.focus();
   };
 
   return (
     <section aria-label={t("panel.label")} className="flex h-full min-w-0 flex-col bg-background">
-      <div className="flex h-14 shrink-0 items-center gap-1 border-b px-2">
+      <div className="flex h-header-height shrink-0 items-center gap-inline-gap border-b px-item-padding-x">
         <div
           ref={strip}
-          role="tablist"
+          role="toolbar"
           aria-label={t("panel.tabs")}
-          className="flex min-w-0 flex-1 gap-1 overflow-x-auto"
+          className="flex min-w-0 flex-1 gap-inline-gap overflow-x-auto"
         >
           {tabs.map((tab, index) => {
             const kind = kinds.get(tab.kind);
@@ -58,19 +58,18 @@ export function RightPanel({
               <div
                 key={tabId(tab)}
                 className={cn(
-                  "flex max-w-56 min-w-0 shrink items-center rounded-control",
+                  "flex max-w-menu-width min-w-0 shrink items-center rounded-control",
                   selected ? "bg-surface-active" : "[@media(hover:hover)]:hover:bg-accent",
                 )}
               >
                 <button
                   type="button"
-                  role="tab"
+                  data-panel-tab
                   id={`${base}-tab-${String(index)}`}
-                  aria-selected={selected}
-                  aria-controls={`${base}-body`}
+                  aria-pressed={selected}
                   tabIndex={selected ? 0 : -1}
                   onKeyDown={onKeyDown}
-                  className="flex h-8 min-w-0 items-center gap-1.5 pl-2 text-label outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0"
+                  className="flex h-control-sm min-w-0 items-center gap-row-gap pl-inset text-label outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-icon [&_svg]:shrink-0"
                   onClick={() => {
                     panel.focus(tabId(tab));
                   }}
@@ -80,7 +79,7 @@ export function RightPanel({
                 </button>
                 <IconButton
                   label={t("panel.closeTab", { title })}
-                  className="size-7"
+                  className="size-control-sm"
                   onClick={() => {
                     panel.close(tabId(tab));
                   }}
@@ -104,13 +103,13 @@ export function RightPanel({
         </IconButton>
       </div>
       {current === undefined ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-row-gap p-card-padding text-center">
           <p className="text-label">{t("panel.empty")}</p>
-          <p className="max-w-72 text-caption text-muted-foreground">{t("panel.emptyHint")}</p>
+          <p className="max-w-popover-width text-caption text-muted-foreground">{t("panel.emptyHint")}</p>
         </div>
       ) : (
         <div
-          role="tabpanel"
+          role="region"
           id={`${base}-body`}
           aria-labelledby={`${base}-tab-${String(active)}`}
           className="min-h-0 flex-1 overflow-auto"

@@ -11,7 +11,7 @@ import type { SidebarMode } from "./layout-store";
 import { useHarness, type NavItem } from "../harness/harness-context";
 
 const linkVariants = cva(
-  "relative flex h-(--spacing-control-height) items-center gap-3 rounded-control text-label transition-colors ease-fade outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative flex h-(--spacing-control-height) items-center gap-stack-gap rounded-control text-label transition-colors ease-fade outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-icon [&_svg]:shrink-0",
   {
     variants: {
       active: {
@@ -55,8 +55,8 @@ function NavEntry({
         <span
           aria-hidden
           className={cn(
-            "rounded-full bg-primary px-1.5 text-caption text-primary-foreground tabular-nums",
-            rail ? "absolute top-0.5 right-1 min-w-4 text-center" : "ml-auto",
+            "rounded-pill bg-primary px-inset text-caption text-primary-foreground tabular-nums",
+            rail ? "absolute top-inset-tight right-inset-tight min-w-icon text-center" : "ml-auto",
           )}
         >
           {count}
@@ -109,8 +109,8 @@ export function Sidebar({
   };
 
   return (
-    <div className={cn("flex h-full min-h-0 flex-col gap-4", rail ? "items-stretch px-2" : "px-3")}>
-      <div className={cn("flex h-12 shrink-0 items-center gap-2", rail && "justify-center")}>
+    <div className={cn("flex h-full min-h-0 flex-col gap-section-gap", rail ? "items-stretch px-item-padding-x" : "px-padding-x")}>
+      <div className={cn("flex h-control-lg shrink-0 items-center gap-row-gap", rail && "justify-center")}>
         {!rail && brand}
         {onToggle && (
           <IconButton
@@ -137,7 +137,7 @@ export function Sidebar({
           {t("sidebar.newSession")}
         </Button>
       )}
-      <nav aria-label={t("nav.label")} className="flex flex-col gap-1">
+      <nav aria-label={t("nav.label")} className="flex flex-col gap-inline-gap">
         {main.map((item) => (
           <NavEntry key={item.to} item={item} rail={rail} onNavigate={onNavigate} />
         ))}
@@ -145,7 +145,7 @@ export function Sidebar({
       <div className="min-h-0 flex-1 overflow-y-auto">{!rail && tree}</div>
       <nav
         aria-label={t("sidebar.footer")}
-        className="flex shrink-0 flex-col gap-1 border-t pt-2 pb-3"
+        className="flex shrink-0 flex-col gap-inline-gap border-t pt-inset pb-inset-wide"
       >
         {footer.map((item) => (
           <NavEntry key={item.to} item={item} rail={rail} onNavigate={onNavigate} />

@@ -40,7 +40,7 @@ export function TreeRow({
   return (
     <li
       className={cn(
-        "group flex items-center gap-1 rounded-control pr-1",
+        "group flex items-center gap-inline-gap rounded-control pr-inset-tight",
         open
           ? "bg-surface-active text-foreground"
           : "[@media(hover:hover)]:hover:bg-sidebar-accent",
@@ -50,12 +50,12 @@ export function TreeRow({
         to={`/sessions/${row.info.id}`}
         aria-current={open ? "page" : undefined}
         onClick={onNavigate}
-        className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-control pl-7 text-label outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="flex h-control-sm min-w-0 flex-1 items-center gap-row-gap rounded-control pl-control-sm text-label outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
         <span className="truncate">{title}</span>
         {row.pinned && (
           <PinIcon
-            className="size-3 shrink-0 text-muted-foreground"
+            className="size-icon-sm shrink-0 text-muted-foreground"
             aria-label={t("sessions.pinned")}
           />
         )}
@@ -63,7 +63,7 @@ export function TreeRow({
           <span
             role="img"
             aria-label={t(`tree.status.${status}`)}
-            className={cn("ml-auto size-2 shrink-0 rounded-full", dots[status])}
+            className={cn("ml-auto size-indicator shrink-0 rounded-pill", dots[status])}
           />
         )}
       </Link>
@@ -71,7 +71,7 @@ export function TreeRow({
         <DropdownMenuTrigger asChild>
           <IconButton
             label={t("sessions.actions", { title })}
-            className="size-7 data-[state=open]:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
+            className="size-control-sm data-[state=open]:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
           >
             <MoreHorizontalIcon aria-hidden />
           </IconButton>

@@ -53,16 +53,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797047791,
-        "narHash": "sha256-JgJuvGYsddkb3iX1xeYWobxq2t6tZybuxC9pU2ja4Q8=",
+        "lastModified": 1797060715,
+        "narHash": "sha256-gAzOHMGKu/lLg6nn8EsUMjq1FeKCBcTSk2IQqy+e8rE=",
         "owner": "Allied-Mastercomputer",
         "repo": "roselle",
-        "rev": "643b0fc76d6b7736d1ef1b5573f66e1bb95fd96c",
+        "rev": "82188f90c8af69e9e860c5e096d2295c1e7fc015",
         "type": "github"
       },
       "original": {
         "owner": "Allied-Mastercomputer",
-        "ref": "v0.8.0",
+        "ref": "v0.9.1",
         "repo": "roselle",
         "type": "github"
       }

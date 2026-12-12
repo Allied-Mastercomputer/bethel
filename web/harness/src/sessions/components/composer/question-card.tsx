@@ -54,14 +54,14 @@ export function QuestionCard({
   return (
     <section
       aria-label={t("transcript.question.title")}
-      className="flex flex-col gap-3 rounded-card border border-status-info-border bg-background p-3"
+      className="flex flex-col gap-stack-gap rounded-card border border-status-info-border bg-background p-inset-wide"
     >
-      <header className="flex items-center gap-2 text-status-info-fg">
-        <MessageCircleQuestionIcon aria-hidden className="size-4" />
+      <header className="flex items-center gap-row-gap text-status-info-fg">
+        <MessageCircleQuestionIcon aria-hidden className="size-icon" />
         <h2 className="text-label font-medium">{t("transcript.question.title")}</h2>
         <IconButton
           label={t("transcript.pending.close")}
-          className="ml-auto size-7"
+          className="ml-auto size-control-sm"
           onClick={onClose}
         >
           <XIcon aria-hidden />
@@ -83,7 +83,7 @@ export function QuestionCard({
         </Button>
       )}
       {request.options.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-row-gap">
           {request.options.map((option) => (
             <Button
               key={option}
@@ -98,13 +98,13 @@ export function QuestionCard({
           ))}
         </div>
       )}
-      <form onSubmit={submit} className="flex flex-wrap gap-2">
+      <form onSubmit={submit} className="flex flex-wrap gap-row-gap">
         <Input
           aria-label={t("transcript.question.own")}
           placeholder={t("transcript.question.own")}
           value={text}
           disabled={sent}
-          className="min-w-48 flex-1 [@media(pointer:coarse)]:text-base"
+          className="min-w-menu-width flex-1 [@media(pointer:coarse)]:text-body"
           onChange={(event) => {
             setText(event.target.value);
             if (event.target.value === "") {

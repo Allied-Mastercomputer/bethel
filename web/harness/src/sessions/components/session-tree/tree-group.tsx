@@ -37,18 +37,18 @@ export function TreeGroup({
   const visible = watermark(rows, shown, open);
   return (
     <div role="group" aria-label={name} className="flex flex-col">
-      <div className="group/header flex items-center gap-1 rounded-control pr-1 [@media(hover:hover)]:hover:bg-sidebar-accent">
+      <div className="group/header flex items-center gap-inline-gap rounded-control pr-inset-tight [@media(hover:hover)]:hover:bg-sidebar-accent">
         <button
           type="button"
           aria-expanded={expanded}
           aria-controls={body}
           onClick={toggle}
-          className="flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-control pl-1 text-label font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex h-control-sm min-w-0 flex-1 items-center gap-row-gap rounded-control pl-inset-tight text-label font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <ChevronRightIcon
             aria-hidden
             className={cn(
-              "size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none",
+              "size-icon shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none",
               expanded && "rotate-90",
             )}
           />
@@ -56,18 +56,18 @@ export function TreeGroup({
         </button>
         <IconButton
           label={t("tree.newIn", { name })}
-          className="size-7 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/header:opacity-100 [@media(hover:hover)]:group-hover/header:opacity-100"
+          className="size-control-sm [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/header:opacity-100 [@media(hover:hover)]:group-hover/header:opacity-100"
           onClick={onNew}
         >
           <PlusIcon aria-hidden />
         </IconButton>
       </div>
       {expanded && (
-        <div id={body} className="flex flex-col gap-0.5">
+        <div id={body} className="flex flex-col gap-inline-gap">
           {rows.length === 0 ? (
-            <p className="py-1 pl-7 text-caption text-muted-foreground">{t("tree.empty")}</p>
+            <p className="py-item-padding-y pl-control-sm text-caption text-muted-foreground">{t("tree.empty")}</p>
           ) : (
-            <ul className="flex flex-col gap-0.5">
+            <ul className="flex flex-col gap-inline-gap">
               {visible.rows.map((row) => (
                 <TreeRow
                   key={row.info.id}
@@ -81,7 +81,7 @@ export function TreeGroup({
             </ul>
           )}
           {(visible.hidden > 0 || shown > STEP) && (
-            <div className="flex gap-1 pl-5">
+            <div className="flex gap-inline-gap pl-panel-padding">
               {visible.hidden > 0 && (
                 <Button
                   variant="link"

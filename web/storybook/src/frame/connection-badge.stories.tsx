@@ -8,7 +8,7 @@ export default meta;
 /** Every connection state. */
 export const States: StoryObj = {
   render: () => (
-    <div className="flex gap-2">
+    <div className="flex gap-row-gap">
       {(["connecting", "open", "reconnecting", "closed"] as const).map((status) => (
         <Stage key={status} status={status} toaster={false}>
           <ConnectionBadge />

@@ -81,19 +81,19 @@ export function ModelSeat({
           role="combobox"
           aria-expanded={open}
           aria-label={t("chips.model")}
-          className="h-8 max-w-56 min-w-0 gap-1 rounded-pill px-3 text-label"
+          className="h-control-sm max-w-menu-width min-w-0 gap-inline-gap rounded-pill px-padding-x text-label"
         >
           <CpuIcon aria-hidden />
           <span className="hidden truncate sm:inline">{label}</span>
           <span className="sr-only sm:hidden">{label}</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-72 p-0">
+      <PopoverContent align="start" className="w-popover-width p-0">
         <Command filter={(value, search, keywords) => modelMatch(keywords?.[0] ?? value, search)}>
           {choices.models.length > SEARCH_ABOVE && (
             <CommandInput
               placeholder={t("seat.search")}
-              className="[@media(pointer:coarse)]:text-base"
+              className="[@media(pointer:coarse)]:text-body"
             />
           )}
           <CommandList>
@@ -142,7 +142,7 @@ export function ModelSeat({
           <div
             role="radiogroup"
             aria-label={t("chips.effort")}
-            className="flex flex-wrap gap-1 border-t p-2"
+            className="flex flex-wrap gap-inline-gap border-t p-inset"
           >
             {[null, ...choices.efforts].map((choice) => (
               <Button

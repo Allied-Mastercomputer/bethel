@@ -33,7 +33,7 @@ export function TurnControl({
           : t("transcript.turn.completedNoTime");
   const text = <span className="text-caption tabular-nums">{label}</span>;
   if (!foldable) {
-    return <div className="my-1 flex items-center gap-1 text-muted-foreground">{text}</div>;
+    return <div className="my-inline-gap flex items-center gap-inline-gap text-muted-foreground">{text}</div>;
   }
   return (
     <button
@@ -41,13 +41,13 @@ export function TurnControl({
       aria-expanded={!folded}
       aria-label={`${label}. ${t("transcript.turn.toggle")}`}
       onClick={onToggle}
-      className="group/control my-1 flex w-fit items-center gap-1 rounded-control text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [@media(hover:hover)]:hover:text-foreground"
+      className="group/control my-inline-gap flex w-fit items-center gap-inline-gap rounded-control text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [@media(hover:hover)]:hover:text-foreground"
     >
       {text}
       <ChevronRightIcon
         aria-hidden
         className={cn(
-          "size-4 transition-transform motion-reduce:transition-none",
+          "size-icon transition-transform motion-reduce:transition-none",
           !folded && "rotate-90",
         )}
       />

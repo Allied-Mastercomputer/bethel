@@ -68,7 +68,7 @@ export function Transcript({
 
   return (
     <TranscriptContext value={{ book }}>
-      <div ref={list} className="flex flex-col gap-8">
+      <div ref={list} className="flex flex-col gap-region-gap">
         {turns.map((turn, index) => (
           <TurnView
             key={turn.seq}
@@ -86,7 +86,7 @@ export function Transcript({
           <Button
             variant="outline"
             size="sm"
-            className="sticky bottom-48 self-center rounded-pill"
+            className="sticky bottom-card-padding self-center rounded-pill"
             onClick={() => {
               setFollow((current) => followTail(current, { type: "jump" }));
               end.current?.scrollIntoView({ block: "end", behavior: "smooth" });

@@ -13,7 +13,7 @@ export function QueryView<T>({
 }) {
   const message = useApiErrorMessage();
   if (query.isPending) {
-    return <Skeleton className="h-24" />;
+    return <Skeleton className="h-placeholder-height" />;
   }
   if (query.isError) {
     return (

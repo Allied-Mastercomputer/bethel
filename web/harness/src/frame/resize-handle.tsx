@@ -67,8 +67,8 @@ export function ResizeHandle({
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
       className={cn(
-        "[@media(hover:hover)]:hover:after:bg-border-strong absolute inset-y-0 z-10 w-2 cursor-col-resize touch-none outline-none after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:transition-colors focus-visible:after:w-0.5 focus-visible:after:bg-ring",
-        edge === "end" ? "-right-1" : "-left-1",
+        "[@media(hover:hover)]:hover:after:bg-border-strong absolute inset-y-0 z-10 w-indicator cursor-col-resize touch-none outline-none after:absolute after:inset-y-0 after:left-inset-tight/2 after:w-hairline-width after:-translate-x-1/2 after:transition-colors focus-visible:after:w-bar focus-visible:after:bg-ring",
+        edge === "end" ? "-right-inset-tight" : "-left-inset-tight",
       )}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

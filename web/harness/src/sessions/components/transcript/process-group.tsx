@@ -57,7 +57,7 @@ export function ProcessGroup({
   });
 
   return (
-    <section aria-label={title} className="flex flex-col gap-2">
+    <section aria-label={title} className="flex flex-col gap-row-gap">
       {view.header !== "hidden" && (
         <button
           type="button"
@@ -66,16 +66,16 @@ export function ProcessGroup({
           onClick={() => {
             setOpen(!shown);
           }}
-          className="group/header flex min-w-0 items-center gap-2 rounded-control text-left text-label text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="group/header flex min-w-0 items-center gap-row-gap rounded-control text-left text-label text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
-          <span className="relative flex size-4 shrink-0 items-center justify-center">
+          <span className="relative flex size-icon shrink-0 items-center justify-center">
             {running ? (
               <LoaderCircleIcon
                 aria-hidden
-                className="size-4 animate-spin motion-reduce:animate-none"
+                className="size-icon animate-spin motion-reduce:animate-none"
               />
             ) : (
-              <Icon aria-hidden className="size-4" />
+              <Icon aria-hidden className="size-icon" />
             )}
           </span>
           {/* the spinner shows the run; the title keeps full contrast */}
@@ -91,22 +91,22 @@ export function ProcessGroup({
           <ChevronRightIcon
             aria-hidden
             className={cn(
-              "size-4 shrink-0 transition-transform motion-reduce:transition-none [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/header:opacity-100 [@media(hover:hover)]:group-focus-visible/header:opacity-100",
+              "size-icon shrink-0 transition-transform motion-reduce:transition-none [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/header:opacity-100 [@media(hover:hover)]:group-focus-visible/header:opacity-100",
               shown && "rotate-90",
             )}
           />
         </button>
       )}
       {preview !== "" && (
-        <p className="truncate pl-6 text-caption text-muted-foreground">{preview}</p>
+        <p className="truncate pl-card-padding text-caption text-muted-foreground">{preview}</p>
       )}
       {shown && (
         <div
           id={body}
           ref={scroller}
           className={cn(
-            "flex flex-col gap-1 pl-6",
-            view.body !== "uncapped" && "max-h-[min(400px,50vh)] overflow-y-auto",
+            "flex flex-col gap-inline-gap pl-card-padding",
+            view.body !== "uncapped" && "max-h-menu-max-height overflow-y-auto",
           )}
         >
           {group.parts.map((part, index) => (
