@@ -1,6 +1,6 @@
 {
   "name": "@allied/harness-web",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "The web parts of a harness: the app frame, the right panel and slots, client preferences, commands with their confirm policy, followed streams, i18n, and the agent sessions (tree, transcript, composer), generic over the API's method table",
   "license": "MIT OR Apache-2.0",
   "type": "module",
@@ -20,6 +20,10 @@
     "./appearance/appearance-context": "./src/appearance/appearance-context.ts",
     "./appearance/appearance-menu": "./src/appearance/appearance-menu.tsx",
     "./appearance/appearance-provider": "./src/appearance/appearance-provider.tsx",
+    "./appearance/boot": {
+      "types": "./src/appearance/boot.d.ts",
+      "default": "./src/appearance/boot.js"
+    },
     "./appearance/settings": "./src/appearance/settings.ts",
     "./confirm/confirm-context": "./src/confirm/confirm-context.ts",
     "./confirm/confirm-provider": "./src/confirm/confirm-provider.tsx",

@@ -10,20 +10,25 @@ function modules(dir: string): string[] {
     if (statSync(path).isDirectory()) {
       return name === "gen" ? [] : modules(path);
     }
-    return /\.(tsx?|css)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [relative(root, path)] : [];
+    return /\.(tsx?|js|css)$/.test(name) && !/\.test\.tsx?$/.test(name) && !/\.d\.ts$/.test(name)
+      ? [relative(root, path)]
+      : [];
   });
 }
 
 describe("the package's exports", () => {
-  // a stylesheet keeps its extension in its export: it is imported by its file name
+  // a stylesheet keeps its extension in its export: it is imported by its file name; a plain JavaScript module
+  // names its types (its .d.ts) beside it
   it("name every module and stylesheet under its path", () => {
     const { exports } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
-      exports: Record<string, string>;
+      exports: Record<string, string | { types: string; default: string }>;
     };
     const expected = Object.fromEntries(
       modules(join(root, "src")).map((path) => [
-        `./${path.replace(/^src\//, "").replace(/\.tsx?$/, "")}`,
-        `./${path}`,
+        `./${path.replace(/^src\//, "").replace(/\.(tsx?|js)$/, "")}`,
+        path.endsWith(".js")
+          ? { types: `./${path.replace(/\.js$/, ".d.ts")}`, default: `./${path}` }
+          : `./${path}`,
       ]),
     );
     const { "./gen": gen, "./fixtures": fixtures, ...rest } = exports;
