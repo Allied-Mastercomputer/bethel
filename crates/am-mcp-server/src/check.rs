@@ -1,6 +1,7 @@
 //! Arguments checked against a tool's full input schema: the object's properties (unknown and missing ones), each
 //! value's type, `pattern`, `enum`, `minimum`, `minItems` and `items`, and objects inside, at any depth. A string
-//! argument is never blank. Each refusal is the tool error's text the calling model reads.
+//! argument is never blank unless its schema says `minLength: 0`. Each refusal is the tool error's text the calling
+//! model reads.
 
 use regex::Regex;
 use serde_json::{Map, Value};
@@ -174,9 +175,10 @@ fn one(rule: &Value, value: &Value, key: &str) -> Result<(), CheckError> {
     }
 }
 
-/// Checks a string: not blank, and matching its pattern.
+/// Checks a string: not blank (unless the rule allows it with `minLength: 0`), and matching its pattern.
 fn string(rule: &Value, text: &str, key: &str) -> Result<(), CheckError> {
-    if text.trim().is_empty() {
+    let may_be_blank = rule.get("minLength").and_then(Value::as_u64) == Some(0);
+    if !may_be_blank && text.trim().is_empty() {
         return Err(CheckError::Empty(key.to_owned()));
     }
     if let Some(pattern) = rule.get("pattern").and_then(Value::as_str) {
@@ -239,6 +241,13 @@ mod tests {
             refused(&json!({"id": "run-1", "edits": [{"file": "f", "x": 1}]})),
             "unknown argument(s): edits[0].x"
         );
+    }
+
+    #[test]
+    fn min_length_zero_allows_a_blank_string() {
+        let schema = json!({"properties": {"new": {"type": "string", "minLength": 0}, "old": {"type": "string"}}});
+        assert!(check(&schema, &json!({"new": "", "old": "x"})).is_ok());
+        assert_eq!(check(&schema, &json!({"old": ""})), Err(CheckError::Empty("old".into())));
     }
 
     #[test]
