@@ -25,6 +25,7 @@ export const frame = {
   "sidebar.label": "Sidebar",
   "sidebar.footer": "More",
   "sidebar.newSession": "New session",
+  "sidebar.switchWorkspace": "Switch workspace",
   "sidebar.collapse": "Collapse the sidebar",
   "sidebar.expand": "Expand the sidebar",
   "sidebar.resize": "Resize the sidebar",

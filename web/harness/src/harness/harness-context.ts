@@ -17,6 +17,24 @@ export interface NavItem {
   readonly useCount?: () => number;
 }
 
+/** The open workspace as the sidebar's top row names it, and how the list of workspaces opens. */
+export interface WorkspaceSwitchInfo {
+  readonly title: string;
+  readonly detail?: string;
+  /** The app's mark beside the name; the brand when absent. */
+  readonly mark?: ReactNode;
+  readonly onSelect: () => void;
+}
+
+/** What the app is doing now, for the card at the foot of the sidebar. */
+export interface SidebarStatusInfo {
+  readonly title: string;
+  readonly detail?: string;
+  /** A status dot or the app's mascot in its mood. */
+  readonly indicator?: ReactNode;
+  readonly onSelect?: () => void;
+}
+
 /** A workspace sessions work in, as the session list names it. */
 export interface Workspace {
   readonly id: string;
@@ -33,6 +51,10 @@ export interface HarnessConfig {
   readonly brand: ReactNode;
   /** Controls the header shows before the panel toggle (notifications, display settings). */
   readonly headerItems?: ReactNode;
+  /** The open workspace for the sidebar's top row (the brand shows when absent or null); a hook. */
+  readonly useWorkspaceSwitch?: () => WorkspaceSwitchInfo | null;
+  /** The card at the foot of the sidebar, above the footer entries (none when absent or null); a hook. */
+  readonly useSidebarStatus?: () => SidebarStatusInfo | null;
   /** The workspaces sessions can work in, in the order the lists show them; a hook. */
   readonly useWorkspaces: () => readonly Workspace[];
   /** The units of a workspace (or of every one) whose name holds `query`, for `@` in the composer; a hook. */

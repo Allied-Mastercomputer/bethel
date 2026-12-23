@@ -9,17 +9,17 @@ importers:
   .:
     devDependencies:
       '@allied/lint':
-        specifier: github:Allied-Mastercomputer/roselle#v0.9.3&path:/web/lint
-        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/lint
+        specifier: github:Allied-Mastercomputer/roselle#v0.11.1&path:/web/lint
+        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/lint
       '@allied/remote':
         specifier: github:Allied-Mastercomputer/bethel#v0.5.0&path:/web/remote
         version: https://codeload.github.com/Allied-Mastercomputer/bethel/tar.gz/2d246d242c468c2b7dc94a43f4d7320c6793242e#path:/web/remote
       '@allied/tokens':
-        specifier: github:Allied-Mastercomputer/roselle#v0.9.3&path:/web/tokens
-        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/tokens
+        specifier: github:Allied-Mastercomputer/roselle#v0.11.1&path:/web/tokens
+        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/tokens
       '@allied/ui':
-        specifier: github:Allied-Mastercomputer/roselle#v0.9.3&path:/web/ui
-        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/ui(@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)(unified@11.0.5))(class-variance-authority@0.7.1)(clsx@2.1.1)(cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(streamdown@2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(tailwind-merge@3.7.3)
+        specifier: github:Allied-Mastercomputer/roselle#v0.11.1&path:/web/ui
+        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/ui(@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)(unified@11.0.5))(class-variance-authority@0.7.1)(clsx@2.1.1)(cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(streamdown@2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(tailwind-merge@3.7.3)
       '@streamdown/cjk':
         specifier: 1.0.5
         version: 1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)(unified@11.0.5)
@@ -98,8 +98,8 @@ packages:
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
 
-  '@allied/lint@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/lint':
-    resolution: {gitHosted: true, integrity: sha512-6DpQ76oZ6pbQLZfixgUPAubz590YZ4zrJVzGQ5YoiDAMpy2kzx/Qy7F9I9Jx9FSFUfZwzVbx7pvGZDrsODQWmQ==, path: /web/lint, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201}
+  '@allied/lint@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/lint':
+    resolution: {gitHosted: true, integrity: sha512-jOUGD3aglR2Fz/e2zH+TFsQDEM5gZw2Jt1Y7+PIuzZ8fpOlnQK3RSNccDBW7gAJUGIOryPTM1rsqOXlheEqQag==, path: /web/lint, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677}
     version: 0.5.1
     hasBin: true
 
@@ -107,13 +107,13 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-7hWmyTX/C8pp9nFCqoiqJD90iDn/bjbSaougAKstpHBvB29b1O9pMl//oUgnGDPV6DI9uMYEu1hsD1ccwyO1zw==, path: /web/remote, tarball: https://codeload.github.com/Allied-Mastercomputer/bethel/tar.gz/2d246d242c468c2b7dc94a43f4d7320c6793242e}
     version: 0.5.0
 
-  '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/tokens':
-    resolution: {gitHosted: true, integrity: sha512-6DpQ76oZ6pbQLZfixgUPAubz590YZ4zrJVzGQ5YoiDAMpy2kzx/Qy7F9I9Jx9FSFUfZwzVbx7pvGZDrsODQWmQ==, path: /web/tokens, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201}
-    version: 0.9.3
+  '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/tokens':
+    resolution: {gitHosted: true, integrity: sha512-jOUGD3aglR2Fz/e2zH+TFsQDEM5gZw2Jt1Y7+PIuzZ8fpOlnQK3RSNccDBW7gAJUGIOryPTM1rsqOXlheEqQag==, path: /web/tokens, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677}
+    version: 0.11.1
 
-  '@allied/ui@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/ui':
-    resolution: {gitHosted: true, integrity: sha512-6DpQ76oZ6pbQLZfixgUPAubz590YZ4zrJVzGQ5YoiDAMpy2kzx/Qy7F9I9Jx9FSFUfZwzVbx7pvGZDrsODQWmQ==, path: /web/ui, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201}
-    version: 0.9.3
+  '@allied/ui@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/ui':
+    resolution: {gitHosted: true, integrity: sha512-jOUGD3aglR2Fz/e2zH+TFsQDEM5gZw2Jt1Y7+PIuzZ8fpOlnQK3RSNccDBW7gAJUGIOryPTM1rsqOXlheEqQag==, path: /web/ui, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677}
+    version: 0.11.1
     peerDependencies:
       '@streamdown/cjk': ^1.0.5
       class-variance-authority: ^0.7.1
@@ -972,6 +972,27 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
+  '@shikijs/core@3.23.0':
+    resolution: {integrity: sha512-NSWQz0riNb67xthdm5br6lAkvpDJRTgB36fxlo37ZzM2yq0PQFFzbd8psqC2XMPgCzo1fW6cVi18+ArJ44wqgA==}
+
+  '@shikijs/engine-javascript@3.23.0':
+    resolution: {integrity: sha512-aHt9eiGFobmWR5uqJUViySI1bHMqrAgamWE1TYSUoftkAeCCAiGawPMwM+VCadylQtF4V3VNOZ5LmfItH5f3yA==}
+
+  '@shikijs/engine-oniguruma@3.23.0':
+    resolution: {integrity: sha512-1nWINwKXxKKLqPibT5f4pAFLej9oZzQTsby8942OTlsJzOBZ0MWKiwzMsd+jhzu8YPCHAswGnnN1YtQfirL35g==}
+
+  '@shikijs/langs@3.23.0':
+    resolution: {integrity: sha512-2Ep4W3Re5aB1/62RSYQInK9mM3HsLeB91cHqznAJMuylqjzNVAVCMnNWRHFtcNHXsoNRayP9z1qj4Sq3nMqYXg==}
+
+  '@shikijs/themes@3.23.0':
+    resolution: {integrity: sha512-5qySYa1ZgAT18HR/ypENL9cUSGOeI2x+4IvYJu4JgVJdizn6kG4ia5Q1jDEOi7gTbN4RbuYtmHh0W3eccOrjMA==}
+
+  '@shikijs/types@3.23.0':
+    resolution: {integrity: sha512-3JZ5HXOZfYjsYSk0yPwBrkupyYSLpAE26Qc0HLghhZNGTZg/SKxXIIgoxOpmmeQP0RRSDJTk1/vPfw9tbw+jSQ==}
+
+  '@shikijs/vscode-textmate@10.1.0':
+    resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
+
   '@streamdown/cjk@1.0.5':
     resolution: {integrity: sha512-ScrHOYy0uO3ry34mRsW6sfBOJz0j8evoj72c0W2rscFiALEJQMXwyKYMeajkk1fUl7oemVGNThf3nrSL8OFBSg==}
     peerDependencies:
@@ -1253,6 +1274,9 @@ packages:
 
   hast-util-sanitize@5.0.2:
     resolution: {integrity: sha512-3yTWghByc50aGS7JlGhk61SPenfE/p1oaFeNwkOOyrscaOkMGrcW9+Cy/QAIOBpZxP1yqDIzFMR0+Np0i0+usg==}
+
+  hast-util-to-html@9.0.7:
+    resolution: {integrity: sha512-HYNDA3qdnzUPitY/LcQm1nWs8z0cWFNH1Nz09jdI/tXifAqF7h3+jrLl4S/b9Mi4VSjn0Dsn54ctuTV6zhBthA==}
 
   hast-util-to-jsx-runtime@2.3.7:
     resolution: {integrity: sha512-F7DNV2NMcTxA4GqPVHnXzX+mpoPHAIY9rJAVH3CZ1FdBZOcBUEjUuvMkMpHVs/sicEtznh9tMGj5WUR9S4E2rg==}
@@ -1620,6 +1644,12 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
+  oniguruma-parser@0.12.2:
+    resolution: {integrity: sha512-6HVa5oIrgMC6aA6WF6XyyqbhRPJrKR02L20+2+zpDtO5QAzGHAUGw5TKQvwi5vctNnRHkJYmjAhRVQF2EKdTQw==}
+
+  oniguruma-to-es@4.3.6:
+    resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
+
   parse-entities@4.0.2:
     resolution: {integrity: sha512-GG2AQYWoLgL877gQIKeRPGO1xF9+eG1ujIb5soS5gPvLQ1y2o8FL90w2QWNdf9I361Mpp7726c+lj3U0qK1uGw==}
 
@@ -1726,6 +1756,15 @@ packages:
     resolution: {integrity: sha512-6tDA8g98We0zd0GvVeMT9arEOnTw9qM03L9cJXaCjrip1OO764RDBLBfrB4cwzNGDj5OA5ioymC9GkizgWJDUg==}
     engines: {node: '>=8'}
 
+  regex-recursion@6.0.2:
+    resolution: {integrity: sha512-0YCaSCq2VRIebiaUviZNs0cBz1kg5kVS2UKUfNIx8YVs1cN3AV7NTctO5FOKBA+UT2BPJIWZauYHPqJODG50cg==}
+
+  regex-utilities@2.3.0:
+    resolution: {integrity: sha512-8VhliFJAWRaUiVvREIiW2NXXTmHs4vMNnSzuJVhscgmGav3g9VDxLrQndI3dZZVVdp0ZO/5v0xmX516/7M9cng==}
+
+  regex@6.1.0:
+    resolution: {integrity: sha512-6VwtthbV4o/7+OaAF9I5L5V3llLEsoPyq9P1JVXkedTP33c7MfCG0/5NOPcSJn0TzXcG9YUrR0gQSWioew3LDg==}
+
   rehype-harden@1.1.9:
     resolution: {integrity: sha512-MdIR9vx9nPo7dTRC2DLb8Ywdx2oDcIuLAFKGA5CmTidkuxli55iRjfMvXL/Lqw7cRG4qMQj441AXxJ5Yw9nC9w==}
 
@@ -1781,6 +1820,9 @@ packages:
 
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
+
+  shiki@3.23.0:
+    resolution: {integrity: sha512-55Dj73uq9ZXL5zyeRPzHQsK7Nbyt6Y10k5s7OjuFZGMhpp4r/rsLBH0o/0fstIzX1Lep9VxefWljK/SKCzygIA==}
 
   sonner@2.0.8:
     resolution: {integrity: sha512-UM/ByIoFra8yzV75n1o0Puu0bw5U/9UNnDacrJNspekBewIfsQ3D6ez1nvlWpt7aTsO6rujQtifBpycwIivqlg==}
@@ -2038,13 +2080,13 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@allied/lint@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/lint': {}
+  '@allied/lint@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/lint': {}
 
   '@allied/remote@https://codeload.github.com/Allied-Mastercomputer/bethel/tar.gz/2d246d242c468c2b7dc94a43f4d7320c6793242e#path:/web/remote': {}
 
-  '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/tokens': {}
+  '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/tokens': {}
 
-  '@allied/ui@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d2977e8e33bb6d8b84d837977dbacf6ea04ef201#path:/web/ui(@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)(unified@11.0.5))(class-variance-authority@0.7.1)(clsx@2.1.1)(cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(streamdown@2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(tailwind-merge@3.7.3)':
+  '@allied/ui@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/01bbf3c7dcaebfb11f0c757b16d7d1adb71a9677#path:/web/ui(@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)(unified@11.0.5))(class-variance-authority@0.7.1)(clsx@2.1.1)(cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(streamdown@2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(tailwind-merge@3.7.3)':
     dependencies:
       '@streamdown/cjk': 1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)(unified@11.0.5)
       class-variance-authority: 0.7.1
@@ -2054,6 +2096,7 @@ snapshots:
       radix-ui: 1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+      shiki: 3.23.0
       sonner: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       streamdown: 2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tailwind-merge: 3.7.3
@@ -2898,6 +2941,39 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
+  '@shikijs/core@3.23.0':
+    dependencies:
+      '@shikijs/types': 3.23.0
+      '@shikijs/vscode-textmate': 10.1.0
+      '@types/hast': 3.0.5
+      hast-util-to-html: 9.0.7
+
+  '@shikijs/engine-javascript@3.23.0':
+    dependencies:
+      '@shikijs/types': 3.23.0
+      '@shikijs/vscode-textmate': 10.1.0
+      oniguruma-to-es: 4.3.6
+
+  '@shikijs/engine-oniguruma@3.23.0':
+    dependencies:
+      '@shikijs/types': 3.23.0
+      '@shikijs/vscode-textmate': 10.1.0
+
+  '@shikijs/langs@3.23.0':
+    dependencies:
+      '@shikijs/types': 3.23.0
+
+  '@shikijs/themes@3.23.0':
+    dependencies:
+      '@shikijs/types': 3.23.0
+
+  '@shikijs/types@3.23.0':
+    dependencies:
+      '@shikijs/vscode-textmate': 10.1.0
+      '@types/hast': 3.0.5
+
+  '@shikijs/vscode-textmate@10.1.0': {}
+
   '@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)(unified@11.0.5)':
     dependencies:
       mdast-util-gfm-autolink-literal: 2.1.2
@@ -3170,6 +3246,20 @@ snapshots:
       '@types/hast': 3.0.5
       '@ungap/structured-clone': 1.4.0
       unist-util-position: 5.0.0
+
+  hast-util-to-html@9.0.7:
+    dependencies:
+      '@types/hast': 3.0.5
+      '@types/unist': 3.0.3
+      ccount: 2.0.1
+      comma-separated-tokens: 2.0.3
+      hast-util-whitespace: 3.0.0
+      html-void-elements: 3.0.0
+      mdast-util-to-hast: 13.2.2
+      property-information: 7.2.0
+      space-separated-tokens: 2.0.2
+      stringify-entities: 4.0.5
+      zwitch: 2.0.4
 
   hast-util-to-jsx-runtime@2.3.7:
     dependencies:
@@ -3756,6 +3846,14 @@ snapshots:
 
   obug@3.0.0: {}
 
+  oniguruma-parser@0.12.2: {}
+
+  oniguruma-to-es@4.3.6:
+    dependencies:
+      oniguruma-parser: 0.12.2
+      regex: 6.1.0
+      regex-recursion: 6.0.2
+
   parse-entities@4.0.2:
     dependencies:
       '@types/unist': 2.0.11
@@ -3908,6 +4006,16 @@ snapshots:
       indent-string: 4.0.0
       strip-indent: 3.0.0
 
+  regex-recursion@6.0.2:
+    dependencies:
+      regex-utilities: 2.3.0
+
+  regex-utilities@2.3.0: {}
+
+  regex@6.1.0:
+    dependencies:
+      regex-utilities: 2.3.0
+
   rehype-harden@1.1.9:
     dependencies:
       unist-util-visit: 5.2.0
@@ -4009,6 +4117,17 @@ snapshots:
       xmlchars: 2.2.0
 
   scheduler@0.28.0: {}
+
+  shiki@3.23.0:
+    dependencies:
+      '@shikijs/core': 3.23.0
+      '@shikijs/engine-javascript': 3.23.0
+      '@shikijs/engine-oniguruma': 3.23.0
+      '@shikijs/langs': 3.23.0
+      '@shikijs/themes': 3.23.0
+      '@shikijs/types': 3.23.0
+      '@shikijs/vscode-textmate': 10.1.0
+      '@types/hast': 3.0.5
 
   sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:

@@ -27,6 +27,7 @@ export const frame = {
   "sidebar.label": "Thanh bên",
   "sidebar.footer": "Thêm",
   "sidebar.newSession": "Phiên mới",
+  "sidebar.switchWorkspace": "Đổi không gian làm việc",
   "sidebar.collapse": "Thu gọn thanh bên",
   "sidebar.expand": "Mở rộng thanh bên",
   "sidebar.resize": "Đổi cỡ thanh bên",

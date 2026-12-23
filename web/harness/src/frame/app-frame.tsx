@@ -90,6 +90,9 @@ function FrameBody() {
           <Sidebar
             mode={mode}
             onToggle={store.toggleSidebar}
+            onOpenPalette={() => {
+              setPaletteOpen(true);
+            }}
             tree={<SessionTree menu={sessionRowMenu} />}
           />
           {mode === "expanded" && (
@@ -171,6 +174,9 @@ function FrameBody() {
             }
             onNavigate={() => {
               store.setDrawer(false);
+            }}
+            onOpenPalette={() => {
+              setPaletteOpen(true);
             }}
           />
         </SheetContent>

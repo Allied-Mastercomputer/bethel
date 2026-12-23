@@ -27,11 +27,13 @@ const fixtures: Fixtures = {
   streams: streamFixtures as unknown as Fixtures["streams"],
 };
 
-/** A stand-in app: one navigation entry, a wordmark and the fixtures' workspace. */
+/** A stand-in app: one navigation entry, a wordmark, the fixtures' workspace as the open one, and a status card. */
 const config: HarnessConfig = {
   nav: [{ to: "/", label: "sessions.title", icon: MessagesSquare, end: true }],
   brand: <span className="text-title text-accent-default">Allied</span>,
   useWorkspaces: () => [{ id: "handbook", name: "Handbook" }],
+  useWorkspaceSwitch: () => ({ title: "Handbook", detail: "2 sessions", onSelect: () => undefined }),
+  useSidebarStatus: () => ({ title: "Connected", detail: "Every session is up to date." }),
   sessionRowMenu,
 };
 

@@ -94,7 +94,7 @@ in
       inherit pkgs;
       pname = "${name}-web-harness";
       root = ../web/harness;
-      hash = "sha256-18Z+3WdrmAkFESWcXCar0gSZZZqQoJvCUBI3iM8Xijk=";
+      hash = "sha256-lJ6BK5MR31zr4GepglbeE9ss/Qa5YRi5pvd0AKv3+qo=";
     };
   };
 
@@ -125,7 +125,7 @@ in
       inherit pkgs;
       pname = "${name}-web-storybook";
       root = ../web/storybook;
-      hash = "sha256-Dd0hjIyVKA6zw0NdJx9mmWRXT0l6eany3FoRfrcMbCc=";
+      hash = "sha256-OwtZ4aBwj9Oy4v2WgGeYSFsXTqcDUj3UIhe2Q6MURmU=";
     };
   };
 
