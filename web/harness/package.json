@@ -183,6 +183,7 @@
     "./sessions/routes": "./src/sessions/routes.ts",
     "./sessions/use-acknowledge": "./src/sessions/use-acknowledge.ts",
     "./settings/pages/appearance-page": "./src/settings/pages/appearance-page.tsx",
+    "./settings/pages/conversation-page": "./src/settings/pages/conversation-page.tsx",
     "./settings/pages/shortcuts-page": "./src/settings/pages/shortcuts-page.tsx",
     "./settings/routes": "./src/settings/routes.tsx",
     "./settings/settings-card": "./src/settings/settings-card.tsx",

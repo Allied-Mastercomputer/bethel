@@ -1,7 +1,7 @@
 import { IconButton } from "@allied/ui/icon-button";
 import { Sidebar, SidebarSection } from "@allied/ui/sidebar";
 import { BackLink } from "@allied/ui/workspace-shell";
-import { ArrowLeftIcon, KeyboardIcon, PaletteIcon } from "lucide-react";
+import { ArrowLeftIcon, KeyboardIcon, MessageSquareTextIcon, PaletteIcon } from "lucide-react";
 import { useNavigate } from "react-router";
 import type { FrameSidebarProps } from "../frame/frame-sidebar";
 import { NavEntry } from "../frame/nav-entry";
@@ -29,6 +29,7 @@ export function SettingsSidebar({ mode, onNavigate, onToggle }: FrameSidebarProp
     title: t("settings.app"),
     pages: [
       { to: "/settings/appearance", label: t("settings.appearance"), icon: PaletteIcon },
+      { to: "/settings/conversation", label: t("settings.conversation"), icon: MessageSquareTextIcon },
       { to: "/settings/shortcuts", label: t("settings.shortcuts"), icon: KeyboardIcon },
     ],
   };

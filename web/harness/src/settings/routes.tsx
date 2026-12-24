@@ -19,6 +19,10 @@ export const settingsRoutes = (pages: readonly RouteObject[] = []): RouteObject[
         lazy: async () => ({ Component: (await import("./pages/appearance-page")).AppearancePage }),
       },
       {
+        path: "conversation",
+        lazy: async () => ({ Component: (await import("./pages/conversation-page")).ConversationPage }),
+      },
+      {
         path: "shortcuts",
         lazy: async () => ({ Component: (await import("./pages/shortcuts-page")).ShortcutsPage }),
       },

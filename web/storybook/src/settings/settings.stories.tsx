@@ -15,6 +15,9 @@ const at = (path: string): StoryObj => ({ render: () => <StagedRoutes routes={ro
 /** The theme, the mode, the density and the language, under the settings' own sidebar. */
 export const Appearance = at("/settings/appearance");
 
+/** The size of long text and what a conversation shows. */
+export const Conversation = at("/settings/conversation");
+
 /** The keys that work everywhere. */
 export const Shortcuts = at("/settings/shortcuts");
 
