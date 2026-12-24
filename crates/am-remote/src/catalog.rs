@@ -219,6 +219,26 @@ impl Catalog {
         found
     }
 
+    /// The examples a mock host can never answer with, because an earlier one of the method has the same arguments: a
+    /// line per example, in name order. A contract's tests want it empty.
+    ///
+    /// # Errors
+    /// An example does not serialise to JSON.
+    pub fn repeated_examples(&self) -> serde_json::Result<Vec<String>> {
+        let mut found = Vec::new();
+        for entry in self.methods.values() {
+            let fixture = (entry.fixture)()?;
+            let examples = fixture["examples"].as_array().map_or(&[][..], Vec::as_slice);
+            for (place, example) in examples.iter().enumerate() {
+                if let Some(first) = examples[..place].iter().find(|earlier| earlier["args"] == example["args"]) {
+                    let [name, first] = [example, first].map(|e| e["name"].as_str().unwrap_or_default());
+                    found.push(format!("{}: {name} has the arguments of {first}", entry.info.name));
+                }
+            }
+        }
+        Ok(found)
+    }
+
     /// The unary methods, in name order.
     pub fn methods(&self) -> impl Iterator<Item = MethodInfo> + '_ {
         self.methods.values().map(|entry| entry.info)

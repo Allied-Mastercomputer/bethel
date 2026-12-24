@@ -13,7 +13,7 @@ use crate::{
     SettingRevision, TestRunner, UseProfile,
 };
 use am_remote::{Example, Examples, RequestId, WireError};
-use am_session_api::Effort;
+use am_session_api::{Effort, WorkspaceId};
 
 const USER: &str = "user";
 const PROJECT: &str = "project";
@@ -195,7 +195,7 @@ impl Examples for ListRunners {
         let bad = refused("/home/ada/.config/notes/config.toml: expected a value at line 4");
         vec![
             Example::ok("two-runners", ModelRunnersParams::default(), vec![local, provider]),
-            Example::error("unreadable", ModelRunnersParams::default(), bad),
+            Example::error("unreadable", ModelRunnersParams { workspace: Some(WorkspaceId(text("draft"))) }, bad),
         ]
     }
 }

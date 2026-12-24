@@ -99,7 +99,9 @@
       }
     },
     {
-      "args": {},
+      "args": {
+        "workspace": "draft"
+      },
       "name": "unreadable",
       "result": {
         "error": {

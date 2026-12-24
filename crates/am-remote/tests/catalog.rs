@@ -199,6 +199,37 @@ fn what_has_no_text_is_named() {
     );
 }
 
+/// Answers the same call twice.
+#[derive(JsonSchema)]
+struct Twice;
+
+impl Method for Twice {
+    const NAME: &'static str = "note/twice";
+    const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
+    type Params = NoteRef;
+    type Result = Note;
+}
+
+impl Examples for Twice {
+    fn examples() -> Vec<Example<NoteRef, Note>> {
+        let note = |id: u64, text: &str| Note { id, text: text.into() };
+        vec![
+            Example::ok("first", NoteRef { id: 1 }, note(1, "first")),
+            Example::ok("other", NoteRef { id: 2 }, note(2, "other")),
+            Example::ok("again", NoteRef { id: 1 }, note(1, "changed")),
+        ]
+    }
+}
+
+#[test]
+fn an_example_no_call_can_reach_is_named() {
+    assert_eq!(catalog().repeated_examples().unwrap(), Vec::<String>::new());
+    let repeated = catalog().method::<Twice>().repeated_examples().unwrap();
+    assert_eq!(repeated, ["note/twice: again has the arguments of first"]);
+}
+
 /// Replaces a silent method.
 #[derive(JsonSchema)]
 struct Leaving;

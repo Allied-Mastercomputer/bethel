@@ -35,6 +35,11 @@ fn every_method_and_field_has_a_text() {
 }
 
 #[test]
+fn every_example_can_be_served() {
+    assert_eq!(catalog().repeated_examples().unwrap(), Vec::<String>::new());
+}
+
+#[test]
 fn every_fixture_reads_back() {
     let catalog = catalog();
     for (name, fixture) in catalog.fixtures().unwrap() {

@@ -143,8 +143,22 @@ fn files_under(root: &Path, path: &Path, out: &mut Vec<PathBuf>) -> io::Result<(
     Ok(())
 }
 
+/// The text of a JSON file, its keys in alphabetical order: a map of `serde_json` keeps the order of insertion when any
+/// crate of the build asks for that, and the files must not depend on it.
 fn json(value: &Value) -> String {
-    format!("{value:#}\n")
+    format!("{:#}\n", sorted(value))
+}
+
+/// The same value with the keys of every object in alphabetical order.
+fn sorted(value: &Value) -> Value {
+    match value {
+        Value::Object(map) => {
+            let keys: BTreeMap<&String, &Value> = map.iter().collect();
+            Value::Object(keys.into_iter().map(|(key, value)| (key.clone(), sorted(value))).collect())
+        }
+        Value::Array(items) => Value::Array(items.iter().map(sorted).collect()),
+        other => other.clone(),
+    }
 }
 
 /// The fixture module: every fixture file imported and typed by its method or stream.
