@@ -4,7 +4,8 @@ import { HarnessContext } from "../harness/harness-context";
 import { useI18n } from "../i18n/i18n-context";
 import type { PlainMessageKey } from "../i18n/messages";
 
-/** The message of every error code the harness itself knows: the wire's own and the session methods'. */
+/** The message of every error code the harness itself knows: the wire's own, the session methods' and the model settings'.
+ * `settings/refused` is not here: only the host's own message says what was wrong. */
 const harnessMessages: Readonly<Record<string, PlainMessageKey>> = {
   [TRANSPORT_FAILED]: "apiError.transport",
   "request/invalid": "apiError.requestInvalid",
@@ -15,6 +16,9 @@ const harnessMessages: Readonly<Record<string, PlainMessageKey>> = {
   "session/not-found": "apiError.sessionNotFound",
   "session/busy": "apiError.sessionBusy",
   "queue/not-found": "apiError.queueNotFound",
+  "runner/not-found": "apiError.runnerNotFound",
+  "profile/not-found": "apiError.profileNotFound",
+  "settings/stale": "apiError.settingsStale",
 };
 
 /**

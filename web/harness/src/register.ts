@@ -1,3 +1,4 @@
+import type { ModelErrorCode } from "./gen/ModelErrorCode.ts";
 import type { SessionErrorCode } from "./gen/SessionErrorCode.ts";
 import type { METHODS, Methods, Streams } from "./gen/methods.ts";
 import type { en } from "./i18n/en";
@@ -18,7 +19,7 @@ import type { en } from "./i18n/en";
  * }
  * ```
  *
- * Each part left out is the harness's own: the session methods, their error codes and the harness's messages.
+ * Each part left out is the harness's own: the session and model methods, their error codes and the harness's messages.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by the app's declaration merging
 export interface Register {}
@@ -32,6 +33,6 @@ export type AppKinds = Declared<"kinds", typeof METHODS>;
 /** The API's streams. */
 export type AppStreams = Declared<"streams", Streams>;
 /** The API's error codes. */
-export type AppErrorCode = Declared<"errorCode", SessionErrorCode>;
+export type AppErrorCode = Declared<"errorCode", SessionErrorCode | ModelErrorCode>;
 /** The app's English message table; its keys are the message keys. */
 export type AppMessages = Declared<"messages", typeof en>;

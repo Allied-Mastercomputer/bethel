@@ -1,0 +1,112 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "two-profiles",
+      "result": {
+        "ok": {
+          "aliases": [
+            {
+              "about": "Plans and reviews.",
+              "alias": "strong",
+              "optional": false,
+              "title": "Planning",
+              "uses": "steps"
+            },
+            {
+              "about": "Drafts and edits.",
+              "alias": "main",
+              "optional": false,
+              "title": "Writing",
+              "uses": "steps"
+            },
+            {
+              "about": "The conversations with the agent.",
+              "alias": "agent",
+              "optional": true,
+              "title": "Chat",
+              "uses": "chat"
+            }
+          ],
+          "because": "nothing else picks one",
+          "callers": [
+            {
+              "caller": "other-harness",
+              "layer": "defaults",
+              "profile": "called"
+            }
+          ],
+          "in_use": "default",
+          "profiles": [
+            {
+              "name": "called",
+              "routes": [
+                {
+                  "alias": "strong",
+                  "layer": "defaults",
+                  "route": {
+                    "fallback": [],
+                    "first": {
+                      "runner": "session"
+                    }
+                  }
+                },
+                {
+                  "alias": "main",
+                  "layer": "defaults",
+                  "route": {
+                    "fallback": [],
+                    "first": {
+                      "runner": "session"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "default",
+              "routes": [
+                {
+                  "alias": "strong",
+                  "layer": "defaults",
+                  "route": {
+                    "fallback": [],
+                    "first": {
+                      "runner": "local"
+                    }
+                  }
+                },
+                {
+                  "alias": "main",
+                  "layer": "project",
+                  "route": {
+                    "fallback": [
+                      {
+                        "runner": "spare"
+                      }
+                    ],
+                    "first": {
+                      "runner": "local"
+                    }
+                  }
+                },
+                {
+                  "alias": "agent",
+                  "layer": "user",
+                  "route": {
+                    "fallback": [],
+                    "first": {
+                      "effort": "high",
+                      "runner": "local"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "method": "harness/model/profiles"
+}

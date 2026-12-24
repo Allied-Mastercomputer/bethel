@@ -1,0 +1,50 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-test",
+        "runner": "local"
+      },
+      "name": "it-answers",
+      "result": {
+        "ok": {
+          "error": null,
+          "latency_ms": 1840,
+          "model": "medium",
+          "ok": true,
+          "reply": "ok"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-fail",
+        "runner": "provider"
+      },
+      "name": "it-fails",
+      "result": {
+        "ok": {
+          "error": "PROVIDER_KEY is not set",
+          "latency_ms": 0,
+          "model": "chat-1",
+          "ok": false,
+          "reply": null
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-gone",
+        "runner": "gone"
+      },
+      "name": "unknown-runner",
+      "result": {
+        "error": {
+          "code": "runner/not-found",
+          "message": "no runner gone"
+        }
+      }
+    }
+  ],
+  "method": "harness/model/test"
+}

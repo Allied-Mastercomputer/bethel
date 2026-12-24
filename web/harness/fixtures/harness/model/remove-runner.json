@@ -1,0 +1,36 @@
+{
+  "examples": [
+    {
+      "args": {
+        "layer": "user",
+        "request_id": "r-remove",
+        "revision": "77d2",
+        "runner": "provider"
+      },
+      "name": "a-runner-removed",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "revision": "5b1c",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "args": {
+        "layer": "user",
+        "request_id": "r-routed",
+        "revision": "77d2",
+        "runner": "spare"
+      },
+      "name": "still-routed",
+      "result": {
+        "error": {
+          "code": "settings/refused",
+          "message": "alias main: runner spare is not defined (runners: local, provider)"
+        }
+      }
+    }
+  ],
+  "method": "harness/model/remove-runner"
+}

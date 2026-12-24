@@ -1,0 +1,37 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "three-layers",
+      "result": {
+        "ok": [
+          {
+            "id": "defaults",
+            "note": "Part of the program.",
+            "path": null,
+            "revision": "defaults",
+            "title": "Built in",
+            "writable": false
+          },
+          {
+            "id": "user",
+            "note": null,
+            "path": "/home/ada/.config/notes/config.toml",
+            "revision": "5b1c",
+            "title": "This machine",
+            "writable": true
+          },
+          {
+            "id": "project",
+            "note": "Not trusted: settings that start a program are skipped.",
+            "path": "/home/ada/handbook/notes.toml",
+            "revision": "9e07",
+            "title": "This project",
+            "writable": true
+          }
+        ]
+      }
+    }
+  ],
+  "method": "harness/model/layers"
+}

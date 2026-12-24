@@ -1,0 +1,113 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "two-runners",
+      "result": {
+        "ok": [
+          {
+            "health": {
+              "detail": "2.1.0",
+              "state": "ready"
+            },
+            "id": "local",
+            "key": null,
+            "kind": "program",
+            "layers": [
+              "defaults",
+              "user"
+            ],
+            "max_concurrent": 2,
+            "models": [
+              {
+                "alias": "strong",
+                "layer": "built-in",
+                "model": "large"
+              },
+              {
+                "alias": "main",
+                "layer": "built-in",
+                "model": "medium"
+              }
+            ],
+            "offers": [
+              "large",
+              "medium",
+              "small"
+            ],
+            "routed": [
+              "strong",
+              "main",
+              "agent"
+            ],
+            "settings": [
+              {
+                "key": "executable",
+                "layer": "user",
+                "value": {
+                  "kind": "text",
+                  "text": "/opt/local/bin/agent"
+                }
+              }
+            ],
+            "uses": [
+              "steps",
+              "chat"
+            ]
+          },
+          {
+            "health": {
+              "detail": "PROVIDER_KEY is not set",
+              "state": "unusable"
+            },
+            "id": "provider",
+            "key": {
+              "set": false,
+              "variable": "PROVIDER_KEY"
+            },
+            "kind": "api",
+            "layers": [
+              "user"
+            ],
+            "max_concurrent": null,
+            "models": [
+              {
+                "alias": "agent",
+                "layer": "user",
+                "model": "chat-1"
+              }
+            ],
+            "offers": [
+              "chat-1"
+            ],
+            "routed": [],
+            "settings": [
+              {
+                "key": "key_env",
+                "layer": "user",
+                "value": {
+                  "kind": "text",
+                  "text": "PROVIDER_KEY"
+                }
+              }
+            ],
+            "uses": [
+              "chat"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {},
+      "name": "unreadable",
+      "result": {
+        "error": {
+          "code": "settings/refused",
+          "message": "/home/ada/.config/notes/config.toml: expected a value at line 4"
+        }
+      }
+    }
+  ],
+  "method": "harness/model/runners"
+}

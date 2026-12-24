@@ -1,0 +1,73 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "the-profile-in-use",
+      "result": {
+        "ok": {
+          "because": "nothing else picks one",
+          "problems": [],
+          "profile": "default",
+          "rows": [
+            {
+              "alias": "strong",
+              "effort": null,
+              "fallback": 0,
+              "model": "large",
+              "model_from": "the built-in program table",
+              "route_from": "profiles.default.strong (defaults)",
+              "runner": "local",
+              "runs_on": "program"
+            },
+            {
+              "alias": "main",
+              "effort": null,
+              "fallback": 0,
+              "model": "medium",
+              "model_from": "the built-in program table",
+              "route_from": "profiles.default.main (project)",
+              "runner": "local",
+              "runs_on": "program"
+            },
+            {
+              "alias": "main",
+              "effort": null,
+              "fallback": 1,
+              "model": "medium",
+              "model_from": "the built-in program table",
+              "route_from": "profiles.default.main (project)",
+              "runner": "spare",
+              "runs_on": "program"
+            },
+            {
+              "alias": "agent",
+              "effort": "high",
+              "fallback": 0,
+              "model": "medium",
+              "model_from": "the built-in program table",
+              "route_from": "profiles.default.agent (user)",
+              "runner": "local",
+              "runs_on": "program, chat"
+            }
+          ],
+          "warnings": [
+            "runner provider: PROVIDER_KEY is not set"
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "profile": "gone"
+      },
+      "name": "unknown-profile",
+      "result": {
+        "error": {
+          "code": "profile/not-found",
+          "message": "no profile gone"
+        }
+      }
+    }
+  ],
+  "method": "harness/model/explain"
+}

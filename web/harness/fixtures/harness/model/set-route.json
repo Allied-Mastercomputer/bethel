@@ -1,0 +1,56 @@
+{
+  "examples": [
+    {
+      "args": {
+        "alias": "agent",
+        "layer": "user",
+        "profile": "default",
+        "request_id": "r-route",
+        "revision": "5b1c",
+        "route": {
+          "fallback": [
+            {
+              "runner": "provider"
+            }
+          ],
+          "first": {
+            "effort": "high",
+            "model": "large",
+            "runner": "local"
+          }
+        }
+      },
+      "name": "model-effort-and-fallback",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "revision": "c3f4",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "args": {
+        "alias": "agent",
+        "layer": "user",
+        "profile": "default",
+        "request_id": "r-stale",
+        "revision": "5b1c",
+        "route": {
+          "fallback": [],
+          "first": {
+            "runner": "local"
+          }
+        }
+      },
+      "name": "the-file-changed",
+      "result": {
+        "error": {
+          "code": "settings/stale",
+          "message": "the user layer changed since it was read; read it again"
+        }
+      }
+    }
+  ],
+  "method": "harness/model/set-route"
+}

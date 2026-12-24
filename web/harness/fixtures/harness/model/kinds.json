@@ -1,0 +1,80 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "two-kinds",
+      "result": {
+        "ok": [
+          {
+            "about": "Runs each step with a program on this machine.",
+            "effort": true,
+            "kind": "program",
+            "settings": [
+              {
+                "about": "The program to run; the one on the PATH when unset.",
+                "key": "executable",
+                "needs_trust": true,
+                "required": false,
+                "shape": {
+                  "kind": "path"
+                },
+                "writable": false
+              }
+            ],
+            "title": "Local program",
+            "uses": [
+              "steps",
+              "chat"
+            ]
+          },
+          {
+            "about": "Calls a provider over HTTP with a key read from an environment variable.",
+            "effort": true,
+            "kind": "api",
+            "settings": [
+              {
+                "about": "What the endpoint speaks.",
+                "key": "protocol",
+                "needs_trust": false,
+                "required": false,
+                "shape": {
+                  "kind": "one_of",
+                  "words": [
+                    "one",
+                    "two"
+                  ]
+                },
+                "writable": true
+              },
+              {
+                "about": "The endpoint; the key is sent there.",
+                "key": "base_url",
+                "needs_trust": true,
+                "required": false,
+                "shape": {
+                  "kind": "text"
+                },
+                "writable": true
+              },
+              {
+                "about": "The environment variable that holds the key.",
+                "key": "key_env",
+                "needs_trust": false,
+                "required": true,
+                "shape": {
+                  "kind": "variable"
+                },
+                "writable": true
+              }
+            ],
+            "title": "API key",
+            "uses": [
+              "chat"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "method": "harness/model/kinds"
+}

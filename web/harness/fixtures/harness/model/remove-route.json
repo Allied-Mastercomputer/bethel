@@ -1,0 +1,38 @@
+{
+  "examples": [
+    {
+      "args": {
+        "alias": "agent",
+        "layer": "user",
+        "profile": "default",
+        "request_id": "r-unroute",
+        "revision": "c3f4"
+      },
+      "name": "back-to-the-layer-below",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "revision": "5b1c",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "args": {
+        "alias": "strong",
+        "layer": "user",
+        "profile": "default",
+        "request_id": "r-absent",
+        "revision": "c3f4"
+      },
+      "name": "not-in-this-layer",
+      "result": {
+        "error": {
+          "code": "settings/refused",
+          "message": "profiles.default.strong is not set in this file"
+        }
+      }
+    }
+  ],
+  "method": "harness/model/remove-route"
+}

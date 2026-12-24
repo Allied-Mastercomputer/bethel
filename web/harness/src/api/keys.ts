@@ -11,6 +11,15 @@ export const keys = {
   system: {
     hello: () => ["system", "hello"] as const,
   },
+  model: {
+    all: () => ["model"] as const,
+    layers: (workspace?: string) => ["model", "layers", workspace] as const,
+    kinds: () => ["model", "kinds"] as const,
+    runners: (workspace?: string) => ["model", "runners", workspace] as const,
+    models: (runner: string, workspace?: string) => ["model", "models", runner, workspace] as const,
+    profiles: (workspace?: string) => ["model", "profiles", workspace] as const,
+    explain: (profile?: string, workspace?: string) => ["model", "explain", profile, workspace] as const,
+  },
   session: {
     all: () => ["session"] as const,
     lists: () => ["session", "list"] as const,

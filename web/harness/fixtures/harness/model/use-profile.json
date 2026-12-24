@@ -1,0 +1,36 @@
+{
+  "examples": [
+    {
+      "args": {
+        "layer": "user",
+        "profile": "fast",
+        "request_id": "r-use",
+        "revision": "5b1c"
+      },
+      "name": "picked",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "revision": "e120",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "args": {
+        "layer": "user",
+        "request_id": "r-unset",
+        "revision": "5b1c"
+      },
+      "name": "left-to-the-layer-below",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "revision": "5b1c",
+          "warnings": []
+        }
+      }
+    }
+  ],
+  "method": "harness/model/use-profile"
+}

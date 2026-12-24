@@ -2,6 +2,19 @@
 import type { MethodFixture } from "../src/gen/MethodFixture.ts";
 import type { Methods, Streams } from "../src/gen/methods.ts";
 import type { StreamFixture } from "../src/gen/StreamFixture.ts";
+import harnessModelExplain from "./harness/model/explain.json" with { type: "json" };
+import harnessModelKinds from "./harness/model/kinds.json" with { type: "json" };
+import harnessModelLayers from "./harness/model/layers.json" with { type: "json" };
+import harnessModelModels from "./harness/model/models.json" with { type: "json" };
+import harnessModelProfiles from "./harness/model/profiles.json" with { type: "json" };
+import harnessModelRemoveProfile from "./harness/model/remove-profile.json" with { type: "json" };
+import harnessModelRemoveRoute from "./harness/model/remove-route.json" with { type: "json" };
+import harnessModelRemoveRunner from "./harness/model/remove-runner.json" with { type: "json" };
+import harnessModelRunners from "./harness/model/runners.json" with { type: "json" };
+import harnessModelSetRoute from "./harness/model/set-route.json" with { type: "json" };
+import harnessModelSetRunner from "./harness/model/set-runner.json" with { type: "json" };
+import harnessModelTest from "./harness/model/test.json" with { type: "json" };
+import harnessModelUseProfile from "./harness/model/use-profile.json" with { type: "json" };
 import harnessSessionAnswer from "./harness/session/answer.json" with { type: "json" };
 import harnessSessionApprove from "./harness/session/approve.json" with { type: "json" };
 import harnessSessionCancel from "./harness/session/cancel.json" with { type: "json" };
@@ -38,6 +51,19 @@ export type StreamFixtures = {
 
 /** The fixture of every unary method, by name. */
 export const methodFixtures = {
+  "harness/model/explain": harnessModelExplain,
+  "harness/model/kinds": harnessModelKinds,
+  "harness/model/layers": harnessModelLayers,
+  "harness/model/models": harnessModelModels,
+  "harness/model/profiles": harnessModelProfiles,
+  "harness/model/remove-profile": harnessModelRemoveProfile,
+  "harness/model/remove-route": harnessModelRemoveRoute,
+  "harness/model/remove-runner": harnessModelRemoveRunner,
+  "harness/model/runners": harnessModelRunners,
+  "harness/model/set-route": harnessModelSetRoute,
+  "harness/model/set-runner": harnessModelSetRunner,
+  "harness/model/test": harnessModelTest,
+  "harness/model/use-profile": harnessModelUseProfile,
   "harness/session/answer": harnessSessionAnswer,
   "harness/session/approve": harnessSessionApprove,
   "harness/session/cancel": harnessSessionCancel,

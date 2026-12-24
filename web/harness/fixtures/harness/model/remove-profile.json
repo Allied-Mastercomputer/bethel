@@ -1,0 +1,21 @@
+{
+  "examples": [
+    {
+      "args": {
+        "layer": "user",
+        "profile": "fast",
+        "request_id": "r-drop",
+        "revision": "e120"
+      },
+      "name": "removed",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "revision": "5b1c",
+          "warnings": []
+        }
+      }
+    }
+  ],
+  "method": "harness/model/remove-profile"
+}

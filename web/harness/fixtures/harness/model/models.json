@@ -1,0 +1,45 @@
+{
+  "examples": [
+    {
+      "args": {
+        "runner": "local"
+      },
+      "name": "the-models",
+      "result": {
+        "ok": {
+          "complete": false,
+          "models": [
+            {
+              "label": null,
+              "model": "large",
+              "routable": true
+            },
+            {
+              "label": null,
+              "model": "medium",
+              "routable": true
+            },
+            {
+              "label": null,
+              "model": "small",
+              "routable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "runner": "gone"
+      },
+      "name": "unknown-runner",
+      "result": {
+        "error": {
+          "code": "runner/not-found",
+          "message": "no runner gone"
+        }
+      }
+    }
+  ],
+  "method": "harness/model/models"
+}

@@ -1,0 +1,89 @@
+{
+  "examples": [
+    {
+      "args": {
+        "change": {
+          "kind": "api",
+          "models": [
+            {
+              "alias": "agent",
+              "model": "chat-1"
+            }
+          ],
+          "settings": [
+            {
+              "key": "key_env",
+              "value": {
+                "kind": "text",
+                "text": "PROVIDER_KEY"
+              }
+            }
+          ]
+        },
+        "layer": "user",
+        "request_id": "r-add",
+        "revision": "5b1c",
+        "runner": "provider"
+      },
+      "name": "a-runner-added",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "revision": "77d2",
+          "warnings": [
+            "runner provider: PROVIDER_KEY is not set"
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "change": {
+          "reset": [
+            "max_concurrent",
+            "models.main"
+          ]
+        },
+        "layer": "user",
+        "request_id": "r-reset",
+        "revision": "5b1c",
+        "runner": "local"
+      },
+      "name": "values-reset",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "revision": "810a",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "args": {
+        "change": {
+          "settings": [
+            {
+              "key": "executable",
+              "value": {
+                "kind": "text",
+                "text": "/tmp/other"
+              }
+            }
+          ]
+        },
+        "layer": "user",
+        "request_id": "r-program",
+        "revision": "5b1c",
+        "runner": "local"
+      },
+      "name": "a-program-is-set-in-the-file",
+      "result": {
+        "error": {
+          "code": "settings/refused",
+          "message": "runners.local.executable starts a program; change it in /home/ada/.config/notes/config.toml"
+        }
+      }
+    }
+  ],
+  "method": "harness/model/set-runner"
+}
