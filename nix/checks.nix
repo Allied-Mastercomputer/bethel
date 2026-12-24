@@ -84,11 +84,18 @@ in
   '';
 
   # the harness web parts (web/harness): their check (type check and tests) against the versions in the package's
-  # lockfile, through the shared web setup's nix side (roselle's lib.web)
+  # lockfile and the wire client beside it, through the shared web setup's nix side (roselle's lib.web)
   web-harness = web.check {
     inherit pkgs;
     pname = "${name}-check-web-harness";
-    src = lib.fileset.toSource { inherit root; fileset = ../web/harness; };
+    src = lib.fileset.toSource {
+      inherit root;
+      fileset = lib.fileset.unions [
+        ../web/harness
+        ../web/remote/package.json
+        ../web/remote/src
+      ];
+    };
     pnpmRoot = "web/harness";
     pnpmDeps = web.pnpmDeps {
       inherit pkgs;

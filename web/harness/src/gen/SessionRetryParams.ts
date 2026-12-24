@@ -3,6 +3,6 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/retry`.
+ * The arguments of `harness/session/retry`.
  */
 export type SessionRetryParams = { request_id: RequestId, session: SessionId, };

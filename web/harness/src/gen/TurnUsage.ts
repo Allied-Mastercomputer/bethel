@@ -5,4 +5,13 @@ import type { Tokens } from "./Tokens.ts";
 /**
  * One turn's usage; `seq` is the place of its `usage` event.
  */
-export type TurnUsage = { seq: Seq, model: string | null, tokens: Tokens, cost_micros: number | null, };
+export type TurnUsage = { seq: Seq, 
+/**
+ * The model that ran the turn, when the host knows it.
+ */
+model: string | null, tokens: Tokens, 
+/**
+ * The cost in millionths of the account's currency; none when the host has no price for the model, as on a
+ * subscription.
+ */
+cost_micros: number | null, };

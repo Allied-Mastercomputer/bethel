@@ -38,5 +38,5 @@
       }
     }
   ],
-  "method": "session/choices"
+  "method": "harness/session/choices"
 }

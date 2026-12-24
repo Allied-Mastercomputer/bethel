@@ -180,5 +180,5 @@
       }
     }
   ],
-  "method": "session/history"
+  "method": "harness/session/history"
 }

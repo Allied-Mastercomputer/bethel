@@ -3,6 +3,10 @@ import type { Cursor } from "./Cursor.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/history`.
+ * The arguments of `harness/session/history`.
  */
-export type SessionHistoryParams = { session: SessionId, cursor?: Cursor, limit?: number, };
+export type SessionHistoryParams = { session: SessionId, cursor?: Cursor, 
+/**
+ * The most items to send; the host caps it.
+ */
+limit?: number, };

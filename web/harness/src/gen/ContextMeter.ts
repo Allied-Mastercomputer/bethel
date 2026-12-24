@@ -3,4 +3,12 @@
 /**
  * How many tokens the next turn starts from, against the model's window.
  */
-export type ContextMeter = { used: number, limit: number, };
+export type ContextMeter = { 
+/**
+ * Tokens the last request sent.
+ */
+used: number, 
+/**
+ * Tokens the model's window holds.
+ */
+limit: number, };

@@ -97,7 +97,7 @@ describe("processRoots", () => {
   });
 
   it("lays the failed fixture turn out as two groups around its intermediate reply", () => {
-    const failed = streamFixtures["session/follow"].scripts.find(
+    const failed = streamFixtures["harness/session/follow"].scripts.find(
       (script) => script.name === "failed",
     );
     const state = followed((failed?.items ?? []).map((item) => item.value));

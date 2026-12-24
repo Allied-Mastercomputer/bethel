@@ -2,22 +2,20 @@
   "examples": [
     {
       "args": {
-        "request_id": "r-rename",
-        "session": "s2",
-        "title": "Tighten section 12"
+        "request_id": "r-retry",
+        "session": "s1"
       },
-      "name": "renamed",
+      "name": "retried",
       "result": {
         "ok": {
-          "request_id": "r-rename"
+          "request_id": "r-retry"
         }
       }
     },
     {
       "args": {
-        "request_id": "r-rename",
-        "session": "s9",
-        "title": "Tighten section 12"
+        "request_id": "r-retry",
+        "session": "s9"
       },
       "name": "unknown-session",
       "result": {
@@ -28,5 +26,5 @@
       }
     }
   ],
-  "method": "session/rename"
+  "method": "harness/session/retry"
 }

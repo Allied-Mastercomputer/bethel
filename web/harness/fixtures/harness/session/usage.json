@@ -70,5 +70,5 @@
       }
     }
   ],
-  "method": "session/usage"
+  "method": "harness/session/usage"
 }

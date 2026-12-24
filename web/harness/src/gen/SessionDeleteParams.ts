@@ -3,6 +3,6 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/delete`.
+ * The arguments of `harness/session/delete`.
  */
 export type SessionDeleteParams = { request_id: RequestId, session: SessionId, };

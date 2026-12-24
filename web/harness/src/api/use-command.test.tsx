@@ -28,7 +28,7 @@ function setup(call: Client["call"], ask: Ask = () => Promise.resolve(true)) {
   return { queryClient, wrapper };
 }
 
-const params: CommandParams<"session/prompt"> = {
+const params: CommandParams<"harness/session/prompt"> = {
   session: "s2",
   text: "go on",
   when: "steer",
@@ -42,7 +42,7 @@ describe("useCommand", () => {
       .mockRejectedValueOnce(new ApiError({ code: "transport/failed", message: "offline" }))
       .mockResolvedValue({ request_id: "r-1" });
     const { wrapper } = setup(call);
-    const { result } = renderHook(() => useCommand("session/prompt"), { wrapper });
+    const { result } = renderHook(() => useCommand("harness/session/prompt"), { wrapper });
 
     await act(async () => {
       await result.current.run(params).catch(() => undefined);
@@ -58,7 +58,7 @@ describe("useCommand", () => {
     expect(ids).toHaveLength(3);
     expect(ids[1]).toBe(ids[0]);
     expect(ids[2]).not.toBe(ids[0]);
-    expect(call).toHaveBeenCalledWith("session/prompt", { ...params, request_id: ids[0] });
+    expect(call).toHaveBeenCalledWith("harness/session/prompt", { ...params, request_id: ids[0] });
   });
 
   it("refetches the queries it changed", async () => {
@@ -67,7 +67,7 @@ describe("useCommand", () => {
     );
     const invalidate = vi.spyOn(queryClient, "invalidateQueries");
     const { result } = renderHook(
-      () => useCommand("session/prompt", { invalidates: () => [keys.session.all()] }),
+      () => useCommand("harness/session/prompt", { invalidates: () => [keys.session.all()] }),
       { wrapper },
     );
     await act(async () => {
@@ -82,7 +82,7 @@ describe("useCommand", () => {
     const { wrapper } = setup(call, ask);
     const { result } = renderHook(
       () =>
-        useCommand("session/delete", {
+        useCommand("harness/session/delete", {
           confirm: () => ({ title: "Delete?", description: "Gone for good.", action: "Delete" }),
         }),
       { wrapper },
@@ -109,7 +109,7 @@ describe("useCommand", () => {
       vi.fn<Client["call"]>().mockResolvedValue({ request_id: "r-1" }),
       ask,
     );
-    const { result } = renderHook(() => useCommand("session/prompt"), { wrapper });
+    const { result } = renderHook(() => useCommand("harness/session/prompt"), { wrapper });
     await act(async () => {
       await result.current.run(params);
     });

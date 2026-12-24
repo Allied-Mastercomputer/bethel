@@ -15,5 +15,5 @@
       }
     }
   ],
-  "method": "session/answer"
+  "method": "harness/session/answer"
 }

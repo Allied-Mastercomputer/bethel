@@ -14,5 +14,5 @@
       }
     }
   ],
-  "method": "session/pin"
+  "method": "harness/session/pin"
 }

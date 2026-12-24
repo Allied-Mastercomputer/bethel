@@ -3,4 +3,20 @@
 /**
  * Token counts; zero where the host reports nothing.
  */
-export type Tokens = { input: number, output: number, cache_read: number, cache_write: number, };
+export type Tokens = { 
+/**
+ * Tokens sent that no cache held.
+ */
+input: number, 
+/**
+ * Tokens the model wrote, its thinking included.
+ */
+output: number, 
+/**
+ * Tokens sent that the provider's cache held.
+ */
+cache_read: number, 
+/**
+ * Tokens put into the provider's cache.
+ */
+cache_write: number, };

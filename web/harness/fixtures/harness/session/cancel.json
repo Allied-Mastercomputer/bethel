@@ -13,5 +13,5 @@
       }
     }
   ],
-  "method": "session/cancel"
+  "method": "harness/session/cancel"
 }

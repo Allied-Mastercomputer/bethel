@@ -12,8 +12,8 @@ importers:
         specifier: github:Allied-Mastercomputer/roselle#v0.12.0&path:/web/lint
         version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d83573f3fd3200afd2b32df0c559f0593715c950#path:/web/lint
       '@allied/remote':
-        specifier: github:Allied-Mastercomputer/bethel#v0.5.0&path:/web/remote
-        version: https://codeload.github.com/Allied-Mastercomputer/bethel/tar.gz/2d246d242c468c2b7dc94a43f4d7320c6793242e#path:/web/remote
+        specifier: link:../remote
+        version: link:../remote
       '@allied/tokens':
         specifier: github:Allied-Mastercomputer/roselle#v0.12.0&path:/web/tokens
         version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d83573f3fd3200afd2b32df0c559f0593715c950#path:/web/tokens
@@ -102,10 +102,6 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-zukJ46i8C5YFr07dyKgmx32UllIK307Fm8Atqve3Z4Hqh/plTe2s+0AcuvWAP7YwAGfP6F+iCPNIWg2v5dcTDA==, path: /web/lint, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d83573f3fd3200afd2b32df0c559f0593715c950}
     version: 0.5.1
     hasBin: true
-
-  '@allied/remote@https://codeload.github.com/Allied-Mastercomputer/bethel/tar.gz/2d246d242c468c2b7dc94a43f4d7320c6793242e#path:/web/remote':
-    resolution: {gitHosted: true, integrity: sha512-7hWmyTX/C8pp9nFCqoiqJD90iDn/bjbSaougAKstpHBvB29b1O9pMl//oUgnGDPV6DI9uMYEu1hsD1ccwyO1zw==, path: /web/remote, tarball: https://codeload.github.com/Allied-Mastercomputer/bethel/tar.gz/2d246d242c468c2b7dc94a43f4d7320c6793242e}
-    version: 0.5.0
 
   '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d83573f3fd3200afd2b32df0c559f0593715c950#path:/web/tokens':
     resolution: {gitHosted: true, integrity: sha512-zukJ46i8C5YFr07dyKgmx32UllIK307Fm8Atqve3Z4Hqh/plTe2s+0AcuvWAP7YwAGfP6F+iCPNIWg2v5dcTDA==, path: /web/tokens, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d83573f3fd3200afd2b32df0c559f0593715c950}
@@ -2132,8 +2128,6 @@ snapshots:
   '@adobe/css-tools@4.5.0': {}
 
   '@allied/lint@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d83573f3fd3200afd2b32df0c559f0593715c950#path:/web/lint': {}
-
-  '@allied/remote@https://codeload.github.com/Allied-Mastercomputer/bethel/tar.gz/2d246d242c468c2b7dc94a43f4d7320c6793242e#path:/web/remote': {}
 
   '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/d83573f3fd3200afd2b32df0c559f0593715c950#path:/web/tokens': {}
 

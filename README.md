@@ -17,8 +17,10 @@ of [roselle](https://github.com/Allied-Mastercomputer/roselle) and
 |---|---|
 | `am-tui-runtime` | The terminal app runtime: one message channel and loop, effects on workers, layers, focus, keymaps (chords, profiles, which-key), the command registry, mouse input and OSC 52 copy. Generic over the application's `Action`. |
 | `am-session-proto` | The session protocol: `SessionInput`, `SessionEvent` and `SessionInfo` (serde, versioned), the `SessionClient` port and a scripted fake host. The `schema` and `ts` features add JSON Schema and TypeScript derives. |
-| `am-remote` | The wire of a harness API, with no transport: the call envelope, wire errors and their codes, the stream multiplexer frames, one type per method or stream with its examples, the catalog that derives the OpenAPI document, the JSON Schemas and the fixtures, and the host-side router that answers calls and opens streams by name with the application's handlers. With the `ts` feature it also writes the TypeScript bindings. |
-| `am-session-api` | The session contract of a harness API: the `session/*` methods (list, open, history, prompt, answer, approve, queue, rename, pin, fork, revert, settings, usage) and the `session/follow` stream as `am-remote` types, their error codes and fixtures, over workspaces the harness names. `register` adds them to an API's method table. |
+| `am-remote` | The wire of a harness API, with no transport: the call envelope, wire errors and their codes, the stream multiplexer frames, one type per method or stream with its examples, the catalog that derives the OpenAPI document, the JSON Schemas and the fixtures, and the host-side router that answers calls and opens streams by name with the application's handlers. Each method carries its documentation: its text, its group with the owner and the place of the code, and its errors; the documents and a page of every method (`API.md`) say it, and `Catalog::undocumented` names what has no text. With the `ts` feature it also writes the TypeScript bindings and keeps an API's generated files current (`published`). |
+| `am-session-api` | The session contract of a harness API: the `harness/session/*` methods (list, open, history, prompt, answer, approve, queue, rename, pin, fork, revert, settings, usage) and the `harness/session/follow` stream as `am-remote` types, their error codes and fixtures, over workspaces the harness names. `register` adds them to an API's method table. |
+| `am-system-api` | The handshake of a harness API: `harness/system/hello` tells which host answers and which version of the wire it speaks. |
+| `am-run-api` | What every harness tells of a run in the same words: its head, its steps and the items of its live feed. The harness adds its own detail. |
 | `am-remote-client` | The blocking client of an `am-remote` API: typed calls and streams, in process over a host router or to a server over HTTP and one WebSocket with its token, and `ContractSessions`, the `SessionClient` port over the session contract, so an agent screen drives a host in another process unchanged. |
 | `am-mcp-server` | The protocol parts of an MCP tool server over stdio, with no SDK: the line filter in front of the SDK (parse, request and method errors, unknown tools, a lenient `initialize`) and the protocol versions, the portable cut of a tool schema with the MCP annotations of the tool's `Effect`, the byte size a model reads of a tool, and the check of arguments against the full schema with typed refusals. |
 | `am-agent-view` | The agent screen: the transcript of a session (streamed text, thinking, tool cards, diffs, questions), the composer and the approval layer. |
@@ -40,25 +42,34 @@ type per operation and lists them in a `Catalog`; its documents and bindings are
 the session methods ready made, so the harness registers them and maps its session host onto their types.
 `am-remote-client` is the other end: a terminal frontend calls the same methods in process or across processes.
 
+## Shared and own methods
+
+A method every harness has is named `harness/<group>/<method>` and is written once: its contract here
+(`am-<group>-api`), its handlers in [sefirah](https://github.com/Allied-Mastercomputer/sefirah) (`am-<group>-serve`). Any
+other method is a harness's own and is named `<group>/<method>`. The catalog refuses a `harness/` name whose group is
+not shared, and the reverse. In the web client the shared groups are under `harness`: `client.harness.session.list({})`.
+
 ## Use
 
 The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.12.1" }
-am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.12.1" }
-am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.12.1", features = ["ts"] }
-am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.12.1" }
-am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.12.1" }
-am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.12.1" }
-am-mcp-server = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.12.1" }
+am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0" }
+am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0" }
+am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0", features = ["ts"] }
+am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0" }
+am-system-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0" }
+am-run-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0" }
+am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0" }
+am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0" }
+am-mcp-server = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.13.0" }
 ```
 
 The web packages are TypeScript sources taken by tag and path (pnpm):
 
 ```json
-"@allied/remote": "github:Allied-Mastercomputer/bethel#v0.5.0&path:/web/remote"
+"@allied/remote": "github:Allied-Mastercomputer/bethel#v0.13.0&path:/web/remote"
 ```
 
 ## Develop

@@ -12,7 +12,11 @@ export type SessionRow = { info: SessionInfo,
 /**
  * The workspace the session works in; none for a session over every workspace of the host.
  */
-workspace: WorkspaceId | null, pinned: boolean, 
+workspace: WorkspaceId | null, 
+/**
+ * Kept at the top of the list.
+ */
+pinned: boolean, 
 /**
  * When the session last changed (RFC 3339).
  */

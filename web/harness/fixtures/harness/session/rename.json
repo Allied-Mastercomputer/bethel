@@ -2,20 +2,22 @@
   "examples": [
     {
       "args": {
-        "request_id": "r-delete",
-        "session": "s1"
+        "request_id": "r-rename",
+        "session": "s2",
+        "title": "Tighten section 12"
       },
-      "name": "deleted",
+      "name": "renamed",
       "result": {
         "ok": {
-          "request_id": "r-delete"
+          "request_id": "r-rename"
         }
       }
     },
     {
       "args": {
-        "request_id": "r-delete",
-        "session": "s9"
+        "request_id": "r-rename",
+        "session": "s9",
+        "title": "Tighten section 12"
       },
       "name": "unknown-session",
       "result": {
@@ -26,5 +28,5 @@
       }
     }
   ],
-  "method": "session/delete"
+  "method": "harness/session/rename"
 }

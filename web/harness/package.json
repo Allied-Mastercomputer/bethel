@@ -1,6 +1,6 @@
 {
   "name": "@allied/harness-web",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "The web parts of a harness: the app frame, the right panel and slots, client preferences, commands with their confirm policy, followed streams, i18n, and the agent sessions (tree, transcript, composer), generic over the API's method table",
   "license": "MIT OR Apache-2.0",
   "type": "module",
@@ -167,7 +167,7 @@
   },
   "devDependencies": {
     "@allied/lint": "github:Allied-Mastercomputer/roselle#v0.12.0&path:/web/lint",
-    "@allied/remote": "github:Allied-Mastercomputer/bethel#v0.5.0&path:/web/remote",
+    "@allied/remote": "link:../remote",
     "@allied/tokens": "github:Allied-Mastercomputer/roselle#v0.12.0&path:/web/tokens",
     "@allied/ui": "github:Allied-Mastercomputer/roselle#v0.12.0&path:/web/ui",
     "@streamdown/cjk": "1.0.5",

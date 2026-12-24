@@ -30,5 +30,5 @@
       }
     }
   ],
-  "method": "session/queue-edit"
+  "method": "harness/session/queue-edit"
 }

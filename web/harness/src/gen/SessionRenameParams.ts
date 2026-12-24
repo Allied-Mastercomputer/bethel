@@ -3,6 +3,10 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/rename`.
+ * The arguments of `harness/session/rename`.
  */
-export type SessionRenameParams = { request_id: RequestId, session: SessionId, title: string, };
+export type SessionRenameParams = { request_id: RequestId, session: SessionId, 
+/**
+ * The new title.
+ */
+title: string, };

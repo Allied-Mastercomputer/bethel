@@ -72,5 +72,5 @@
       }
     }
   ],
-  "method": "session/prompt"
+  "method": "harness/session/prompt"
 }

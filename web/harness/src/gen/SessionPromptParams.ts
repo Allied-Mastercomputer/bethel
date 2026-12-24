@@ -5,6 +5,14 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/prompt`.
+ * The arguments of `harness/session/prompt`.
  */
-export type SessionPromptParams = { request_id: RequestId, session: SessionId, text: string, when: Delivery, attachments: Array<Attachment>, };
+export type SessionPromptParams = { request_id: RequestId, session: SessionId, 
+/**
+ * What the person wrote.
+ */
+text: string, when: Delivery, 
+/**
+ * What goes along with the text; empty for none.
+ */
+attachments: Array<Attachment>, };

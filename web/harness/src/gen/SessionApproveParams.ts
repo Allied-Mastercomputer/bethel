@@ -5,9 +5,13 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/approve`.
+ * The arguments of `harness/session/approve`.
  */
-export type SessionApproveParams = { request_id: RequestId, session: SessionId, call: CallId, allow: boolean, 
+export type SessionApproveParams = { request_id: RequestId, session: SessionId, call: CallId, 
+/**
+ * True to run the call, false to deny it.
+ */
+allow: boolean, 
 /**
  * How far an allow reaches; ignored on a deny.
  */

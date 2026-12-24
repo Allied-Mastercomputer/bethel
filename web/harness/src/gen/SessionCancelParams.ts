@@ -3,6 +3,6 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/cancel`.
+ * The arguments of `harness/session/cancel`.
  */
 export type SessionCancelParams = { request_id: RequestId, session: SessionId, };

@@ -569,5 +569,5 @@
       }
     }
   ],
-  "stream": "session/follow"
+  "stream": "harness/session/follow"
 }

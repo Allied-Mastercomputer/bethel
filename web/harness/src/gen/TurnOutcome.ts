@@ -3,4 +3,8 @@
 /**
  * How a turn ended.
  */
-export type TurnOutcome = { "outcome": "done" } | { "outcome": "cancelled" } | { "outcome": "failed", reason: string, };
+export type TurnOutcome = { "outcome": "done" } | { "outcome": "cancelled" } | { "outcome": "failed", 
+/**
+ * Why, for the person to read.
+ */
+reason: string, };

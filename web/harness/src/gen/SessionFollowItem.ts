@@ -6,6 +6,6 @@ import type { Stamped } from "./Stamped.ts";
 import type { Timestamp } from "./Timestamp.ts";
 
 /**
- * An item of `session/follow`: first the snapshot, then each event and each change of the prompt queue.
+ * An item of `harness/session/follow`: first the snapshot, then each event and each change of the prompt queue.
  */
 export type SessionFollowItem = { "type": "snapshot", row: SessionRow, events: Array<Stamped>, queue: Array<QueuedPrompt>, } | { "type": "event", at: Timestamp, event: SessionEvent, } | { "type": "queue", items: Array<QueuedPrompt>, };

@@ -28,5 +28,5 @@
       }
     }
   ],
-  "method": "session/revert"
+  "method": "harness/session/revert"
 }

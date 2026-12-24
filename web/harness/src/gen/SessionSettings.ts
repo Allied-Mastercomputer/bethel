@@ -5,4 +5,8 @@ import type { Mode } from "./Mode.ts";
 /**
  * The model, thinking effort and mode a session runs with; none means the host's default.
  */
-export type SessionSettings = { model: string | null, effort: Effort | null, mode: Mode | null, };
+export type SessionSettings = { 
+/**
+ * The model, by its name in `harness/session/choices`.
+ */
+model: string | null, effort: Effort | null, mode: Mode | null, };

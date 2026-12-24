@@ -2,18 +2,19 @@
   "examples": [
     {
       "args": {
-        "request_id": "r-open",
-        "title": "Review the outline",
-        "workspace": "handbook"
+        "at": 1,
+        "request_id": "r-fork",
+        "session": "s2",
+        "title": "Edit section 12 (fork)"
       },
-      "name": "opened",
+      "name": "forked",
       "result": {
         "ok": {
           "info": {
-            "id": "s3",
+            "id": "s4",
             "model": null,
             "state": "idle",
-            "title": "Review the outline"
+            "title": "Edit section 12 (fork)"
           },
           "pinned": false,
           "settings": {
@@ -38,5 +39,5 @@
       }
     }
   ],
-  "method": "session/open"
+  "method": "harness/session/fork"
 }

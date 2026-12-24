@@ -6,7 +6,7 @@
 //! | `session/busy` | the session runs a turn, and the command needs it idle (revert) |
 //! | `queue/not-found` | the session's queue holds no prompt with the id (it reached the agent already) |
 
-use am_remote::{ErrorCode, WireError};
+use am_remote::{ErrorCode, ErrorDoc, WireError};
 
 /// Every error code of the session methods.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -37,3 +37,17 @@ impl SessionErrorCode {
         WireError::new(self.code(), message)
     }
 }
+
+pub(crate) const NOT_FOUND: ErrorDoc = ErrorDoc::new(SessionErrorCode::SessionNotFound.code(), "no session has the id");
+pub(crate) const DRIVEN_ELSEWHERE: ErrorDoc = ErrorDoc::new(
+    SessionErrorCode::SessionBusy.code(),
+    "another process on the host's machine drives the session, or the session has ended",
+);
+pub(crate) const BUSY_OR_ELSEWHERE: ErrorDoc = ErrorDoc::new(
+    SessionErrorCode::SessionBusy.code(),
+    "the session runs a turn, another process drives it, or it has ended",
+);
+pub(crate) const LEFT_QUEUE: ErrorDoc = ErrorDoc::new(
+    SessionErrorCode::QueueNotFound.code(),
+    "the queue holds no prompt with the id: it reached the agent, or was taken out",
+);

@@ -4,6 +4,10 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/queue-edit`.
+ * The arguments of `harness/session/queue-edit`.
  */
-export type SessionQueueEditParams = { request_id: RequestId, session: SessionId, id: QueueId, text: string, };
+export type SessionQueueEditParams = { request_id: RequestId, session: SessionId, id: QueueId, 
+/**
+ * The new text of the prompt.
+ */
+text: string, };

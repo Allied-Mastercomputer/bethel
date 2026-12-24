@@ -3,4 +3,16 @@
 /**
  * A slash command: its name without the slash, what it does, and the shape of its arguments when it takes any.
  */
-export type SlashCommand = { name: string, summary: string, args: string | null, };
+export type SlashCommand = { 
+/**
+ * The command without its slash.
+ */
+name: string, 
+/**
+ * What it does.
+ */
+summary: string, 
+/**
+ * The shape of its arguments, such as `[title]`; none when it takes none.
+ */
+args: string | null, };

@@ -3,7 +3,7 @@ import { streamFixtures } from "../../../fixtures/index";
 import { describe, expect, it } from "vitest";
 import { fold, followed } from "./fold";
 
-const live = streamFixtures["session/follow"].scripts.find((script) => script.name === "live");
+const live = streamFixtures["harness/session/follow"].scripts.find((script) => script.name === "live");
 
 describe("fold", () => {
   it("joins chunks and folds a tool's output and result into its card", () => {

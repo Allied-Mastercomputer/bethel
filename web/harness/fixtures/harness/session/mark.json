@@ -41,5 +41,5 @@
       }
     }
   ],
-  "method": "session/mark"
+  "method": "harness/session/mark"
 }

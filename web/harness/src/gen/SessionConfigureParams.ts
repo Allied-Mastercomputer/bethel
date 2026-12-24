@@ -4,6 +4,6 @@ import type { SessionId } from "./SessionId.ts";
 import type { SessionSettings } from "./SessionSettings.ts";
 
 /**
- * The arguments of `session/configure`.
+ * The arguments of `harness/session/configure`.
  */
 export type SessionConfigureParams = { request_id: RequestId, session: SessionId, settings: SessionSettings, };

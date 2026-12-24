@@ -29,7 +29,7 @@ describe("bestExample", () => {
 describe("fixtureConnection", () => {
   it("answers a method from its fixture", async () => {
     const connection = fixtureConnection(fixtures);
-    const list = (await connection.client.call("session/list" as never, {} as never)) as unknown as {
+    const list = (await connection.client.call("harness/session/list" as never, {} as never)) as unknown as {
       items: { info: { title: string } }[];
     };
     expect(list.items.length).toBeGreaterThan(0);
@@ -38,7 +38,7 @@ describe("fixtureConnection", () => {
   it("replays a stream's first script and stays at its state", async () => {
     const connection = fixtureConnection(fixtures, "reconnecting");
     const items: unknown[] = [];
-    connection.mux.follow("session/follow" as never, {} as never, {
+    connection.mux.follow("harness/session/follow" as never, {} as never, {
       onItem: (item: unknown) => items.push(item),
     } as never);
     await Promise.resolve();

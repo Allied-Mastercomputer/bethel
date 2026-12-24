@@ -4,7 +4,7 @@ import type { MethodKinds, MethodName } from "../wire";
  * Commands whose own button is the confirmation: the reader just wrote the prompt they send, so a second question
  * would only slow the conversation down.
  */
-export const SENDING_IS_CONFIRM = ["session/prompt", "session/retry"] as const;
+export const SENDING_IS_CONFIRM = ["harness/session/prompt", "harness/session/retry"] as const;
 
 type Exempt = (typeof SENDING_IS_CONFIRM)[number];
 

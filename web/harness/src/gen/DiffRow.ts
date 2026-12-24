@@ -4,4 +4,16 @@ import type { Change } from "./Change.ts";
 /**
  * One row of a diff; the numbers are the old and new line numbers when known.
  */
-export type DiffRow = { change: Change, old: number | null, new: number | null, text: string, };
+export type DiffRow = { change: Change, 
+/**
+ * The line's number before the change.
+ */
+old: number | null, 
+/**
+ * The line's number after the change.
+ */
+new: number | null, 
+/**
+ * The line without its end.
+ */
+text: string, };

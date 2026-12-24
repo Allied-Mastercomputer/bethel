@@ -1,6 +1,6 @@
 //! The session port (`am_session_proto::SessionClient`) over the session contract (`am-session-api`): the
-//! sessions of one workspace listed and opened by `session/list` and `session/open`, an attachment fed by
-//! `session/follow`, and its input sent as `session/prompt`, `answer`, `approve` and `cancel`. An agent screen
+//! sessions of one workspace listed and opened by `harness/session/list` and `harness/session/open`, an attachment fed by
+//! `harness/session/follow`, and its input sent as `harness/session/prompt`, `answer`, `approve` and `cancel`. An agent screen
 //! written against the port drives a host in another process with no change.
 
 use crate::{request_id, Client, Next};

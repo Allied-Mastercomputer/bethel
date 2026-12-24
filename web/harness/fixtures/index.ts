@@ -2,29 +2,29 @@
 import type { MethodFixture } from "../src/gen/MethodFixture.ts";
 import type { Methods, Streams } from "../src/gen/methods.ts";
 import type { StreamFixture } from "../src/gen/StreamFixture.ts";
-import sessionAnswer from "./session/answer.json" with { type: "json" };
-import sessionApprove from "./session/approve.json" with { type: "json" };
-import sessionCancel from "./session/cancel.json" with { type: "json" };
-import sessionChoices from "./session/choices.json" with { type: "json" };
-import sessionCommands from "./session/commands.json" with { type: "json" };
-import sessionConfigure from "./session/configure.json" with { type: "json" };
-import sessionDelete from "./session/delete.json" with { type: "json" };
-import sessionFollow from "./session/follow.json" with { type: "json" };
-import sessionFork from "./session/fork.json" with { type: "json" };
-import sessionHistory from "./session/history.json" with { type: "json" };
-import sessionList from "./session/list.json" with { type: "json" };
-import sessionMark from "./session/mark.json" with { type: "json" };
-import sessionOpen from "./session/open.json" with { type: "json" };
-import sessionPin from "./session/pin.json" with { type: "json" };
-import sessionPrompt from "./session/prompt.json" with { type: "json" };
-import sessionQueueEdit from "./session/queue-edit.json" with { type: "json" };
-import sessionQueueMove from "./session/queue-move.json" with { type: "json" };
-import sessionQueueRemove from "./session/queue-remove.json" with { type: "json" };
-import sessionQueueSend from "./session/queue-send.json" with { type: "json" };
-import sessionRename from "./session/rename.json" with { type: "json" };
-import sessionRetry from "./session/retry.json" with { type: "json" };
-import sessionRevert from "./session/revert.json" with { type: "json" };
-import sessionUsage from "./session/usage.json" with { type: "json" };
+import harnessSessionAnswer from "./harness/session/answer.json" with { type: "json" };
+import harnessSessionApprove from "./harness/session/approve.json" with { type: "json" };
+import harnessSessionCancel from "./harness/session/cancel.json" with { type: "json" };
+import harnessSessionChoices from "./harness/session/choices.json" with { type: "json" };
+import harnessSessionCommands from "./harness/session/commands.json" with { type: "json" };
+import harnessSessionConfigure from "./harness/session/configure.json" with { type: "json" };
+import harnessSessionDelete from "./harness/session/delete.json" with { type: "json" };
+import harnessSessionFollow from "./harness/session/follow.json" with { type: "json" };
+import harnessSessionFork from "./harness/session/fork.json" with { type: "json" };
+import harnessSessionHistory from "./harness/session/history.json" with { type: "json" };
+import harnessSessionList from "./harness/session/list.json" with { type: "json" };
+import harnessSessionMark from "./harness/session/mark.json" with { type: "json" };
+import harnessSessionOpen from "./harness/session/open.json" with { type: "json" };
+import harnessSessionPin from "./harness/session/pin.json" with { type: "json" };
+import harnessSessionPrompt from "./harness/session/prompt.json" with { type: "json" };
+import harnessSessionQueueEdit from "./harness/session/queue-edit.json" with { type: "json" };
+import harnessSessionQueueMove from "./harness/session/queue-move.json" with { type: "json" };
+import harnessSessionQueueRemove from "./harness/session/queue-remove.json" with { type: "json" };
+import harnessSessionQueueSend from "./harness/session/queue-send.json" with { type: "json" };
+import harnessSessionRename from "./harness/session/rename.json" with { type: "json" };
+import harnessSessionRetry from "./harness/session/retry.json" with { type: "json" };
+import harnessSessionRevert from "./harness/session/revert.json" with { type: "json" };
+import harnessSessionUsage from "./harness/session/usage.json" with { type: "json" };
 
 /** The fixture of every unary method, typed by its params and result. */
 export type MethodFixtures = {
@@ -38,31 +38,31 @@ export type StreamFixtures = {
 
 /** The fixture of every unary method, by name. */
 export const methodFixtures = {
-  "session/answer": sessionAnswer,
-  "session/approve": sessionApprove,
-  "session/cancel": sessionCancel,
-  "session/choices": sessionChoices,
-  "session/commands": sessionCommands,
-  "session/configure": sessionConfigure,
-  "session/delete": sessionDelete,
-  "session/fork": sessionFork,
-  "session/history": sessionHistory,
-  "session/list": sessionList,
-  "session/mark": sessionMark,
-  "session/open": sessionOpen,
-  "session/pin": sessionPin,
-  "session/prompt": sessionPrompt,
-  "session/queue-edit": sessionQueueEdit,
-  "session/queue-move": sessionQueueMove,
-  "session/queue-remove": sessionQueueRemove,
-  "session/queue-send": sessionQueueSend,
-  "session/rename": sessionRename,
-  "session/retry": sessionRetry,
-  "session/revert": sessionRevert,
-  "session/usage": sessionUsage,
+  "harness/session/answer": harnessSessionAnswer,
+  "harness/session/approve": harnessSessionApprove,
+  "harness/session/cancel": harnessSessionCancel,
+  "harness/session/choices": harnessSessionChoices,
+  "harness/session/commands": harnessSessionCommands,
+  "harness/session/configure": harnessSessionConfigure,
+  "harness/session/delete": harnessSessionDelete,
+  "harness/session/fork": harnessSessionFork,
+  "harness/session/history": harnessSessionHistory,
+  "harness/session/list": harnessSessionList,
+  "harness/session/mark": harnessSessionMark,
+  "harness/session/open": harnessSessionOpen,
+  "harness/session/pin": harnessSessionPin,
+  "harness/session/prompt": harnessSessionPrompt,
+  "harness/session/queue-edit": harnessSessionQueueEdit,
+  "harness/session/queue-move": harnessSessionQueueMove,
+  "harness/session/queue-remove": harnessSessionQueueRemove,
+  "harness/session/queue-send": harnessSessionQueueSend,
+  "harness/session/rename": harnessSessionRename,
+  "harness/session/retry": harnessSessionRetry,
+  "harness/session/revert": harnessSessionRevert,
+  "harness/session/usage": harnessSessionUsage,
 } satisfies Record<keyof Methods, unknown> as unknown as MethodFixtures;
 
 /** The fixture of every stream, by name. */
 export const streamFixtures = {
-  "session/follow": sessionFollow,
+  "harness/session/follow": harnessSessionFollow,
 } satisfies Record<keyof Streams, unknown> as unknown as StreamFixtures;

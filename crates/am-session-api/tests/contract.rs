@@ -25,8 +25,13 @@ fn properties(schemas: &Value, schema: &Value) -> Vec<String> {
 fn the_namespace_has_every_method_and_the_stream() {
     let catalog = catalog();
     assert_eq!(catalog.methods().count(), 22);
-    assert_eq!(catalog.streams().map(|s| s.name).collect::<Vec<_>>(), ["session/follow"]);
-    assert!(catalog.methods().all(|m| m.name.starts_with("session/")));
+    assert_eq!(catalog.streams().map(|s| s.name).collect::<Vec<_>>(), ["harness/session/follow"]);
+    assert!(catalog.methods().all(|m| m.name.starts_with("harness/session/")));
+}
+
+#[test]
+fn every_method_and_field_has_a_text() {
+    assert_eq!(catalog().undocumented(), Vec::<String>::new());
 }
 
 #[test]

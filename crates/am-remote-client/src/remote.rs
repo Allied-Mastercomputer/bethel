@@ -1,4 +1,4 @@
-//! The transport to a server: unary calls as `POST /api/<namespace>/<method>`, every stream on one WebSocket at
+//! The transport to a server: unary calls as `POST /api/<name>`, every stream on one WebSocket at
 //! `/api/mux`, each request signed in with the server's token (`Authorization: Bearer …`). The WebSocket opens
 //! with the first stream; one thread owns it, sends the client's frames and hands each stream its items. A lost
 //! connection ends every open stream with [`UNREACHABLE`]; the next stream opens a new connection.

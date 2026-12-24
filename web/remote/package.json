@@ -1,6 +1,6 @@
 {
   "name": "@allied/remote",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "A typed client of a harness API: calls over HTTP and streams over one multiplexed WebSocket, generic over the API's method table",
   "license": "MIT OR Apache-2.0",
   "type": "module",

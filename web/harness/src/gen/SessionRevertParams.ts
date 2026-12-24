@@ -4,6 +4,6 @@ import type { Seq } from "./Seq.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/revert`.
+ * The arguments of `harness/session/revert`.
  */
 export type SessionRevertParams = { request_id: RequestId, session: SessionId, at: Seq, };

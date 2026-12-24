@@ -304,5 +304,5 @@
       }
     }
   ],
-  "method": "session/list"
+  "method": "harness/session/list"
 }

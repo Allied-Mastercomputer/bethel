@@ -4,6 +4,6 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/queue-send`.
+ * The arguments of `harness/session/queue-send`.
  */
 export type SessionQueueSendParams = { request_id: RequestId, session: SessionId, id: QueueId, };

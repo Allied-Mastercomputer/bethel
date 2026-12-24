@@ -3,6 +3,10 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/pin`.
+ * The arguments of `harness/session/pin`.
  */
-export type SessionPinParams = { request_id: RequestId, session: SessionId, pinned: boolean, };
+export type SessionPinParams = { request_id: RequestId, session: SessionId, 
+/**
+ * True to keep it at the top, false to stop.
+ */
+pinned: boolean, };

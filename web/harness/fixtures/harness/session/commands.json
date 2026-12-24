@@ -31,5 +31,5 @@
       }
     }
   ],
-  "method": "session/commands"
+  "method": "harness/session/commands"
 }

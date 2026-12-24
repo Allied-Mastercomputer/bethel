@@ -1,12 +1,12 @@
 //! A small API for the tests (notes and an echo stream), its router, and a test server that speaks the wire the
-//! way a real one does: `POST /api/<namespace>/<method>` and one WebSocket at `/api/mux`, behind a bearer token.
+//! way a real one does: `POST /api/<name>` and one WebSocket at `/api/mux`, behind a bearer token.
 
 #![allow(dead_code, reason = "each test binary uses part of the support")]
 
 use am_remote::host::{Feed, Next, Router};
 use am_remote::{
-    Catalog, Down, ErrorCode, Example, Examples, Kind, Method, Outcome, Reply, Request, Risk, Script, Scripts, Seq,
-    Stream, StreamId, Up, WireError,
+    Catalog, Down, ErrorCode, ErrorDoc, Example, Examples, Group, Kind, Method, Outcome, Owner, Place, Reply, Request,
+    Risk, Script, Scripts, Seq, Stream, StreamId, Up, WireError,
 };
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -19,6 +19,16 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 pub const TOKEN: &str = "secret-token";
+
+const PLACE: Place = Place::new("notes", "notes-api");
+const NOTES: Group = Group {
+    title: "Notes",
+    about: "The person's notes.",
+    owner: Owner::Harness("Notes"),
+    contract: PLACE,
+    handlers: PLACE,
+    logic: PLACE,
+};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct NoteRef {
@@ -37,40 +47,52 @@ pub struct SaveParams {
     pub note: Note,
 }
 
+#[derive(JsonSchema)]
 pub struct GetNote;
 
 impl Method for GetNote {
     const NAME: &'static str = "note/get";
     const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
     type Params = NoteRef;
     type Result = Note;
 }
 
+#[derive(JsonSchema)]
 pub struct SaveNote;
 
 impl Method for SaveNote {
     const NAME: &'static str = "note/save";
     const KIND: Kind = Kind::Command { risk: Risk::Plain };
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
     type Params = SaveParams;
     type Result = NoteRef;
 }
 
 /// Says what the client sends, after a snapshot of the word it opened with.
+#[derive(JsonSchema)]
 pub struct Echo;
 
 impl Stream for Echo {
     const NAME: &'static str = "note/echo";
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
     type Params = String;
     type Item = String;
     type Uplink = String;
 }
 
 /// A listed method nobody serves.
+#[derive(JsonSchema)]
 pub struct Burn;
 
 impl Method for Burn {
     const NAME: &'static str = "note/burn";
     const KIND: Kind = Kind::Command { risk: Risk::Destructive };
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
     type Params = NoteRef;
     type Result = NoteRef;
 }

@@ -271,7 +271,7 @@ export function fold(
   return { info, state, turns };
 }
 
-/** What `session/follow` has delivered so far, as of its latest snapshot. */
+/** What `harness/session/follow` has delivered so far, as of its latest snapshot. */
 export interface Followed {
   readonly row: SessionRow;
   readonly events: readonly SessionEvent[];

@@ -4,6 +4,10 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/answer`.
+ * The arguments of `harness/session/answer`.
  */
-export type SessionAnswerParams = { request_id: RequestId, session: SessionId, question: QuestionId, text: string, };
+export type SessionAnswerParams = { request_id: RequestId, session: SessionId, question: QuestionId, 
+/**
+ * The answer: one of the options as it was offered, or free text.
+ */
+text: string, };

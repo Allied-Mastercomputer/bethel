@@ -13,6 +13,7 @@ pub struct SessionRow {
     pub info: SessionInfo,
     /// The workspace the session works in; none for a session over every workspace of the host.
     pub workspace: Option<WorkspaceId>,
+    /// Kept at the top of the list.
     pub pinned: bool,
     /// When the session last changed (RFC 3339).
     pub updated: String,
@@ -28,13 +29,16 @@ pub struct SessionRow {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 #[serde(rename_all = "snake_case")]
 pub enum Waiting {
+    /// A tool call waits to be allowed or denied.
     Approval,
+    /// The agent asked something and waits for the answer.
     Question,
 }
 
 /// The model, thinking effort and mode a session runs with; none means the host's default.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionSettings {
+    /// The model, by its name in `harness/session/choices`.
     pub model: Option<String>,
     pub effort: Option<Effort>,
     pub mode: Option<Mode>,
@@ -44,8 +48,11 @@ pub struct SessionSettings {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 #[serde(rename_all = "snake_case")]
 pub enum Effort {
+    /// The least thinking, the fastest answer.
     Low,
+    /// Between the two.
     Medium,
+    /// The most thinking.
     High,
 }
 
@@ -54,8 +61,11 @@ pub enum Effort {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 #[serde(rename_all = "snake_case")]
 pub enum Mode {
+    /// Asks before every write.
     Ask,
+    /// Reads and proposes; writes nothing.
     Plan,
+    /// Writes without asking where the host's policy allows it, and asks for the rest.
     Auto,
 }
 
@@ -72,7 +82,9 @@ pub struct UsageTotals {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 #[serde(rename_all = "snake_case")]
 pub enum Delivery {
+    /// Join the turn in flight.
     Steer,
+    /// Wait until the turn ends.
     Queue,
 }
 
@@ -83,7 +95,12 @@ pub enum Attachment {
     /// A unit of a workspace (a document, a part of one, a note), read by the host.
     Unit { unit: WorkRef },
     /// An image, base64-encoded; the host refuses one over its size limit with `request/invalid`.
-    Image { media_type: String, data: String },
+    Image {
+        /// The kind of image, such as `image/png`.
+        media_type: String,
+        /// The image's bytes in base64.
+        data: String,
+    },
 }
 
 /// A queued prompt's place in its session's queue.
@@ -95,6 +112,7 @@ pub struct QueueId(pub u32);
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct QueuedPrompt {
     pub id: QueueId,
+    /// What the person wrote.
     pub text: String,
     pub attachments: Vec<Attachment>,
 }

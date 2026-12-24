@@ -3,6 +3,10 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/mark`.
+ * The arguments of `harness/session/mark`.
  */
-export type SessionMarkParams = { request_id: RequestId, session: SessionId, unread: boolean, };
+export type SessionMarkParams = { request_id: RequestId, session: SessionId, 
+/**
+ * True for unread, false once the person has seen it.
+ */
+unread: boolean, };

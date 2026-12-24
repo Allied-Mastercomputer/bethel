@@ -4,6 +4,10 @@ import type { Seq } from "./Seq.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/fork`.
+ * The arguments of `harness/session/fork`.
  */
-export type SessionForkParams = { request_id: RequestId, session: SessionId, at?: Seq, title: string, };
+export type SessionForkParams = { request_id: RequestId, session: SessionId, at?: Seq, 
+/**
+ * The title of the new session.
+ */
+title: string, };

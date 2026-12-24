@@ -4,4 +4,12 @@ import type { WorkRef } from "./WorkRef.ts";
 /**
  * Something sent along with a prompt.
  */
-export type Attachment = { "type": "unit", unit: WorkRef, } | { "type": "image", media_type: string, data: string, };
+export type Attachment = { "type": "unit", unit: WorkRef, } | { "type": "image", 
+/**
+ * The kind of image, such as `image/png`.
+ */
+media_type: string, 
+/**
+ * The image's bytes in base64.
+ */
+data: string, };

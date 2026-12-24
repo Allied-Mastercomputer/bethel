@@ -30,6 +30,7 @@ pub struct PageRequest {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
     pub cursor: Option<Cursor>,
+    /// The most items to send; the host caps it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
     pub limit: Option<u32>,
@@ -40,6 +41,7 @@ pub struct PageRequest {
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 #[schemars(rename = "Page_for_{T}")]
 pub struct Page<T> {
+    /// The items of this page.
     pub items: Vec<T>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]

@@ -1,16 +1,20 @@
-//! `session/follow`: a session's events as they happen.
+//! `harness/session/follow`: a session's events as they happen.
 
 use super::row::{QueuedPrompt, SessionRow};
-use am_remote::{NoUplink, Stream, Timestamp};
+use crate::error::NOT_FOUND;
+use crate::SESSIONS;
+use am_remote::{ErrorDoc, Group, NoUplink, Stream, Timestamp};
 use am_session_proto::{SessionEvent, SessionId};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-/// `session/follow`: a session's events as they happen, starting with a snapshot of the session.
+/// Follows a session as it goes. The first item is a snapshot of the session with every event so far; then each new
+/// event and each change of the prompt queue follows as it happens.
+#[derive(JsonSchema)]
 pub struct Follow;
 
-/// The arguments of `session/follow`.
+/// The arguments of `harness/session/follow`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionFollowParams {
     pub session: SessionId,
@@ -23,7 +27,7 @@ pub struct Stamped {
     pub event: SessionEvent,
 }
 
-/// An item of `session/follow`: first the snapshot, then each event and each change of the prompt queue.
+/// An item of `harness/session/follow`: first the snapshot, then each event and each change of the prompt queue.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum SessionFollowItem {
@@ -36,7 +40,9 @@ pub enum SessionFollowItem {
 }
 
 impl Stream for Follow {
-    const NAME: &'static str = "session/follow";
+    const NAME: &'static str = "harness/session/follow";
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND];
     type Params = SessionFollowParams;
     type Item = SessionFollowItem;
     type Uplink = NoUplink;

@@ -28,5 +28,5 @@
       }
     }
   ],
-  "method": "session/queue-send"
+  "method": "harness/session/queue-send"
 }

@@ -3,4 +3,16 @@
 /**
  * A model a session may run on, with the backend that serves it.
  */
-export type ModelChoice = { name: string, backend: string, summary: string | null, };
+export type ModelChoice = { 
+/**
+ * The name to send back in the session's settings.
+ */
+name: string, 
+/**
+ * What runs the model, as the host names it; empty when the host does not tell.
+ */
+backend: string, 
+/**
+ * A line about the model, when the host has one.
+ */
+summary: string | null, };

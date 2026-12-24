@@ -3,6 +3,10 @@ import type { RequestId } from "./RequestId.ts";
 import type { WorkspaceId } from "./WorkspaceId.ts";
 
 /**
- * The arguments of `session/open`.
+ * The arguments of `harness/session/open`.
  */
-export type SessionOpenParams = { request_id: RequestId, title: string, workspace?: WorkspaceId, };
+export type SessionOpenParams = { request_id: RequestId, 
+/**
+ * The title the lists show; it can be changed later.
+ */
+title: string, workspace?: WorkspaceId, };

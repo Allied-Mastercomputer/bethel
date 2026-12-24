@@ -4,6 +4,6 @@ import type { TurnUsage } from "./TurnUsage.ts";
 import type { UsageTotals } from "./UsageTotals.ts";
 
 /**
- * What `session/usage` reports.
+ * What `harness/session/usage` reports.
  */
 export type SessionUsage = { turns: Array<TurnUsage>, total: UsageTotals, context: ContextMeter | null, };

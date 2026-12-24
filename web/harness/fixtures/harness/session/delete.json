@@ -2,19 +2,19 @@
   "examples": [
     {
       "args": {
-        "request_id": "r-retry",
+        "request_id": "r-delete",
         "session": "s1"
       },
-      "name": "retried",
+      "name": "deleted",
       "result": {
         "ok": {
-          "request_id": "r-retry"
+          "request_id": "r-delete"
         }
       }
     },
     {
       "args": {
-        "request_id": "r-retry",
+        "request_id": "r-delete",
         "session": "s9"
       },
       "name": "unknown-session",
@@ -26,5 +26,5 @@
       }
     }
   ],
-  "method": "session/retry"
+  "method": "harness/session/delete"
 }

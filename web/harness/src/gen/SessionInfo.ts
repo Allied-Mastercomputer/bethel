@@ -5,7 +5,11 @@ import type { SessionState } from "./SessionState.ts";
 /**
  * A session as the session list shows it.
  */
-export type SessionInfo = { id: SessionId, title: string, state: SessionState, 
+export type SessionInfo = { id: SessionId, 
+/**
+ * The title the lists show.
+ */
+title: string, state: SessionState, 
 /**
  * The model the session talks to, when the host knows it.
  */

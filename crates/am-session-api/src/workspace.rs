@@ -14,8 +14,11 @@ pub struct WorkspaceId(pub String);
 /// it does not know with `request/invalid`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct WorkRef {
+    /// The kind of unit, a word of the host's own (`document`, `note`).
     pub kind: String,
     pub workspace: WorkspaceId,
+    /// Which unit of that kind, within the workspace.
     pub key: String,
+    /// What the person reads for it.
     pub label: String,
 }

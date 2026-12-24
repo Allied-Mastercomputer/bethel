@@ -5,4 +5,8 @@ import type { QueueId } from "./QueueId.ts";
 /**
  * A prompt that waits for the turn in flight to end.
  */
-export type QueuedPrompt = { id: QueueId, text: string, attachments: Array<Attachment>, };
+export type QueuedPrompt = { id: QueueId, 
+/**
+ * What the person wrote.
+ */
+text: string, attachments: Array<Attachment>, };

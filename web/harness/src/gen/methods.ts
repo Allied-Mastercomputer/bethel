@@ -35,57 +35,80 @@ import type { SlashCommand } from "./SlashCommand.ts";
 
 /** The unary methods by name: their params and result. */
 export type Methods = {
-  "session/answer": { params: SessionAnswerParams; result: Accepted };
-  "session/approve": { params: SessionApproveParams; result: Accepted };
-  "session/cancel": { params: SessionCancelParams; result: Accepted };
-  "session/choices": { params: SessionChoicesParams; result: SessionChoices };
-  "session/commands": { params: SessionCommandsParams; result: Array<SlashCommand> };
-  "session/configure": { params: SessionConfigureParams; result: SessionSettings };
-  "session/delete": { params: SessionDeleteParams; result: Accepted };
-  "session/fork": { params: SessionForkParams; result: SessionRow };
-  "session/history": { params: SessionHistoryParams; result: Page<SessionEntry> };
-  "session/list": { params: SessionListParams; result: Page<SessionRow> };
-  "session/mark": { params: SessionMarkParams; result: Accepted };
-  "session/open": { params: SessionOpenParams; result: SessionRow };
-  "session/pin": { params: SessionPinParams; result: Accepted };
-  "session/prompt": { params: SessionPromptParams; result: Accepted };
-  "session/queue-edit": { params: SessionQueueEditParams; result: Accepted };
-  "session/queue-move": { params: SessionQueueMoveParams; result: Accepted };
-  "session/queue-remove": { params: SessionQueueRemoveParams; result: Accepted };
-  "session/queue-send": { params: SessionQueueSendParams; result: Accepted };
-  "session/rename": { params: SessionRenameParams; result: Accepted };
-  "session/retry": { params: SessionRetryParams; result: Accepted };
-  "session/revert": { params: SessionRevertParams; result: Accepted };
-  "session/usage": { params: SessionUsageParams; result: SessionUsage };
+  /** Answers a question the agent asked. */
+  "harness/session/answer": { params: SessionAnswerParams; result: Accepted };
+  /** Allows or denies a tool call that waits for approval. */
+  "harness/session/approve": { params: SessionApproveParams; result: Accepted };
+  /** Stops the turn in flight. */
+  "harness/session/cancel": { params: SessionCancelParams; result: Accepted };
+  /** Lists the models, efforts and modes a session may pick, for the pickers of the composer. */
+  "harness/session/choices": { params: SessionChoicesParams; result: SessionChoices };
+  /** Lists the slash commands the composer offers in a session. */
+  "harness/session/commands": { params: SessionCommandsParams; result: Array<SlashCommand> };
+  /** Sets what the next turns of a session run with. */
+  "harness/session/configure": { params: SessionConfigureParams; result: SessionSettings };
+  /** Removes a session and its history. */
+  "harness/session/delete": { params: SessionDeleteParams; result: Accepted };
+  /** Opens a new session that holds the events of another one up to `at`, or all of them. */
+  "harness/session/fork": { params: SessionForkParams; result: SessionRow };
+  /** Reads the events of a session so far, oldest first, a page at a time. */
+  "harness/session/history": { params: SessionHistoryParams; result: Page<SessionEntry> };
+  /** Lists the sessions the host holds: the pinned ones first, then the latest changed. */
+  "harness/session/list": { params: SessionListParams; result: Page<SessionRow> };
+  /** Marks a session read or unread. */
+  "harness/session/mark": { params: SessionMarkParams; result: Accepted };
+  /** Opens a new idle session, in one workspace or in none. */
+  "harness/session/open": { params: SessionOpenParams; result: SessionRow };
+  /** Keeps a session at the top of the list, or stops keeping it there. */
+  "harness/session/pin": { params: SessionPinParams; result: Accepted };
+  /** Sends the agent a prompt. */
+  "harness/session/prompt": { params: SessionPromptParams; result: Accepted };
+  /** Changes the text of a queued prompt that has not reached the agent yet. */
+  "harness/session/queue-edit": { params: SessionQueueEditParams; result: Accepted };
+  /** Moves a queued prompt before another one, or to the end of the queue without `before`. */
+  "harness/session/queue-move": { params: SessionQueueMoveParams; result: Accepted };
+  /** Takes a prompt out of the queue before it reaches the agent. */
+  "harness/session/queue-remove": { params: SessionQueueRemoveParams; result: Accepted };
+  /** Sends a queued prompt now instead of after the turn: it joins the turn in flight, or starts one in an idle session. */
+  "harness/session/queue-send": { params: SessionQueueSendParams; result: Accepted };
+  /** Gives a session a new title. */
+  "harness/session/rename": { params: SessionRenameParams; result: Accepted };
+  /** Runs the last prompt again after a turn that failed or was cancelled. */
+  "harness/session/retry": { params: SessionRetryParams; result: Accepted };
+  /** Takes a session back to an event: the later events are dropped, and the files its tools changed after it are put back. */
+  "harness/session/revert": { params: SessionRevertParams; result: Accepted };
+  /** Reads what a session has used: tokens and cost for each turn and in total, and how full the model's context is. */
+  "harness/session/usage": { params: SessionUsageParams; result: SessionUsage };
 };
 
 /** What each unary method does: a query, or a command with its risk. */
 export const METHODS = {
-  "session/answer": { kind: "command", risk: "plain" },
-  "session/approve": { kind: "command", risk: "plain" },
-  "session/cancel": { kind: "command", risk: "destructive" },
-  "session/choices": { kind: "query" },
-  "session/commands": { kind: "query" },
-  "session/configure": { kind: "command", risk: "plain" },
-  "session/delete": { kind: "command", risk: "destructive" },
-  "session/fork": { kind: "command", risk: "plain" },
-  "session/history": { kind: "query" },
-  "session/list": { kind: "query" },
-  "session/mark": { kind: "command", risk: "plain" },
-  "session/open": { kind: "command", risk: "plain" },
-  "session/pin": { kind: "command", risk: "plain" },
-  "session/prompt": { kind: "command", risk: "spends" },
-  "session/queue-edit": { kind: "command", risk: "plain" },
-  "session/queue-move": { kind: "command", risk: "plain" },
-  "session/queue-remove": { kind: "command", risk: "plain" },
-  "session/queue-send": { kind: "command", risk: "plain" },
-  "session/rename": { kind: "command", risk: "plain" },
-  "session/retry": { kind: "command", risk: "spends" },
-  "session/revert": { kind: "command", risk: "destructive" },
-  "session/usage": { kind: "query" },
+  "harness/session/answer": { kind: "command", risk: "plain" },
+  "harness/session/approve": { kind: "command", risk: "plain" },
+  "harness/session/cancel": { kind: "command", risk: "destructive" },
+  "harness/session/choices": { kind: "query" },
+  "harness/session/commands": { kind: "query" },
+  "harness/session/configure": { kind: "command", risk: "plain" },
+  "harness/session/delete": { kind: "command", risk: "destructive" },
+  "harness/session/fork": { kind: "command", risk: "plain" },
+  "harness/session/history": { kind: "query" },
+  "harness/session/list": { kind: "query" },
+  "harness/session/mark": { kind: "command", risk: "plain" },
+  "harness/session/open": { kind: "command", risk: "plain" },
+  "harness/session/pin": { kind: "command", risk: "plain" },
+  "harness/session/prompt": { kind: "command", risk: "spends" },
+  "harness/session/queue-edit": { kind: "command", risk: "plain" },
+  "harness/session/queue-move": { kind: "command", risk: "plain" },
+  "harness/session/queue-remove": { kind: "command", risk: "plain" },
+  "harness/session/queue-send": { kind: "command", risk: "plain" },
+  "harness/session/rename": { kind: "command", risk: "plain" },
+  "harness/session/retry": { kind: "command", risk: "spends" },
+  "harness/session/revert": { kind: "command", risk: "destructive" },
+  "harness/session/usage": { kind: "query" },
 } as const satisfies { readonly [M in keyof Methods]: Kind };
 
 /** The streams by name: their params, their items and what the client may send. */
 export type Streams = {
-  "session/follow": { params: SessionFollowParams; item: SessionFollowItem; uplink: never };
+  /** Follows a session as it goes. */
+  "harness/session/follow": { params: SessionFollowParams; item: SessionFollowItem; uplink: never };
 };

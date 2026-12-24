@@ -4,6 +4,14 @@ import type { RequestId } from "./RequestId.ts";
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/queue-move`.
+ * The arguments of `harness/session/queue-move`.
  */
-export type SessionQueueMoveParams = { request_id: RequestId, session: SessionId, id: QueueId, before?: QueueId, };
+export type SessionQueueMoveParams = { request_id: RequestId, session: SessionId, 
+/**
+ * The prompt to move.
+ */
+id: QueueId, 
+/**
+ * The prompt it goes before; the end of the queue without one.
+ */
+before?: QueueId, };

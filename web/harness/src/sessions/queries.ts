@@ -15,7 +15,7 @@ export function useSessions(filter: SessionFilter) {
   return useInfiniteQuery({
     queryKey: keys.session.list(filter),
     queryFn: ({ pageParam }) =>
-      client.session.list(pageParam === null ? filter : { ...filter, cursor: pageParam }),
+      client.harness.session.list(pageParam === null ? filter : { ...filter, cursor: pageParam }),
     initialPageParam: null as string | null,
     getNextPageParam: (page) => page.next ?? null,
   });
@@ -26,7 +26,7 @@ export function useBookSessions(book: string) {
   const { client } = useApi();
   return useQuery({
     queryKey: keys.session.list({ workspace: book }),
-    queryFn: () => client.session.list({ workspace: book }),
+    queryFn: () => client.harness.session.list({ workspace: book }),
     select: (page) =>
       page.items
         .filter((row) => row.workspace === book)
@@ -39,61 +39,61 @@ export function useSessionHistory(session: string) {
   const { client } = useApi();
   return useQuery({
     queryKey: keys.session.history(session),
-    queryFn: () => client.session.history({ session }),
+    queryFn: () => client.harness.session.history({ session }),
   });
 }
 
 /** One session's live stream: its snapshot, then each event as it happens. */
 export function useSessionStream(session: string) {
-  return useFollow("session/follow", { session });
+  return useFollow("harness/session/follow", { session });
 }
 
 const refreshLists = () => [keys.session.lists()];
 
 /** Opens a new session. */
 export function useOpenSession() {
-  return useCommand("session/open", { invalidates: refreshLists });
+  return useCommand("harness/session/open", { invalidates: refreshLists });
 }
 
 /** Renames a session. */
 export function useRenameSession() {
-  return useCommand("session/rename", { invalidates: refreshLists });
+  return useCommand("harness/session/rename", { invalidates: refreshLists });
 }
 
 /** Pins or unpins a session. */
 export function usePinSession() {
-  return useCommand("session/pin", { invalidates: refreshLists });
+  return useCommand("harness/session/pin", { invalidates: refreshLists });
 }
 
 /** Marks a session read or unread. */
 export function useMarkSession() {
-  return useCommand("session/mark", { invalidates: refreshLists });
+  return useCommand("harness/session/mark", { invalidates: refreshLists });
 }
 
 /** Forks a session at an event. */
 export function useForkSession() {
-  return useCommand("session/fork", { invalidates: refreshLists });
+  return useCommand("harness/session/fork", { invalidates: refreshLists });
 }
 
 /** Allows or denies a tool call. */
 export function useApprove() {
-  return useCommand("session/approve");
+  return useCommand("harness/session/approve");
 }
 
 /** Answers the agent's question. */
 export function useAnswer() {
-  return useCommand("session/answer");
+  return useCommand("harness/session/answer");
 }
 
 /** Runs the last prompt again. */
 export function useRetry() {
-  return useCommand("session/retry");
+  return useCommand("harness/session/retry");
 }
 
 /** Undoes a session back to an event, after the reader confirms. */
 export function useRevert() {
   const { t } = useI18n();
-  return useCommand("session/revert", {
+  return useCommand("harness/session/revert", {
     confirm: () => ({
       title: t("transcript.revert.title"),
       description: t("transcript.revert.description"),
@@ -104,7 +104,7 @@ export function useRevert() {
 
 /** Sends a prompt; the session's stream shows what follows. */
 export function usePrompt() {
-  return useCommand("session/prompt");
+  return useCommand("harness/session/prompt");
 }
 
 /** The slash commands of a session. */
@@ -112,7 +112,7 @@ export function useSlashCommands(session: string) {
   const { client } = useApi();
   return useQuery({
     queryKey: keys.session.commands(session),
-    queryFn: () => client.session.commands({ session }),
+    queryFn: () => client.harness.session.commands({ session }),
     staleTime: Number.POSITIVE_INFINITY,
   });
 }
@@ -121,7 +121,7 @@ export function useSlashCommands(session: string) {
 /** Stops the turn in flight after the reader confirms. */
 export function useCancelTurn() {
   const { t } = useI18n();
-  return useCommand("session/cancel", {
+  return useCommand("harness/session/cancel", {
     confirm: () => ({
       title: t("composer.cancel.title"),
       description: t("composer.cancel.description"),
@@ -135,7 +135,7 @@ export function useChoices(session: string) {
   const { client } = useApi();
   return useQuery({
     queryKey: keys.session.choices(session),
-    queryFn: () => client.session.choices({ session }),
+    queryFn: () => client.harness.session.choices({ session }),
     staleTime: Number.POSITIVE_INFINITY,
   });
 }
@@ -148,40 +148,40 @@ export function useUsage(session: string, turns: number) {
   const { client } = useApi();
   return useQuery({
     queryKey: [...keys.session.usage(session), turns],
-    queryFn: () => client.session.usage({ session }),
+    queryFn: () => client.harness.session.usage({ session }),
     placeholderData: keepPreviousData,
   });
 }
 
 /** Sets the model, effort and mode of a session's next turns. */
 export function useConfigure() {
-  return useCommand("session/configure", { invalidates: refreshLists });
+  return useCommand("harness/session/configure", { invalidates: refreshLists });
 }
 
 /** Changes a queued prompt. */
 export function useQueueEdit() {
-  return useCommand("session/queue-edit");
+  return useCommand("harness/session/queue-edit");
 }
 
 /** Sends a queued prompt now, as a steer of the turn in flight. */
 export function useQueueSend() {
-  return useCommand("session/queue-send");
+  return useCommand("harness/session/queue-send");
 }
 
 /** Moves a queued prompt before another one, or to the end. */
 export function useQueueMove() {
-  return useCommand("session/queue-move");
+  return useCommand("harness/session/queue-move");
 }
 
 /** Takes a prompt out of the queue. */
 export function useQueueRemove() {
-  return useCommand("session/queue-remove");
+  return useCommand("harness/session/queue-remove");
 }
 
 /** Deletes a session after the reader confirms. */
 export function useDeleteSession() {
   const { t } = useI18n();
-  return useCommand("session/delete", {
+  return useCommand("harness/session/delete", {
     invalidates: refreshLists,
     confirm: () => ({
       title: t("sessions.delete.title"),

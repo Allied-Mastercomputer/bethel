@@ -1,22 +1,27 @@
 //! Listing, opening and managing sessions: rename, pin, delete, fork and revert, and their history.
 
 use super::row::SessionRow;
+use crate::error::{BUSY_OR_ELSEWHERE, DRIVEN_ELSEWHERE, NOT_FOUND};
 use crate::workspace::WorkspaceId;
-use am_remote::{Accepted, Kind, Method, Page, PageRequest, RequestId, Risk, Seq, Timestamp};
+use crate::SESSIONS;
+use am_remote::{Accepted, ErrorDoc, Group, Kind, Method, Page, PageRequest, RequestId, Risk, Seq, Timestamp};
 use am_session_proto::{SessionEvent, SessionId};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-/// `session/list`: the sessions the host holds, pinned first, then the latest changed, a page at a time.
+/// Lists the sessions the host holds: the pinned ones first, then the latest changed. The list is paged. An unknown
+/// workspace is refused with `request/invalid`.
+#[derive(JsonSchema)]
 pub struct List;
 
-/// The arguments of `session/list`: a page, narrowed to the sessions whose title or prompts hold `query`, or to one
+/// The arguments of `harness/session/list`: a page, narrowed to the sessions whose title or prompts hold `query`, or to one
 /// workspace's sessions.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionListParams {
     #[serde(flatten)]
     pub page: PageRequest,
+    /// Only sessions whose title or prompts hold this text, in any letter case.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub query: Option<String>,
@@ -26,19 +31,24 @@ pub struct SessionListParams {
 }
 
 impl Method for List {
-    const NAME: &'static str = "session/list";
+    const NAME: &'static str = "harness/session/list";
     const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[];
     type Params = SessionListParams;
     type Result = Page<SessionRow>;
 }
 
-/// `session/open`: a new idle session, in one workspace or over every workspace of the host.
+/// Opens a new idle session, in one workspace or in none. No model is called until the first prompt. An unknown
+/// workspace is refused with `request/invalid`.
+#[derive(JsonSchema)]
 pub struct Open;
 
-/// The arguments of `session/open`.
+/// The arguments of `harness/session/open`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionOpenParams {
     pub request_id: RequestId,
+    /// The title the lists show; it can be changed later.
     pub title: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
@@ -46,16 +56,20 @@ pub struct SessionOpenParams {
 }
 
 impl Method for Open {
-    const NAME: &'static str = "session/open";
+    const NAME: &'static str = "harness/session/open";
     const KIND: Kind = Kind::Command { risk: Risk::Plain };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[];
     type Params = SessionOpenParams;
     type Result = SessionRow;
 }
 
-/// `session/history`: a session's events so far, oldest first, a page at a time.
+/// Reads the events of a session so far, oldest first, a page at a time. To show a session and keep it current, open
+/// `harness/session/follow` instead, which starts with the same events.
+#[derive(JsonSchema)]
 pub struct History;
 
-/// The arguments of `session/history`.
+/// The arguments of `harness/session/history`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionHistoryParams {
     pub session: SessionId,
@@ -72,71 +86,87 @@ pub struct SessionEntry {
 }
 
 impl Method for History {
-    const NAME: &'static str = "session/history";
+    const NAME: &'static str = "harness/session/history";
     const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND];
     type Params = SessionHistoryParams;
     type Result = Page<SessionEntry>;
 }
 
-/// `session/rename`: a new title for a session.
+/// Gives a session a new title.
+#[derive(JsonSchema)]
 pub struct Rename;
 
-/// The arguments of `session/rename`.
+/// The arguments of `harness/session/rename`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionRenameParams {
     pub request_id: RequestId,
     pub session: SessionId,
+    /// The new title.
     pub title: String,
 }
 
 impl Method for Rename {
-    const NAME: &'static str = "session/rename";
+    const NAME: &'static str = "harness/session/rename";
     const KIND: Kind = Kind::Command { risk: Risk::Plain };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, DRIVEN_ELSEWHERE];
     type Params = SessionRenameParams;
     type Result = Accepted;
 }
 
-/// `session/pin`: keep a session at the top of the list, or stop keeping it there.
+/// Keeps a session at the top of the list, or stops keeping it there.
+#[derive(JsonSchema)]
 pub struct Pin;
 
-/// The arguments of `session/pin`.
+/// The arguments of `harness/session/pin`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionPinParams {
     pub request_id: RequestId,
     pub session: SessionId,
+    /// True to keep it at the top, false to stop.
     pub pinned: bool,
 }
 
 impl Method for Pin {
-    const NAME: &'static str = "session/pin";
+    const NAME: &'static str = "harness/session/pin";
     const KIND: Kind = Kind::Command { risk: Risk::Plain };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, DRIVEN_ELSEWHERE];
     type Params = SessionPinParams;
     type Result = Accepted;
 }
 
-/// `session/mark`: mark a session read or unread. The host keeps the reading state: a turn that ends (done, failed
-/// or cancelled) marks its session unread, and a client acknowledges it once the author sees the session.
+/// Marks a session read or unread. The host marks a session unread when a turn ends, however it ends; a client marks it
+/// read once the person has seen it.
+#[derive(JsonSchema)]
 pub struct Mark;
 
-/// The arguments of `session/mark`.
+/// The arguments of `harness/session/mark`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionMarkParams {
     pub request_id: RequestId,
     pub session: SessionId,
+    /// True for unread, false once the person has seen it.
     pub unread: bool,
 }
 
 impl Method for Mark {
-    const NAME: &'static str = "session/mark";
+    const NAME: &'static str = "harness/session/mark";
     const KIND: Kind = Kind::Command { risk: Risk::Plain };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, DRIVEN_ELSEWHERE];
     type Params = SessionMarkParams;
     type Result = Accepted;
 }
 
-/// `session/delete`: remove a session and its history; a running session is cancelled first.
+/// Removes a session and its history. A turn in flight is cancelled first. The files its tools changed stay as they
+/// are.
+#[derive(JsonSchema)]
 pub struct Delete;
 
-/// The arguments of `session/delete`.
+/// The arguments of `harness/session/delete`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionDeleteParams {
     pub request_id: RequestId,
@@ -144,17 +174,21 @@ pub struct SessionDeleteParams {
 }
 
 impl Method for Delete {
-    const NAME: &'static str = "session/delete";
+    const NAME: &'static str = "harness/session/delete";
     const KIND: Kind = Kind::Command { risk: Risk::Destructive };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, DRIVEN_ELSEWHERE];
     type Params = SessionDeleteParams;
     type Result = Accepted;
 }
 
-/// `session/fork`: a new session holding a session's events up to and including `at` (all of them without one); the
-/// original stays as it is.
+/// Opens a new session that holds the events of another one up to `at`, or all of them. The agent remembers the
+/// conversation up to there; the original stays as it is. Refused with `request/invalid` when the session has no event
+/// `at`.
+#[derive(JsonSchema)]
 pub struct Fork;
 
-/// The arguments of `session/fork`.
+/// The arguments of `harness/session/fork`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionForkParams {
     pub request_id: RequestId,
@@ -162,21 +196,25 @@ pub struct SessionForkParams {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub at: Option<Seq>,
+    /// The title of the new session.
     pub title: String,
 }
 
 impl Method for Fork {
-    const NAME: &'static str = "session/fork";
+    const NAME: &'static str = "harness/session/fork";
     const KIND: Kind = Kind::Command { risk: Risk::Plain };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND];
     type Params = SessionForkParams;
     type Result = SessionRow;
 }
 
-/// `session/revert`: drop a session's events after `at` and the file changes its tools made after it; an idle
-/// session only (`session/busy` otherwise).
+/// Takes a session back to an event: the later events are dropped, and the files its tools changed after it are put
+/// back. The queue is emptied. Refused with `request/invalid` when the session has no event `at`.
+#[derive(JsonSchema)]
 pub struct Revert;
 
-/// The arguments of `session/revert`.
+/// The arguments of `harness/session/revert`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionRevertParams {
     pub request_id: RequestId,
@@ -185,8 +223,10 @@ pub struct SessionRevertParams {
 }
 
 impl Method for Revert {
-    const NAME: &'static str = "session/revert";
+    const NAME: &'static str = "harness/session/revert";
     const KIND: Kind = Kind::Command { risk: Risk::Destructive };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, BUSY_OR_ELSEWHERE];
     type Params = SessionRevertParams;
     type Result = Accepted;
 }

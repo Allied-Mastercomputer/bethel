@@ -14,5 +14,5 @@
       }
     }
   ],
-  "method": "session/queue-remove"
+  "method": "harness/session/queue-remove"
 }

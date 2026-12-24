@@ -54,6 +54,7 @@ pub enum SessionState {
 #[non_exhaustive]
 pub struct SessionInfo {
     pub id: SessionId,
+    /// The title the lists show.
     pub title: String,
     pub state: SessionState,
     /// The model the session talks to, when the host knows it.

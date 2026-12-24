@@ -28,5 +28,5 @@
       }
     }
   ],
-  "method": "session/queue-move"
+  "method": "harness/session/queue-move"
 }

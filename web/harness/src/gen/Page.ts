@@ -4,4 +4,8 @@ import type { Cursor } from "./Cursor.ts";
 /**
  * One page of a list; `next` is the cursor of the page after it, none on the last page.
  */
-export type Page<T> = { items: Array<T>, next?: Cursor, };
+export type Page<T> = { 
+/**
+ * The items of this page.
+ */
+items: Array<T>, next?: Cursor, };

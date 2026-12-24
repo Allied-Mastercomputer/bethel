@@ -4,6 +4,6 @@ import type { Mode } from "./Mode.ts";
 import type { ModelChoice } from "./ModelChoice.ts";
 
 /**
- * What `session/choices` offers.
+ * What `harness/session/choices` offers.
  */
 export type SessionChoices = { models: Array<ModelChoice>, efforts: Array<Effort>, modes: Array<Mode>, };

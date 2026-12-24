@@ -3,7 +3,15 @@ import type { Cursor } from "./Cursor.ts";
 import type { WorkspaceId } from "./WorkspaceId.ts";
 
 /**
- * The arguments of `session/list`: a page, narrowed to the sessions whose title or prompts hold `query`, or to one
+ * The arguments of `harness/session/list`: a page, narrowed to the sessions whose title or prompts hold `query`, or to one
  * workspace's sessions.
  */
-export type SessionListParams = { query?: string, workspace?: WorkspaceId, cursor?: Cursor, limit?: number, };
+export type SessionListParams = { 
+/**
+ * Only sessions whose title or prompts hold this text, in any letter case.
+ */
+query?: string, workspace?: WorkspaceId, cursor?: Cursor, 
+/**
+ * The most items to send; the host caps it.
+ */
+limit?: number, };

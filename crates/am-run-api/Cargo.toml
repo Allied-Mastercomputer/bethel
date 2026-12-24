@@ -1,0 +1,18 @@
+[package]
+name = "am-run-api"
+description = "What every harness tells of a run: its head, its steps and the shape of its live feed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+am-remote = { path = "../am-remote", features = ["ts"] }
+am-session-proto = { path = "../am-session-proto", features = ["schema", "ts"] }
+schemars.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+
+[lints]
+workspace = true

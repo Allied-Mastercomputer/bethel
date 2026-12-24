@@ -13,4 +13,80 @@ import type { TurnOutcome } from "./TurnOutcome.ts";
  * What a session broadcasts to every attached client, in order. A client attaching late first gets
  * [`SessionEvent::Attached`], then the events so far.
  */
-export type SessionEvent = { "type": "attached", protocol: number, info: SessionInfo, } | { "type": "state", state: SessionState, } | { "type": "prompt", text: string, } | { "type": "text", text: string, } | { "type": "thinking", text: string, } | { "type": "tool_call", call: CallId, name: string, detail: string, } | { "type": "tool_output", call: CallId, text: string, } | { "type": "tool_done", call: CallId, outcome: ToolOutcome, text: string, } | { "type": "diff", call: CallId | null, path: string, lines: Array<DiffRow>, } | { "type": "approval", call: CallId, name: string, detail: string, reason: string | null, } | { "type": "approved", call: CallId, allow: boolean, } | { "type": "question", id: QuestionId, text: string, options: Array<string>, } | { "type": "answered", id: QuestionId, text: string, } | { "type": "usage", model: string | null, tokens: Tokens, cost_micros: number | null, } | { "type": "notice", level: Level, text: string, } | { "type": "turn_end", outcome: TurnOutcome, };
+export type SessionEvent = { "type": "attached", 
+/**
+ * The version of the session protocol the host speaks.
+ */
+protocol: number, info: SessionInfo, } | { "type": "state", state: SessionState, } | { "type": "prompt", 
+/**
+ * What the person wrote.
+ */
+text: string, } | { "type": "text", 
+/**
+ * The piece to append.
+ */
+text: string, } | { "type": "thinking", 
+/**
+ * The piece to append.
+ */
+text: string, } | { "type": "tool_call", call: CallId, 
+/**
+ * The tool's name.
+ */
+name: string, 
+/**
+ * The argument worth showing; empty when there is none.
+ */
+detail: string, } | { "type": "tool_output", call: CallId, 
+/**
+ * The lines to append.
+ */
+text: string, } | { "type": "tool_done", call: CallId, outcome: ToolOutcome, 
+/**
+ * The result; empty when the output already told it.
+ */
+text: string, } | { "type": "diff", call: CallId | null, 
+/**
+ * The file that changed, as the host names it.
+ */
+path: string, lines: Array<DiffRow>, } | { "type": "approval", call: CallId, 
+/**
+ * The tool that wants to run.
+ */
+name: string, 
+/**
+ * The argument worth showing.
+ */
+detail: string, 
+/**
+ * Why it asks, when the host has more to say: what the call would do or cost.
+ */
+reason: string | null, } | { "type": "approved", call: CallId, 
+/**
+ * True when the call may run.
+ */
+allow: boolean, } | { "type": "question", id: QuestionId, 
+/**
+ * The question.
+ */
+text: string, 
+/**
+ * The answers it offers; empty for a free answer.
+ */
+options: Array<string>, } | { "type": "answered", id: QuestionId, 
+/**
+ * The answer given.
+ */
+text: string, } | { "type": "usage", 
+/**
+ * The model that runs the turn, when the host knows it.
+ */
+model: string | null, tokens: Tokens, 
+/**
+ * The cost in millionths of the account's currency; none when the host has no price for the model.
+ */
+cost_micros: number | null, } | { "type": "notice", level: Level, 
+/**
+ * The line to show.
+ */
+text: string, } | { "type": "turn_end", outcome: TurnOutcome, };

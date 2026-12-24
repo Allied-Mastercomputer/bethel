@@ -2,6 +2,6 @@
 import type { SessionId } from "./SessionId.ts";
 
 /**
- * The arguments of `session/follow`.
+ * The arguments of `harness/session/follow`.
  */
 export type SessionFollowParams = { session: SessionId, };

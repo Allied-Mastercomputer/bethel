@@ -20,5 +20,5 @@
       }
     }
   ],
-  "method": "session/configure"
+  "method": "harness/session/configure"
 }

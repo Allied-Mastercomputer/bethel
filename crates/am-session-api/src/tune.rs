@@ -1,17 +1,20 @@
 //! What a session runs with and what it costs: its settings and their choices, its slash commands, and its usage.
 
 use super::row::{Effort, Mode, SessionSettings, UsageTotals};
-use am_remote::{Kind, Method, RequestId, Risk, Seq};
+use crate::error::{DRIVEN_ELSEWHERE, NOT_FOUND};
+use crate::SESSIONS;
+use am_remote::{ErrorDoc, Group, Kind, Method, RequestId, Risk, Seq};
 use am_session_proto::{SessionId, Tokens};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-/// `session/configure`: the settings the session's next turns run with; they replace the current ones whole, and a
-/// field set to none falls back to the host's default.
+/// Sets what the next turns of a session run with. The settings replace the current ones whole: a field left at none
+/// goes back to the default. A model the session may not pick is refused with `request/invalid`.
+#[derive(JsonSchema)]
 pub struct Configure;
 
-/// The arguments of `session/configure`.
+/// The arguments of `harness/session/configure`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionConfigureParams {
     pub request_id: RequestId,
@@ -20,16 +23,19 @@ pub struct SessionConfigureParams {
 }
 
 impl Method for Configure {
-    const NAME: &'static str = "session/configure";
+    const NAME: &'static str = "harness/session/configure";
     const KIND: Kind = Kind::Command { risk: Risk::Plain };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, DRIVEN_ELSEWHERE];
     type Params = SessionConfigureParams;
     type Result = SessionSettings;
 }
 
-/// `session/choices`: the models, efforts and modes a session may pick.
+/// Lists the models, efforts and modes a session may pick, for the pickers of the composer.
+#[derive(JsonSchema)]
 pub struct Choices;
 
-/// The arguments of `session/choices`.
+/// The arguments of `harness/session/choices`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionChoicesParams {
     pub session: SessionId,
@@ -38,12 +44,15 @@ pub struct SessionChoicesParams {
 /// A model a session may run on, with the backend that serves it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct ModelChoice {
+    /// The name to send back in the session's settings.
     pub name: String,
+    /// What runs the model, as the host names it; empty when the host does not tell.
     pub backend: String,
+    /// A line about the model, when the host has one.
     pub summary: Option<String>,
 }
 
-/// What `session/choices` offers.
+/// What `harness/session/choices` offers.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionChoices {
     pub models: Vec<ModelChoice>,
@@ -52,16 +61,19 @@ pub struct SessionChoices {
 }
 
 impl Method for Choices {
-    const NAME: &'static str = "session/choices";
+    const NAME: &'static str = "harness/session/choices";
     const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND];
     type Params = SessionChoicesParams;
     type Result = SessionChoices;
 }
 
-/// `session/commands`: the slash commands the composer offers in a session.
+/// Lists the slash commands the composer offers in a session.
+#[derive(JsonSchema)]
 pub struct Commands;
 
-/// The arguments of `session/commands`.
+/// The arguments of `harness/session/commands`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionCommandsParams {
     pub session: SessionId,
@@ -70,22 +82,28 @@ pub struct SessionCommandsParams {
 /// A slash command: its name without the slash, what it does, and the shape of its arguments when it takes any.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SlashCommand {
+    /// The command without its slash.
     pub name: String,
+    /// What it does.
     pub summary: String,
+    /// The shape of its arguments, such as `[title]`; none when it takes none.
     pub args: Option<String>,
 }
 
 impl Method for Commands {
-    const NAME: &'static str = "session/commands";
+    const NAME: &'static str = "harness/session/commands";
     const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[];
     type Params = SessionCommandsParams;
     type Result = Vec<SlashCommand>;
 }
 
-/// `session/usage`: tokens and cost per turn and in total, and how full the context is.
+/// Reads what a session has used: tokens and cost for each turn and in total, and how full the model's context is.
+#[derive(JsonSchema)]
 pub struct Usage;
 
-/// The arguments of `session/usage`.
+/// The arguments of `harness/session/usage`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionUsageParams {
     pub session: SessionId,
@@ -95,19 +113,24 @@ pub struct SessionUsageParams {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct TurnUsage {
     pub seq: Seq,
+    /// The model that ran the turn, when the host knows it.
     pub model: Option<String>,
     pub tokens: Tokens,
+    /// The cost in millionths of the account's currency; none when the host has no price for the model, as on a
+    /// subscription.
     pub cost_micros: Option<u64>,
 }
 
 /// How many tokens the next turn starts from, against the model's window.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct ContextMeter {
+    /// Tokens the last request sent.
     pub used: u64,
+    /// Tokens the model's window holds.
     pub limit: u64,
 }
 
-/// What `session/usage` reports.
+/// What `harness/session/usage` reports.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionUsage {
     pub turns: Vec<TurnUsage>,
@@ -116,8 +139,10 @@ pub struct SessionUsage {
 }
 
 impl Method for Usage {
-    const NAME: &'static str = "session/usage";
+    const NAME: &'static str = "harness/session/usage";
     const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND];
     type Params = SessionUsageParams;
     type Result = SessionUsage;
 }

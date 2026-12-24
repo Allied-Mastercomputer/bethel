@@ -57,7 +57,7 @@ const text = (value: string): SessionFollowItem => ({
 describe("useFollow", () => {
   it("collects the snapshot and the items in order", () => {
     const { handlers, wrapper } = fakeMux();
-    const { result } = renderHook(() => useFollow("session/follow", { session: "s2" }), {
+    const { result } = renderHook(() => useFollow("harness/session/follow", { session: "s2" }), {
       wrapper,
     });
     expect(result.current.status).toBe("connecting");
@@ -70,7 +70,7 @@ describe("useFollow", () => {
 
   it("keeps its items across a resync and goes on after them", () => {
     const { handlers, wrapper } = fakeMux();
-    const { result } = renderHook(() => useFollow("session/follow", { session: "s2" }), {
+    const { result } = renderHook(() => useFollow("harness/session/follow", { session: "s2" }), {
       wrapper,
     });
     act(() => {
@@ -83,7 +83,7 @@ describe("useFollow", () => {
 
   it("reports the stream's error and cancels it on unmount", () => {
     const { handlers, cancel, wrapper } = fakeMux();
-    const { result, unmount } = renderHook(() => useFollow("session/follow", { session: "s9" }), {
+    const { result, unmount } = renderHook(() => useFollow("harness/session/follow", { session: "s9" }), {
       wrapper,
     });
     const error = new ApiError({ code: "session/not-found", message: "no session named s9" });
@@ -98,7 +98,7 @@ describe("useFollow", () => {
   it("starts over when its params change", () => {
     const { follow, handlers, wrapper } = fakeMux();
     const { result, rerender } = renderHook(
-      ({ session }) => useFollow("session/follow", { session }),
+      ({ session }) => useFollow("harness/session/follow", { session }),
       { wrapper, initialProps: { session: "s1" } },
     );
     act(() => {
@@ -106,6 +106,6 @@ describe("useFollow", () => {
     });
     rerender({ session: "s2" });
     expect(result.current.items).toEqual([]);
-    expect(follow).toHaveBeenLastCalledWith("session/follow", { session: "s2" }, expect.anything());
+    expect(follow).toHaveBeenLastCalledWith("harness/session/follow", { session: "s2" }, expect.anything());
   });
 });

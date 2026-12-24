@@ -6,4 +6,16 @@ import type { WorkspaceId } from "./WorkspaceId.ts";
  * and the label the user reads. The host reads the unit when the prompt reaches the agent, and refuses a kind or key
  * it does not know with `request/invalid`.
  */
-export type WorkRef = { kind: string, workspace: WorkspaceId, key: string, label: string, };
+export type WorkRef = { 
+/**
+ * The kind of unit, a word of the host's own (`document`, `note`).
+ */
+kind: string, workspace: WorkspaceId, 
+/**
+ * Which unit of that kind, within the workspace.
+ */
+key: string, 
+/**
+ * What the person reads for it.
+ */
+label: string, };
