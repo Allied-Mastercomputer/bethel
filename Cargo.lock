@@ -25,7 +25,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "am-agent-view"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "am-session-proto",
  "am-tokens",
@@ -36,7 +36,7 @@ dependencies = [
 
 [[package]]
 name = "am-mcp-server"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "regex",
  "serde_json",
@@ -45,8 +45,8 @@ dependencies = [
 
 [[package]]
 name = "am-pets"
-version = "0.7.1"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.7.1#a560017c3f5f01d21456c173e175defcac7a810d"
+version = "0.12.0"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.12.0#d83573f3fd3200afd2b32df0c559f0593715c950"
 dependencies = [
  "am-tokens",
  "aseprite-loader",
@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "schemars",
  "serde",
@@ -65,7 +65,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote-client"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -79,7 +79,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-api"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "am-remote",
  "am-session-proto",
@@ -91,7 +91,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-proto"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "schemars",
  "serde",
@@ -102,13 +102,13 @@ dependencies = [
 
 [[package]]
 name = "am-tokens"
-version = "0.7.1"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.7.1#a560017c3f5f01d21456c173e175defcac7a810d"
+version = "0.12.0"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.12.0#d83573f3fd3200afd2b32df0c559f0593715c950"
 
 [[package]]
 name = "am-tui-kit"
-version = "0.7.1"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.7.1#a560017c3f5f01d21456c173e175defcac7a810d"
+version = "0.12.0"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.12.0#d83573f3fd3200afd2b32df0c559f0593715c950"
 dependencies = [
  "am-pets",
  "am-tokens",
@@ -120,7 +120,7 @@ dependencies = [
 
 [[package]]
 name = "am-tui-runtime"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "am-tokens",
  "am-tui-kit",
