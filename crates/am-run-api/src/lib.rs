@@ -54,6 +54,8 @@ pub enum RunWaitKind {
     Check,
     /// The model or the program a step needs, which cannot be used now.
     Runner,
+    /// The session the step was handed to, which writes it and hands it back; the host has nothing to do meanwhile.
+    Session,
 }
 
 /// What a run waits for.
@@ -76,12 +78,15 @@ pub struct RunHead {
     /// When it ended; none while it is not over, and for a lost run.
     pub ended: Option<Timestamp>,
     pub tokens: Tokens,
-    /// The cost so far in millionths of the account's currency; none when the host has no price for a model it used.
+    /// The cost so far in millionths of the account's currency: the sum of the steps that have a price, none when none
+    /// has.
     pub cost_micros: Option<u64>,
-    /// The step under way, by its id; none between steps and after the end.
+    /// The step under way, or the one the run waits at, by its id; none between steps and after the end.
     pub step: Option<String>,
     /// What it waits for, while its status is `waiting`.
     pub waits_for: Option<RunWait>,
+    /// What the run came to, or why it failed, in a line; none while there is nothing to say.
+    pub note: Option<String>,
 }
 
 /// Where a step is.
@@ -93,6 +98,8 @@ pub enum StepStatus {
     Pending,
     /// It is under way.
     Running,
+    /// The run waits at it; the head says for what.
+    Waiting,
     /// Its result was taken.
     Done,
     /// It ended without a result the run could take.
@@ -109,7 +116,7 @@ pub struct RunStep {
     /// What the step does, in a few words.
     pub title: String,
     pub status: StepStatus,
-    /// The model that did it; none when no model was called.
+    /// The model that did it; none when no model was called, or when it was not recorded.
     pub model: Option<String>,
     /// When it started; none before that.
     pub started: Option<Timestamp>,
@@ -118,6 +125,8 @@ pub struct RunStep {
     pub tokens: Tokens,
     /// The cost in millionths of the account's currency; none when the host has no price for the model.
     pub cost_micros: Option<u64>,
+    /// What the step came to, or why it failed, in a line; none while there is nothing to say.
+    pub note: Option<String>,
 }
 
 /// An item of a run's live feed, where `D` is the harness's detail of a run. The snapshot comes first.
