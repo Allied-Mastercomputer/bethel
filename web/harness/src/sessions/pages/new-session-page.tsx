@@ -10,25 +10,24 @@ import { useHarness, type SessionStart } from "../../harness/harness-context";
 import { useI18n } from "../../i18n/i18n-context";
 import { drafts } from "../model/draft-store";
 import { firstTitle } from "../model/first-title";
+import { NO_WORKSPACE, startWorkspace } from "../model/new-session";
 import { useOpenSession, usePrompt } from "../queries";
 
-/** The choice of no workspace. */
-const LIBRARY = "~";
-
 const plainStart = (): SessionStart => ({});
+const noSwitch = () => null;
 
 /**
  * The start of a conversation: the question, the composer and what one may ask. The first message opens the session,
- * in the workspace the address names (`?workspace=`) or the reader picks, and names it.
+ * in the workspace the address names (`?workspace=`), the open one, or the one the reader picks, and names it.
  */
 export function NewSessionPage() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const message = useApiErrorMessage();
-  const { useSessionStart = plainStart, useWorkspaces } = useHarness();
+  const { useSessionStart = plainStart, useWorkspaces, useWorkspaceSwitch = noSwitch } = useHarness();
   const workspaces = useWorkspaces();
   const [search, setSearch] = useSearchParams();
-  const workspace = search.get("workspace");
+  const workspace = startWorkspace(search.get("workspace"), useWorkspaceSwitch()?.id);
   const start = useSessionStart(workspace);
   const open = useOpenSession();
   const prompt = usePrompt();
@@ -78,16 +77,16 @@ export function NewSessionPage() {
           tools={
             workspaces.length > 0 && (
               <Select
-                value={workspace ?? LIBRARY}
+                value={workspace ?? NO_WORKSPACE}
                 onValueChange={(picked) => {
-                  setSearch(picked === LIBRARY ? {} : { workspace: picked }, { replace: true });
+                  setSearch({ workspace: picked }, { replace: true });
                 }}
               >
                 <SelectTrigger size="sm" aria-label={t("sessions.start.where")}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={LIBRARY}>{t("tree.library")}</SelectItem>
+                  <SelectItem value={NO_WORKSPACE}>{t("tree.library")}</SelectItem>
                   {workspaces.map(({ id, name }) => (
                     <SelectItem key={id} value={id}>
                       {name}

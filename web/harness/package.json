@@ -169,6 +169,7 @@
     "./sessions/model/folding": "./src/sessions/model/folding.ts",
     "./sessions/model/follow-tail": "./src/sessions/model/follow-tail.ts",
     "./sessions/model/groups": "./src/sessions/model/groups.ts",
+    "./sessions/model/new-session": "./src/sessions/model/new-session.ts",
     "./sessions/model/pending": "./src/sessions/model/pending.ts",
     "./sessions/model/process": "./src/sessions/model/process.ts",
     "./sessions/model/stats": "./src/sessions/model/stats.ts",

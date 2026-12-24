@@ -11,6 +11,7 @@ import {
   useRenameSession,
   useSessions,
 } from "../../queries";
+import { newSessionPath } from "../../model/new-session";
 import { TitleDialog } from "../title-dialog";
 import type { RowMenuContext, SessionRowMenuItem } from "./row-menu-items";
 import { TreeGroup } from "./tree-group";
@@ -90,7 +91,7 @@ export function SessionTree({
             context={context}
             onNavigate={onNavigate}
             onNew={() => {
-              go(`/sessions/new?workspace=${encodeURIComponent(group.key)}`);
+              go(newSessionPath(group.key));
             }}
           />
         ))}
@@ -106,7 +107,7 @@ export function SessionTree({
           context={context}
           onNavigate={onNavigate}
           onNew={() => {
-            go("/sessions/new");
+            go(newSessionPath(null));
           }}
         />
       ))}
