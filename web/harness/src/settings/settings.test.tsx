@@ -39,7 +39,7 @@ beforeEach(() => {
 describe("the settings", () => {
   it("bring their own sidebar, whose way back leads to the page left", async () => {
     const { user, router } = app("/pages/one?part=2", {
-      nav: [{ to: "/settings", label: "settings.title", icon: CpuIcon, footer: true }],
+      useNav: () => ({ items: [{ to: "/settings", label: "settings.title", icon: CpuIcon, footer: true }] }),
       useWorkspaceSwitch: () => ({ title: "Handbook", onSelect: () => undefined }),
     });
     await user.click(screen.getByRole("link", { name: "Settings" }));

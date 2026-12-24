@@ -46,7 +46,7 @@ export function renderRoutes(routes: RouteObject[], path: string, { refuse = {},
   const updateAppearance = vi.fn();
   render(
     <HarnessContext
-      value={{ nav: [], brand: <span>The brand</span>, useWorkspaces: () => [], sessionRowMenu: [], ...config }}
+      value={{ useNav: () => ({ items: [] }), brand: <span>The brand</span>, useWorkspaces: () => [], sessionRowMenu: [], ...config }}
     >
       <ApiProvider connection={connection}>
         <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>

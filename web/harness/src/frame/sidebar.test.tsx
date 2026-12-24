@@ -11,7 +11,7 @@ import { Sidebar } from "./sidebar";
 
 function setup(extra: Partial<HarnessConfig>, onOpenPalette?: () => void) {
   const config: HarnessConfig = {
-    nav: [],
+    useNav: () => ({ items: [] }),
     brand: <span>The brand</span>,
     useWorkspaces: () => [],
     sessionRowMenu: [],

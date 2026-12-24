@@ -18,8 +18,16 @@ export interface NavItem {
   readonly useCount?: () => number;
 }
 
+/** The entries of the sidebar, the main ones under a title when it has one. */
+export interface Navigation {
+  readonly title?: string;
+  readonly items: readonly NavItem[];
+}
+
 /** The open workspace as the sidebar's top row names it, and how the list of workspaces opens. */
 export interface WorkspaceSwitchInfo {
+  /** The workspace's id as the sessions know it: the sidebar lists only its sessions. All of them when absent. */
+  readonly id?: string;
   readonly title: string;
   readonly detail?: string;
   /** The app's mark beside the name; the brand when absent. */
@@ -92,7 +100,8 @@ export interface Workspace {
  * offers, the extra palette actions, the session rows' menu and the messages of its error codes.
  */
 export interface HarnessConfig {
-  readonly nav: readonly NavItem[];
+  /** The main navigation: the places of the open workspace, and the footer entries of the app; a hook. */
+  readonly useNav: () => Navigation;
   /** The app's wordmark, at the top of the sidebar and in the narrow header. */
   readonly brand: ReactNode;
   /** Controls the header shows before the panel toggle (notifications, display settings). */

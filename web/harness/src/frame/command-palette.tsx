@@ -24,11 +24,12 @@ export function CommandPalette({
 }) {
   const { t } = useI18n();
   const navigate = useNavigate();
-  const { nav, paletteActions = [] } = useHarness();
+  const { useNav, paletteActions = [] } = useHarness();
+  const nav = useNav();
   useHotkey("palette", () => {
     setOpen(!open);
   });
-  const pages: PaletteAction[] = nav.map((item) => ({
+  const pages: PaletteAction[] = nav.items.map((item) => ({
     id: `page:${item.to}`,
     group: t("palette.pages"),
     label: t(item.label),

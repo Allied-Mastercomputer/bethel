@@ -69,7 +69,8 @@ export function Sidebar({
   const { t } = useI18n();
   const navigate = useNavigate();
   const rail = mode === "rail";
-  const { nav, brand, useWorkspaceSwitch = noSwitch, useSidebarStatus = noStatus } = useHarness();
+  const { useNav, brand, useWorkspaceSwitch = noSwitch, useSidebarStatus = noStatus } = useHarness();
+  const nav = useNav();
   const workspace = useWorkspaceSwitch();
   const status = useSidebarStatus();
   const follow = (action: () => void) => () => {
@@ -77,7 +78,7 @@ export function Sidebar({
     action();
   };
   const entries = (footer: boolean) =>
-    nav
+    nav.items
       .filter((item) => (item.footer ?? false) === footer)
       .map((item) => <AppEntry key={item.to} item={item} rail={rail} onNavigate={onNavigate} />);
   const newSession = follow(() => void navigate("/sessions/new"));
@@ -109,7 +110,7 @@ export function Sidebar({
           )}
         </SidebarPrimary>
       )}
-      <SidebarSection>{entries(false)}</SidebarSection>
+      <SidebarSection {...(rail || nav.title === undefined ? {} : { title: nav.title })}>{entries(false)}</SidebarSection>
       <div className="min-h-0 flex-1 overflow-y-auto">{!rail && tree}</div>
       <SidebarFooter>
         {!rail && status && (

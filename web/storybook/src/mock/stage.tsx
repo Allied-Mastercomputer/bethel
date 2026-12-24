@@ -33,10 +33,12 @@ const fixtures: Fixtures = {
 
 /** A stand-in app: one navigation entry, a wordmark, the fixtures' workspace as the open one, and a status card. */
 const config: HarnessConfig = {
-  nav: [
-    { to: "/sessions", label: "sessions.title", icon: MessagesSquare },
-    { to: "/settings", label: "settings.title", icon: SettingsIcon, footer: true },
-  ],
+  useNav: () => ({
+    items: [
+      { to: "/sessions", label: "sessions.title", icon: MessagesSquare },
+      { to: "/settings", label: "settings.title", icon: SettingsIcon, footer: true },
+    ],
+  }),
   brand: <span className="text-title text-accent-default">Allied</span>,
   useWorkspaces: () => [{ id: "handbook", name: "Handbook" }],
   useWorkspaceSwitch: () => ({

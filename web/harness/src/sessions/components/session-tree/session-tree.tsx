@@ -1,7 +1,7 @@
 import type { SessionRow } from "../../../wire";
 import { useState } from "react";
 import { useMatch, useNavigate } from "react-router";
-import { useHarness } from "../../../harness/harness-context";
+import { useHarness, type WorkspaceSwitchInfo } from "../../../harness/harness-context";
 import { useI18n } from "../../../i18n/i18n-context";
 import {
   useDeleteSession,
@@ -20,6 +20,8 @@ type Asking =
   | { readonly kind: "rename"; readonly row: SessionRow }
   | { readonly kind: "fork"; readonly row: SessionRow };
 
+const noSwitch = (): WorkspaceSwitchInfo | null => null;
+
 /**
  * The sidebar's session browser: each book with its sessions, then the library chats; each group with New session,
  * the watermark and "Show more"; each row with its status and the menu `menu` lists.
@@ -35,7 +37,10 @@ export function SessionTree({
   const { t } = useI18n();
   const navigate = useNavigate();
   const sessions = useSessions({});
-  const books = useHarness().useWorkspaces();
+  const { useWorkspaces, useWorkspaceSwitch = noSwitch } = useHarness();
+  const workspaces = useWorkspaces();
+  const current = useWorkspaceSwitch()?.id;
+  const books = current === undefined ? workspaces : workspaces.filter(({ id }) => id === current);
   const open = useMatch("/sessions/:id")?.params.id ?? null;
   const rename = useRenameSession();
   const pin = usePinSession();
@@ -43,7 +48,8 @@ export function SessionTree({
   const mark = useMarkSession();
   const remove = useDeleteSession();
   const [asking, setAsking] = useState<Asking | null>(null);
-  const rows = sessions.data?.pages.flatMap((page) => page.items) ?? [];
+  const all = sessions.data?.pages.flatMap((page) => page.items) ?? [];
+  const rows = current === undefined ? all : all.filter((row) => row.workspace === current);
   const groups = treeGroups(rows, books);
   const go = (to: string) => {
     onNavigate?.();
@@ -64,13 +70,15 @@ export function SessionTree({
   const close = () => {
     setAsking(null);
   };
-  const library = groups.filter((group) => group.kind === "library");
+  const library = current === undefined ? groups.filter((group) => group.kind === "library") : [];
   const bookGroups = groups.filter((group) => group.kind === "book");
 
   return (
     <nav aria-label={t("tree.label")} className="flex flex-col gap-section-gap">
       <div className="flex flex-col gap-inline-gap">
-        <h2 className="px-inset-tight text-caption font-medium text-text-tertiary">{t("tree.books")}</h2>
+        <h2 className="px-inset-tight text-caption font-medium text-text-tertiary">
+          {t(current === undefined ? "tree.books" : "sessions.title")}
+        </h2>
         {bookGroups.map((group) => (
           <TreeGroup
             key={group.key}
