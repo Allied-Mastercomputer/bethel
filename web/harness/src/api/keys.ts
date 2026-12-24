@@ -20,6 +20,11 @@ export const keys = {
     profiles: (workspace?: string) => ["model", "profiles", workspace] as const,
     explain: (profile?: string, workspace?: string) => ["model", "explain", profile, workspace] as const,
   },
+  project: {
+    all: () => ["project"] as const,
+    list: () => ["project", "list"] as const,
+    review: (project: string) => ["project", "review", project] as const,
+  },
   session: {
     all: () => ["session"] as const,
     lists: () => ["session", "list"] as const,

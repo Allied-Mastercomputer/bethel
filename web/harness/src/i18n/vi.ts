@@ -2,6 +2,7 @@ import type { HarnessMessages } from "./messages";
 import { core } from "./vi/core";
 import { frame } from "./vi/frame";
 import { models } from "./vi/models";
+import { projects } from "./vi/projects";
 import { settings } from "./vi/settings";
 import { sessions } from "./vi/sessions";
 import { transcript } from "./vi/transcript";
@@ -14,6 +15,7 @@ export const vi = {
   ...core,
   ...frame,
   ...models,
+  ...projects,
   ...settings,
   ...sessions,
   ...transcript,

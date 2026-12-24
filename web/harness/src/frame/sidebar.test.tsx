@@ -47,6 +47,26 @@ describe("Sidebar", () => {
     expect(onSelect).toHaveBeenCalledOnce();
   });
 
+  it("opens the app's list of workspaces in place, also by its key", async () => {
+    const onSelect = vi.fn();
+    const user = setup({
+      useWorkspaceSwitch: () => ({
+        title: "First workspace",
+        menu: {
+          searchPlaceholder: "Find a workspace",
+          emptyLabel: "None",
+          groups: [{ label: "Recent", entries: [{ title: "Second workspace", detail: "/work/second", onSelect }] }],
+          actions: [],
+        },
+      }),
+    });
+    await user.keyboard("{Control>}o{/Control}");
+    await user.type(screen.getByRole("searchbox", { name: "Find a workspace" }), "second");
+    await user.click(screen.getByRole("button", { name: /Second workspace/ }));
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("searchbox")).toBeNull();
+  });
+
   it("puts the command palette beside New session", async () => {
     const onOpenPalette = vi.fn();
     const user = setup({}, onOpenPalette);

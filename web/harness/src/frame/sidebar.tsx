@@ -3,11 +3,12 @@ import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { IconButton } from "@allied/ui/icon-button";
 import { Sidebar as SidebarColumn, SidebarFooter, SidebarSection } from "@allied/ui/sidebar";
-import { SidebarPrimary, SidebarStatus, WorkspaceSwitch } from "@allied/ui/workspace-shell";
+import { SidebarPrimary, SidebarStatus } from "@allied/ui/workspace-shell";
 import { useI18n } from "../i18n/i18n-context";
 import type { SidebarMode } from "./layout-store";
 import { NavEntry } from "./nav-entry";
 import { SidebarToggle } from "./sidebar-toggle";
+import { WorkspaceSwitcher } from "./workspace-switcher";
 import {
   useHarness,
   type NavItem,
@@ -87,14 +88,7 @@ export function Sidebar({
         {!rail && (
           <div className="min-w-0 flex-1">
             {workspace ? (
-              <WorkspaceSwitch
-                title={workspace.title}
-                detail={workspace.detail}
-                label={t("sidebar.switchWorkspace")}
-                onClick={follow(workspace.onSelect)}
-              >
-                {workspace.mark ?? brand}
-              </WorkspaceSwitch>
+              <WorkspaceSwitcher workspace={{ ...workspace, mark: workspace.mark ?? brand }} onNavigate={onNavigate} />
             ) : (
               <div className="px-inset">{brand}</div>
             )}

@@ -4,6 +4,7 @@ import { AppearanceContext } from "@allied/harness-web/appearance/appearance-con
 import { appearanceSchema, type Appearance } from "@allied/harness-web/appearance/settings";
 import type { MuxStatus } from "@allied/harness-web/wire";
 import { ConfirmProvider } from "@allied/harness-web/confirm/confirm-provider";
+import { useProjectMenu } from "@allied/harness-web/projects/use-project-menu";
 import { useModelsGroup } from "@allied/harness-web/models/use-models-group";
 import { HarnessProvider } from "@allied/harness-web/harness/harness-provider";
 import type { HarnessConfig } from "@allied/harness-web/harness/harness-context";
@@ -38,7 +39,14 @@ const config: HarnessConfig = {
   ],
   brand: <span className="text-title text-accent-default">Allied</span>,
   useWorkspaces: () => [{ id: "handbook", name: "Handbook" }],
-  useWorkspaceSwitch: () => ({ title: "Handbook", detail: "2 sessions", onSelect: () => undefined }),
+  useWorkspaceSwitch: () => ({
+    title: "Handbook",
+    detail: "2 sessions",
+    menu: useProjectMenu("5d3b0c6e9a4f4e1b8c2d7a9e0f1b2c3d"),
+  }),
+  useProjectSummary: () => (project) =>
+    project.name === "handbook" ? { facts: ["12 pages", "4 domains"], status: "Up to date", to: "/sessions" } : { to: "/sessions" },
+  newProjectPath: "/projects/new",
   useSidebarStatus: () => ({ title: "Connected", detail: "Every session is up to date." }),
   useSettingsGroups: () => [useModelsGroup()],
   sessionRowMenu,

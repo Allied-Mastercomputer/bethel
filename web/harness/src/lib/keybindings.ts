@@ -14,6 +14,7 @@ export const keybindings = {
   notifications: { key: "n", mod: true, shift: true },
   toggleSidebar: { key: "b", mod: true },
   togglePanel: { key: "j", mod: true },
+  switchWorkspace: { key: "o", mod: true },
   settings: { key: ",", mod: true },
 } as const satisfies Record<string, Binding>;
 

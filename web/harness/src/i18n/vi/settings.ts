@@ -20,5 +20,6 @@ export const settings = {
   "shortcut.notifications": "Thông báo",
   "shortcut.toggleSidebar": "Thu gọn hoặc mở rộng thanh bên",
   "shortcut.togglePanel": "Hiện hoặc ẩn bảng bên",
+  "shortcut.switchWorkspace": "Đổi không gian làm việc",
   "shortcut.settings": "Cài đặt",
 } as const satisfies Record<keyof typeof en, string>;

@@ -3,7 +3,8 @@ import { createContext, useContext, type ReactNode } from "react";
 import type { PlainMessageKey } from "../i18n/messages";
 import type { PaletteAction } from "../lib/palette-action";
 import type { SessionRowMenuItem } from "../sessions/components/session-tree/row-menu-items";
-import type { WorkRef } from "../wire";
+import type { WorkspaceGroup } from "@allied/ui/workspace-menu";
+import type { ProjectRow, WorkRef } from "../wire";
 
 /** One entry of the main navigation. */
 export interface NavItem {
@@ -23,7 +24,26 @@ export interface WorkspaceSwitchInfo {
   readonly detail?: string;
   /** The app's mark beside the name; the brand when absent. */
   readonly mark?: ReactNode;
-  readonly onSelect: () => void;
+  /** The list the row opens; without one the row runs `onSelect`. */
+  readonly menu?: WorkspaceMenuInfo;
+  readonly onSelect?: () => void;
+}
+
+/** The list of workspaces the sidebar's top row opens, and what else can be done from it. */
+export interface WorkspaceMenuInfo {
+  readonly searchPlaceholder: string;
+  readonly emptyLabel: string;
+  readonly groups: readonly WorkspaceGroup[];
+  readonly actions: readonly { readonly label: string; readonly onSelect: () => void }[];
+}
+
+/** What the app adds to a project's row in the list of projects. */
+export interface ProjectSummary {
+  /** Its figures: how many pages, how many books. */
+  readonly facts?: readonly string[];
+  readonly status?: ReactNode;
+  /** Where opening it leads. */
+  readonly to?: string;
 }
 
 /** One page of the settings, as the settings' sidebar lists it. */
@@ -68,6 +88,10 @@ export interface HarnessConfig {
   readonly useWorkspaceSwitch?: () => WorkspaceSwitchInfo | null;
   /** The card at the foot of the sidebar, above the footer entries (none when absent or null); a hook. */
   readonly useSidebarStatus?: () => SidebarStatusInfo | null;
+  /** What the app adds to each project's row, by the project's id; a hook. */
+  readonly useProjectSummary?: () => (project: ProjectRow) => ProjectSummary | undefined;
+  /** The page that makes a new project; it takes the folder as `?path=`. */
+  readonly newProjectPath?: string;
   /** The workspaces sessions can work in, in the order the lists show them; a hook. */
   readonly useWorkspaces: () => readonly Workspace[];
   /** The units of a workspace (or of every one) whose name holds `query`, for `@` in the composer; a hook. */

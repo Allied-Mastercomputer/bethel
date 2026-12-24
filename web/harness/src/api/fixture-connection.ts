@@ -34,7 +34,10 @@ function covers(expected: unknown, actual: unknown): boolean {
       expected.every((value, index) => covers(value, actual[index]))
     );
   }
-  return Object.entries(expected).every(([name, value]) => covers(value, (actual as Record<string, unknown>)[name]));
+  // a command's request id is made anew for each call, so it tells no example from another
+  return Object.entries(expected).every(
+    ([name, value]) => name === "request_id" || covers(value, (actual as Record<string, unknown>)[name]),
+  );
 }
 
 const size = (args: unknown) => (typeof args === "object" && args !== null ? Object.keys(args).length : 0);

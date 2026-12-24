@@ -18,5 +18,6 @@ export const settings = {
   "shortcut.notifications": "Notifications",
   "shortcut.toggleSidebar": "Collapse or expand the sidebar",
   "shortcut.togglePanel": "Show or hide the side panel",
+  "shortcut.switchWorkspace": "Switch workspace",
   "shortcut.settings": "Settings",
 } as const;
