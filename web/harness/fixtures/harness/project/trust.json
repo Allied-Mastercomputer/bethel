@@ -1,0 +1,41 @@
+{
+  "examples": [
+    {
+      "args": {
+        "project": "a1b0c6e9a4f4e1b8c2d7a9e0f1b2c3d4",
+        "request_id": "r-trust",
+        "revision": "5b1c"
+      },
+      "name": "trusted",
+      "result": {
+        "ok": {
+          "archived": false,
+          "id": "a1b0c6e9a4f4e1b8c2d7a9e0f1b2c3d4",
+          "missing": false,
+          "name": "field-notes",
+          "opened": "2026-12-23T16:40:00+00:00",
+          "path": "/home/ada/field-notes",
+          "pinned": false,
+          "problem": null,
+          "skipped": 0,
+          "trusted": true
+        }
+      }
+    },
+    {
+      "args": {
+        "project": "a1b0c6e9a4f4e1b8c2d7a9e0f1b2c3d4",
+        "request_id": "r-trust",
+        "revision": "9e07"
+      },
+      "name": "changed-since",
+      "result": {
+        "error": {
+          "code": "project/stale",
+          "message": "the settings of field-notes changed since they were reviewed"
+        }
+      }
+    }
+  ],
+  "method": "harness/project/trust"
+}

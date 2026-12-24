@@ -15,6 +15,7 @@ serde.workspace = true
 ts-rs.workspace = true
 
 [dev-dependencies]
+am-project-api = { path = "../am-project-api" }
 serde_json.workspace = true
 
 [lints]

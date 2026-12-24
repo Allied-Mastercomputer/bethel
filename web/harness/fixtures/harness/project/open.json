@@ -1,0 +1,99 @@
+{
+  "examples": [
+    {
+      "args": {
+        "path": "/home/ada/field-notes",
+        "request_id": "r-open"
+      },
+      "name": "opened",
+      "result": {
+        "ok": {
+          "kind": "project",
+          "moved_from": null,
+          "project": {
+            "archived": false,
+            "id": "a1b0c6e9a4f4e1b8c2d7a9e0f1b2c3d4",
+            "missing": false,
+            "name": "field-notes",
+            "opened": "2026-12-23T16:40:00+00:00",
+            "path": "/home/ada/field-notes",
+            "pinned": false,
+            "problem": null,
+            "skipped": 2,
+            "trusted": false
+          }
+        }
+      }
+    },
+    {
+      "args": {
+        "expect": "0f1b2c3d5d3b0c6e9a4f4e1b8c2d7a9e",
+        "path": "/home/ada/archive",
+        "request_id": "r-open"
+      },
+      "name": "moved",
+      "result": {
+        "ok": {
+          "kind": "project",
+          "moved_from": "/home/ada/old/archive",
+          "project": {
+            "archived": false,
+            "id": "0f1b2c3d5d3b0c6e9a4f4e1b8c2d7a9e",
+            "missing": false,
+            "name": "archive",
+            "opened": "2026-10-02T08:00:00+00:00",
+            "path": "/home/ada/archive",
+            "pinned": false,
+            "problem": null,
+            "skipped": 0,
+            "trusted": false
+          }
+        }
+      }
+    },
+    {
+      "args": {
+        "path": "/home/ada/handbook-copy",
+        "request_id": "r-open"
+      },
+      "name": "copy",
+      "result": {
+        "ok": {
+          "kind": "copy",
+          "of": "/home/ada/handbook",
+          "outside": [
+            "notes = \"../shared\" points to /home/ada/shared"
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "path": "/home/ada/music",
+        "request_id": "r-open"
+      },
+      "name": "no-project",
+      "result": {
+        "error": {
+          "code": "project/not-a-project",
+          "message": "/home/ada/music is not a project: no notes.toml there"
+        }
+      }
+    },
+    {
+      "args": {
+        "expect": "0f1b2c3d5d3b0c6e9a4f4e1b8c2d7a9e",
+        "path": "/home/ada/handbook",
+        "request_id": "r-open"
+      },
+      "name": "another-project",
+      "result": {
+        "error": {
+          "code": "project/other",
+          "message": "/home/ada/handbook is the project handbook, not archive"
+        }
+      }
+    }
+  ],
+  "method": "harness/project/open"
+}

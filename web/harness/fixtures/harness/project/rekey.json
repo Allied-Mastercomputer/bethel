@@ -1,0 +1,44 @@
+{
+  "examples": [
+    {
+      "args": {
+        "path": "/home/ada/handbook-copy",
+        "request_id": "r-rekey"
+      },
+      "name": "own-id",
+      "result": {
+        "ok": {
+          "outside": [
+            "notes = \"../shared\" points to /home/ada/shared"
+          ],
+          "project": {
+            "archived": false,
+            "id": "77e10c6e9a4f4e1b8c2d7a9e0f1b2c55",
+            "missing": false,
+            "name": "handbook-copy",
+            "opened": "2026-12-24T09:20:00+00:00",
+            "path": "/home/ada/handbook-copy",
+            "pinned": false,
+            "problem": null,
+            "skipped": 1,
+            "trusted": false
+          }
+        }
+      }
+    },
+    {
+      "args": {
+        "path": "/home/ada/handbook",
+        "request_id": "r-rekey"
+      },
+      "name": "not-a-copy",
+      "result": {
+        "error": {
+          "code": "project/not-a-copy",
+          "message": "/home/ada/handbook is not a copy of a known project"
+        }
+      }
+    }
+  ],
+  "method": "harness/project/rekey"
+}

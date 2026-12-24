@@ -1,0 +1,51 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "three-projects",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "archived": false,
+              "id": "5d3b0c6e9a4f4e1b8c2d7a9e0f1b2c3d",
+              "missing": false,
+              "name": "handbook",
+              "opened": "2026-12-24T09:12:00+00:00",
+              "path": "/home/ada/handbook",
+              "pinned": true,
+              "problem": null,
+              "skipped": 0,
+              "trusted": true
+            },
+            {
+              "archived": false,
+              "id": "a1b0c6e9a4f4e1b8c2d7a9e0f1b2c3d4",
+              "missing": false,
+              "name": "field-notes",
+              "opened": "2026-12-23T16:40:00+00:00",
+              "path": "/home/ada/field-notes",
+              "pinned": false,
+              "problem": null,
+              "skipped": 2,
+              "trusted": false
+            },
+            {
+              "archived": false,
+              "id": "0f1b2c3d5d3b0c6e9a4f4e1b8c2d7a9e",
+              "missing": true,
+              "name": "archive",
+              "opened": "2026-10-02T08:00:00+00:00",
+              "path": "/home/ada/old/archive",
+              "pinned": false,
+              "problem": null,
+              "skipped": 0,
+              "trusted": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "method": "harness/project/list"
+}

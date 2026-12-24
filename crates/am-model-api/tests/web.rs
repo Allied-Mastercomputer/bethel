@@ -1,10 +1,11 @@
 //! The generated parts of `web/harness` (`src/gen`: the TypeScript types and the method table of the groups its screens
-//! use, sessions and models; `fixtures`: their examples) are what the contract crates make today.
+//! use: sessions, models and projects; `fixtures`: their examples) are what the contract crates make today.
 //! `AM_HARNESS_WEB_BLESS=1` rewrites them (and drops the files no longer made); read the diff before committing it.
 
 #![allow(clippy::unwrap_used, reason = "tests")]
 
 use am_model_api::ModelErrorCode;
+use am_project_api::ProjectErrorCode;
 use am_remote::{
     published::{ts_config, Published},
     ts::{Bindings, Register},
@@ -16,7 +17,7 @@ use std::path::Path;
 const BLESS: &str = "AM_HARNESS_WEB_BLESS";
 
 fn register<R: Register>(registry: R) -> R {
-    am_model_api::register(am_session_api::register(registry))
+    am_project_api::register(am_model_api::register(am_session_api::register(registry)))
 }
 
 /// `<name>.ts`: the codes the methods of a group add to the wire's own, as a string union.
@@ -44,6 +45,10 @@ fn the_web_harness_files_are_current() {
         .file(
             "src/gen/ModelErrorCode.ts",
             error_codes("ModelErrorCode", "model settings", ModelErrorCode::ALL.map(ModelErrorCode::code)),
+        )
+        .file(
+            "src/gen/ProjectErrorCode.ts",
+            error_codes("ProjectErrorCode", "project", ProjectErrorCode::ALL.map(ProjectErrorCode::code)),
         );
     if std::env::var_os(BLESS).is_some() {
         published.write(&root).unwrap();

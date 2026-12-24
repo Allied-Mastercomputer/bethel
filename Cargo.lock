@@ -47,6 +47,7 @@ dependencies = [
 name = "am-model-api"
 version = "0.14.0"
 dependencies = [
+ "am-project-api",
  "am-remote",
  "am-session-api",
  "schemars",
@@ -62,6 +63,17 @@ source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.12.0#d8357
 dependencies = [
  "am-tokens",
  "aseprite-loader",
+]
+
+[[package]]
+name = "am-project-api"
+version = "0.14.0"
+dependencies = [
+ "am-remote",
+ "schemars",
+ "serde",
+ "serde_json",
+ "ts-rs",
 ]
 
 [[package]]

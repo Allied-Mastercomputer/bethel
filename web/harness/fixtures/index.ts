@@ -15,6 +15,16 @@ import harnessModelSetRoute from "./harness/model/set-route.json" with { type: "
 import harnessModelSetRunner from "./harness/model/set-runner.json" with { type: "json" };
 import harnessModelTest from "./harness/model/test.json" with { type: "json" };
 import harnessModelUseProfile from "./harness/model/use-profile.json" with { type: "json" };
+import harnessProjectArchive from "./harness/project/archive.json" with { type: "json" };
+import harnessProjectForget from "./harness/project/forget.json" with { type: "json" };
+import harnessProjectForgetMissing from "./harness/project/forget-missing.json" with { type: "json" };
+import harnessProjectList from "./harness/project/list.json" with { type: "json" };
+import harnessProjectOpen from "./harness/project/open.json" with { type: "json" };
+import harnessProjectPin from "./harness/project/pin.json" with { type: "json" };
+import harnessProjectRekey from "./harness/project/rekey.json" with { type: "json" };
+import harnessProjectTrust from "./harness/project/trust.json" with { type: "json" };
+import harnessProjectTrustReview from "./harness/project/trust-review.json" with { type: "json" };
+import harnessProjectUntrust from "./harness/project/untrust.json" with { type: "json" };
 import harnessSessionAnswer from "./harness/session/answer.json" with { type: "json" };
 import harnessSessionApprove from "./harness/session/approve.json" with { type: "json" };
 import harnessSessionCancel from "./harness/session/cancel.json" with { type: "json" };
@@ -64,6 +74,16 @@ export const methodFixtures = {
   "harness/model/set-runner": harnessModelSetRunner,
   "harness/model/test": harnessModelTest,
   "harness/model/use-profile": harnessModelUseProfile,
+  "harness/project/archive": harnessProjectArchive,
+  "harness/project/forget": harnessProjectForget,
+  "harness/project/forget-missing": harnessProjectForgetMissing,
+  "harness/project/list": harnessProjectList,
+  "harness/project/open": harnessProjectOpen,
+  "harness/project/pin": harnessProjectPin,
+  "harness/project/rekey": harnessProjectRekey,
+  "harness/project/trust": harnessProjectTrust,
+  "harness/project/trust-review": harnessProjectTrustReview,
+  "harness/project/untrust": harnessProjectUntrust,
   "harness/session/answer": harnessSessionAnswer,
   "harness/session/approve": harnessSessionApprove,
   "harness/session/cancel": harnessSessionCancel,

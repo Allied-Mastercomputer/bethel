@@ -1,0 +1,18 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-forget-missing"
+      },
+      "name": "one-was-gone",
+      "result": {
+        "ok": {
+          "projects": [
+            "0f1b2c3d5d3b0c6e9a4f4e1b8c2d7a9e"
+          ]
+        }
+      }
+    }
+  ],
+  "method": "harness/project/forget-missing"
+}

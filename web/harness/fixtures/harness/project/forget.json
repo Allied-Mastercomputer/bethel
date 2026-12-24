@@ -1,0 +1,19 @@
+{
+  "examples": [
+    {
+      "args": {
+        "project": "0f1b2c3d5d3b0c6e9a4f4e1b8c2d7a9e",
+        "request_id": "r-forget"
+      },
+      "name": "forgotten",
+      "result": {
+        "ok": {
+          "projects": [
+            "0f1b2c3d5d3b0c6e9a4f4e1b8c2d7a9e"
+          ]
+        }
+      }
+    }
+  ],
+  "method": "harness/project/forget"
+}

@@ -19,6 +19,21 @@ import type { ModelSetRunnerParams } from "./ModelSetRunnerParams.ts";
 import type { ModelTestParams } from "./ModelTestParams.ts";
 import type { ModelUseProfileParams } from "./ModelUseProfileParams.ts";
 import type { Page } from "./Page.ts";
+import type { PageRequest } from "./PageRequest.ts";
+import type { ProjectArchiveParams } from "./ProjectArchiveParams.ts";
+import type { ProjectForgetMissingParams } from "./ProjectForgetMissingParams.ts";
+import type { ProjectForgetParams } from "./ProjectForgetParams.ts";
+import type { ProjectOpenParams } from "./ProjectOpenParams.ts";
+import type { ProjectOpened } from "./ProjectOpened.ts";
+import type { ProjectPinParams } from "./ProjectPinParams.ts";
+import type { ProjectRekeyParams } from "./ProjectRekeyParams.ts";
+import type { ProjectRekeyed } from "./ProjectRekeyed.ts";
+import type { ProjectRow } from "./ProjectRow.ts";
+import type { ProjectTrustParams } from "./ProjectTrustParams.ts";
+import type { ProjectTrustReview } from "./ProjectTrustReview.ts";
+import type { ProjectTrustReviewParams } from "./ProjectTrustReviewParams.ts";
+import type { ProjectUntrustParams } from "./ProjectUntrustParams.ts";
+import type { ProjectsForgotten } from "./ProjectsForgotten.ts";
 import type { RunnerKind } from "./RunnerKind.ts";
 import type { RunnerModels } from "./RunnerModels.ts";
 import type { RunnerRow } from "./RunnerRow.ts";
@@ -82,6 +97,26 @@ export type Methods = {
   "harness/model/test": { params: ModelTestParams; result: RunnerTest };
   /** Sets the profile that runs use when nothing closer picks one, as a flag, a variable or the calling harness would. */
   "harness/model/use-profile": { params: ModelUseProfileParams; result: ModelChanged };
+  /** Puts a project away, or takes it back. */
+  "harness/project/archive": { params: ProjectArchiveParams; result: ProjectRow };
+  /** Takes a project off the list, with its pin and its trust. */
+  "harness/project/forget": { params: ProjectForgetParams; result: ProjectsForgotten };
+  /** Takes every missing project off the list at once. */
+  "harness/project/forget-missing": { params: ProjectForgetMissingParams; result: ProjectsForgotten };
+  /** Lists the projects this harness opened on this machine, the pinned first, then the most recently opened. */
+  "harness/project/list": { params: PageRequest; result: Page<ProjectRow> };
+  /** Opens a folder that already is a project, so that the list has it. */
+  "harness/project/open": { params: ProjectOpenParams; result: ProjectOpened };
+  /** Keeps a project at the top of the list, or lets it go back to its place. */
+  "harness/project/pin": { params: ProjectPinParams; result: ProjectRow };
+  /** Makes a copied folder a project of its own: it gets a new id and its place in the list, not trusted. */
+  "harness/project/rekey": { params: ProjectRekeyParams; result: ProjectRekeyed };
+  /** Trusts a project: from the next run on, the settings that start a program or load code are read from its files, with the rights of the person who runs the harness. */
+  "harness/project/trust": { params: ProjectTrustParams; result: ProjectRow };
+  /** Shows every setting in the project's own files that starts a program or loads code, as the files have it, for the person to read before trusting the project. */
+  "harness/project/trust-review": { params: ProjectTrustReviewParams; result: ProjectTrustReview };
+  /** Stops trusting a project. */
+  "harness/project/untrust": { params: ProjectUntrustParams; result: ProjectRow };
   /** Answers a question the agent asked. */
   "harness/session/answer": { params: SessionAnswerParams; result: Accepted };
   /** Allows or denies a tool call that waits for approval. */
@@ -143,6 +178,16 @@ export const METHODS = {
   "harness/model/set-runner": { kind: "command", risk: "plain" },
   "harness/model/test": { kind: "command", risk: "spends" },
   "harness/model/use-profile": { kind: "command", risk: "plain" },
+  "harness/project/archive": { kind: "command", risk: "plain" },
+  "harness/project/forget": { kind: "command", risk: "plain" },
+  "harness/project/forget-missing": { kind: "command", risk: "plain" },
+  "harness/project/list": { kind: "query" },
+  "harness/project/open": { kind: "command", risk: "plain" },
+  "harness/project/pin": { kind: "command", risk: "plain" },
+  "harness/project/rekey": { kind: "command", risk: "plain" },
+  "harness/project/trust": { kind: "command", risk: "destructive" },
+  "harness/project/trust-review": { kind: "query" },
+  "harness/project/untrust": { kind: "command", risk: "plain" },
   "harness/session/answer": { kind: "command", risk: "plain" },
   "harness/session/approve": { kind: "command", risk: "plain" },
   "harness/session/cancel": { kind: "command", risk: "destructive" },

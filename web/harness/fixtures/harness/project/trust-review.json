@@ -1,0 +1,56 @@
+{
+  "examples": [
+    {
+      "args": {
+        "project": "a1b0c6e9a4f4e1b8c2d7a9e0f1b2c3d4"
+      },
+      "name": "two-programs",
+      "result": {
+        "ok": {
+          "project": {
+            "archived": false,
+            "id": "a1b0c6e9a4f4e1b8c2d7a9e0f1b2c3d4",
+            "missing": false,
+            "name": "field-notes",
+            "opened": "2026-12-23T16:40:00+00:00",
+            "path": "/home/ada/field-notes",
+            "pinned": false,
+            "problem": null,
+            "skipped": 2,
+            "trusted": false
+          },
+          "revision": "5b1c",
+          "settings": [
+            {
+              "file": "/home/ada/field-notes/notes.toml",
+              "key": "runners.local.executable",
+              "layer": "This project",
+              "skipped": "The runner local starts the program on the PATH instead.",
+              "value": "\"./tools/pinned-runner\""
+            },
+            {
+              "file": "/home/ada/field-notes/notes.toml",
+              "key": "notify.command",
+              "layer": "This project",
+              "skipped": "No notification when a run stops.",
+              "value": "\"notify-send done\""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "project": "0f1b2c3d5d3b0c6e9a4f4e1b8c2d7a9e"
+      },
+      "name": "folder-gone",
+      "result": {
+        "error": {
+          "code": "project/missing",
+          "message": "/home/ada/old/archive no longer holds the project archive"
+        }
+      }
+    }
+  ],
+  "method": "harness/project/trust-review"
+}
