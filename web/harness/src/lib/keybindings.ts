@@ -14,6 +14,7 @@ export const keybindings = {
   notifications: { key: "n", mod: true, shift: true },
   toggleSidebar: { key: "b", mod: true },
   togglePanel: { key: "j", mod: true },
+  settings: { key: ",", mod: true },
 } as const satisfies Record<string, Binding>;
 
 export type KeybindingName = keyof typeof keybindings;
@@ -31,15 +32,19 @@ export function matches(binding: Binding, event: KeyboardEvent): boolean {
   );
 }
 
-/** The binding as the reader's keyboard labels it: ⌘K, or Ctrl+K. */
-export function formatBinding(binding: Binding): string {
+/** The keys of a binding, one by one, as the reader's keyboard labels them. */
+export function bindingKeys(binding: Binding): readonly string[] {
   const apple = isApple();
-  const parts = [
-    binding.mod ? (apple ? "⌘" : "Ctrl+") : "",
-    binding.shift ? (apple ? "⇧" : "Shift+") : "",
+  return [
+    ...(binding.mod ? [apple ? "⌘" : "Ctrl"] : []),
+    ...(binding.shift ? [apple ? "⇧" : "Shift"] : []),
     binding.key.toUpperCase(),
   ];
-  return parts.join("");
+}
+
+/** The binding in one word: ⌘K, or Ctrl+K. */
+export function formatBinding(binding: Binding): string {
+  return bindingKeys(binding).join(isApple() ? "" : "+");
 }
 
 /** Runs `handler` when the named key is pressed anywhere in the page. */

@@ -1,0 +1,22 @@
+/** The English messages of the settings: their sidebar, the appearance and the shortcuts. */
+export const settings = {
+  "settings.title": "Settings",
+  "settings.app": "App",
+  "settings.back": "Back",
+  "settings.backTo": "Back to {name}",
+  "settings.appearance": "Appearance",
+  "settings.appearance.description": "How the app looks on this device.",
+  "settings.theme.description": "The theme colours every screen.",
+  "settings.display": "Display",
+  "settings.mode.description": "System follows this device.",
+  "settings.density.description": "Compact tightens rows, controls and padding.",
+  "settings.shortcuts": "Shortcuts",
+  "settings.shortcuts.description": "Work without leaving the keyboard.",
+  "settings.shortcuts.everywhere": "Everywhere in the app",
+  "shortcut.palette": "Search and commands",
+  "shortcut.newSession": "New session",
+  "shortcut.notifications": "Notifications",
+  "shortcut.toggleSidebar": "Collapse or expand the sidebar",
+  "shortcut.togglePanel": "Show or hide the side panel",
+  "shortcut.settings": "Settings",
+} as const;

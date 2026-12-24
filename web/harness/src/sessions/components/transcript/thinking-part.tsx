@@ -16,7 +16,7 @@ export function ThinkingPart({ part, live }: PartProps<"thinking">) {
           className="ml-auto size-icon transition-transform group-data-[state=open]/thinking:rotate-90"
         />
       </CollapsibleTrigger>
-      <CollapsibleContent className="px-padding-x pb-inset-wide text-body whitespace-pre-wrap text-muted-foreground">
+      <CollapsibleContent className="px-padding-x pb-inset-wide text-body whitespace-pre-wrap text-text-tertiary">
         {part.text}
       </CollapsibleContent>
     </Collapsible>

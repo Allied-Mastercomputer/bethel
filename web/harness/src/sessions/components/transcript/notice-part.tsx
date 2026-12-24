@@ -3,7 +3,7 @@ import { cn } from "@allied/ui/cn";
 import type { PartProps } from "./part-props";
 
 const levelClass = {
-  info: "text-muted-foreground",
+  info: "text-text-tertiary",
   warn: "text-status-warning-fg",
   fail: "text-status-danger-fg",
 } as const satisfies Record<Level, string>;

@@ -66,7 +66,7 @@ export function ProcessGroup({
           onClick={() => {
             setOpen(!shown);
           }}
-          className="group/header flex min-w-0 items-center gap-row-gap rounded-control text-left text-label text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="group/header flex min-w-0 items-center gap-row-gap rounded-control text-left text-label text-text-tertiary outline-none focus-visible:ring-[3px] focus-visible:ring-line-focus/50"
         >
           <span className="relative flex size-icon shrink-0 items-center justify-center">
             {running ? (
@@ -98,7 +98,7 @@ export function ProcessGroup({
         </button>
       )}
       {preview !== "" && (
-        <p className="truncate pl-card-padding text-caption text-muted-foreground">{preview}</p>
+        <p className="truncate pl-card-padding text-caption text-text-tertiary">{preview}</p>
       )}
       {shown && (
         <div

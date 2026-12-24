@@ -5,20 +5,13 @@ import { ChoiceGroup } from "../frame/choice-group";
 import { useI18n } from "../i18n/i18n-context";
 import { languages } from "../i18n/messages";
 import { useAppearance } from "./appearance-context";
+import { useThemeName } from "./theme-name";
 
-/** The themes every app has: the base set and the shared ones; the harness names them. */
-const sharedThemes = ["neutral", "catppuccin", "github", "gruvbox", "nord", "rose-pine", "tokyo-night"] as const;
-
-const isShared = (theme: string): theme is (typeof sharedThemes)[number] =>
-  (sharedThemes as readonly string[]).includes(theme);
-
-/**
- * The header menu for the colour mode, the density, the theme and the language. The shared themes have their names
- * here; `themeLabel` names an app's own themes.
- */
-export function AppearanceMenu({ themeLabel }: { readonly themeLabel: (theme: string) => string }) {
+/** The header menu for the colour mode, the density, the theme and the language. */
+export function AppearanceMenu() {
   const { t, language, setLanguage } = useI18n();
   const { appearance, schema, update } = useAppearance();
+  const themeName = useThemeName();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -51,7 +44,7 @@ export function AppearanceMenu({ themeLabel }: { readonly themeLabel: (theme: st
           label={t("appearance.theme")}
           choices={schema.choices.theme}
           value={appearance.theme}
-          labelOf={(theme) => (isShared(theme) ? t(`appearance.theme.${theme}`) : themeLabel(theme))}
+          labelOf={themeName}
           onChange={(theme) => {
             update({ theme });
           }}

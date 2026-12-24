@@ -26,7 +26,7 @@ export function SuggestionList({
       id={id}
       role="listbox"
       aria-label={label}
-      className="max-h-menu-max-height overflow-y-auto rounded-overlay border bg-popover p-inset-tight shadow-popover"
+      className="max-h-menu-max-height overflow-y-auto rounded-overlay border bg-surface-overlay p-inset-tight shadow-popover"
     >
       {items.map((item, index) => (
         <div
@@ -37,7 +37,7 @@ export function SuggestionList({
           aria-selected={index === selected}
           className={cn(
             "flex cursor-default flex-col rounded-control px-item-padding-x py-item-padding-y",
-            index === selected && "bg-accent text-accent-foreground",
+            index === selected && "bg-surface-hover text-text-primary",
           )}
           onMouseDown={(event) => {
             event.preventDefault();
@@ -45,7 +45,7 @@ export function SuggestionList({
           }}
         >
           <span className="text-body">{item.label}</span>
-          <span className="text-caption text-muted-foreground">{item.detail}</span>
+          <span className="text-caption text-text-tertiary">{item.detail}</span>
         </div>
       ))}
     </div>

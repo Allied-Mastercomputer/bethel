@@ -1,6 +1,7 @@
 import { core } from "./en/core";
 import { frame } from "./en/frame";
 import { models } from "./en/models";
+import { settings } from "./en/settings";
 import { sessions } from "./en/sessions";
 import { transcript } from "./en/transcript";
 import { composer } from "./en/composer";
@@ -12,6 +13,7 @@ export const en = {
   ...core,
   ...frame,
   ...models,
+  ...settings,
   ...sessions,
   ...transcript,
   ...composer,

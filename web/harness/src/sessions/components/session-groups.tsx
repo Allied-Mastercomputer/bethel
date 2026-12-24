@@ -15,7 +15,7 @@ export function SessionGroups({
 }) {
   const { t } = useI18n();
   if (groups.length === 0) {
-    return <p className="text-body text-muted-foreground">{t("sessions.empty")}</p>;
+    return <p className="text-body text-text-tertiary">{t("sessions.empty")}</p>;
   }
   const heading = (group: SessionGroup) => {
     switch (group.kind) {
@@ -31,7 +31,7 @@ export function SessionGroups({
     <div className="flex flex-col gap-region-gap">
       {groups.map((group) => (
         <section key={group.key} aria-label={heading(group)} className="flex flex-col gap-row-gap">
-          <h2 className="text-label text-text-section">{heading(group)}</h2>
+          <h2 className="text-label text-text-tertiary">{heading(group)}</h2>
           <ul className="flex flex-col divide-y rounded-card border">
             {group.rows.map((row) => (
               <SessionRow key={row.info.id} row={row} actions={actions} />

@@ -58,7 +58,7 @@ export function EchoList({
               </Button>
             </p>
           ) : (
-            <span className="text-caption text-muted-foreground">{t("composer.echo.sending")}</span>
+            <span className="text-caption text-text-tertiary">{t("composer.echo.sending")}</span>
           )}
         </li>
       ))}

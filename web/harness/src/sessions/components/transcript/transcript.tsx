@@ -1,6 +1,7 @@
 import { ArrowDownIcon } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useI18n } from "../../../i18n/i18n-context";
+import { onScrollOf, scrollerOf } from "../../../lib/scroller";
 import { Button } from "@allied/ui/button";
 import { followTail, type FollowState } from "../../model/follow-tail";
 import type { Transcript as Folded } from "../../model/fold";
@@ -37,16 +38,12 @@ export function Transcript({
   const idle = state === "idle" || state === "ended";
 
   useLayoutEffect(() => {
-    const onScroll = () => {
-      const scroller = document.scrollingElement ?? document.documentElement;
+    const scroller = scrollerOf(list.current);
+    return onScrollOf(scroller, () => {
       const atBottom =
         scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < FOLLOW_SLACK;
       setFollow((current) => followTail(current, { type: atBottom ? "bottom" : "left" }));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-    };
+    });
   }, []);
 
   const target = focus === undefined ? undefined : turns.findLast((turn) => turn.seq <= focus)?.seq;

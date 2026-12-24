@@ -37,7 +37,7 @@ export function ComposerSeat({
     return (
       <div className="flex flex-col gap-row-gap">
         {reopen !== undefined && (
-          <p className="flex flex-wrap items-center gap-row-gap text-caption text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-row-gap text-caption text-text-tertiary">
             {t("transcript.pending.closed", { count: pending.length })}
             <Button
               variant="link"
@@ -83,7 +83,7 @@ export function ComposerSeat({
         />
       )}
       {waiting > 0 && (
-        <p className="text-caption text-muted-foreground">
+        <p className="text-caption text-text-tertiary">
           {t("transcript.pending.more", { count: waiting })}
         </p>
       )}

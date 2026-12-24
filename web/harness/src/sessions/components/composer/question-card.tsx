@@ -54,7 +54,7 @@ export function QuestionCard({
   return (
     <section
       aria-label={t("transcript.question.title")}
-      className="flex flex-col gap-stack-gap rounded-card border border-status-info-border bg-background p-inset-wide"
+      className="flex flex-col gap-stack-gap rounded-card border border-status-info-border bg-surface-ground p-inset-wide"
     >
       <header className="flex items-center gap-row-gap text-status-info-fg">
         <MessageCircleQuestionIcon aria-hidden className="size-icon" />

@@ -41,7 +41,7 @@ export function RightPanel({
   };
 
   return (
-    <section aria-label={t("panel.label")} className="flex h-full min-w-0 flex-col bg-background">
+    <section aria-label={t("panel.label")} className="flex h-full min-w-0 flex-col bg-surface-ground">
       <div className="flex h-header-height shrink-0 items-center gap-inline-gap border-b px-item-padding-x">
         <div
           ref={strip}
@@ -59,7 +59,7 @@ export function RightPanel({
                 key={tabId(tab)}
                 className={cn(
                   "flex max-w-menu-width min-w-0 shrink items-center rounded-control",
-                  selected ? "bg-surface-active" : "[@media(hover:hover)]:hover:bg-accent",
+                  selected ? "bg-surface-active" : "[@media(hover:hover)]:hover:bg-surface-hover",
                 )}
               >
                 <button
@@ -69,7 +69,7 @@ export function RightPanel({
                   aria-pressed={selected}
                   tabIndex={selected ? 0 : -1}
                   onKeyDown={onKeyDown}
-                  className="flex h-control-sm min-w-0 items-center gap-row-gap pl-inset text-label outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-icon [&_svg]:shrink-0"
+                  className="flex h-control-sm min-w-0 items-center gap-row-gap pl-inset text-label outline-none focus-visible:ring-[3px] focus-visible:ring-line-focus/50 [&_svg]:size-icon [&_svg]:shrink-0"
                   onClick={() => {
                     panel.focus(tabId(tab));
                   }}
@@ -105,7 +105,7 @@ export function RightPanel({
       {current === undefined ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-row-gap p-card-padding text-center">
           <p className="text-label">{t("panel.empty")}</p>
-          <p className="max-w-popover-width text-caption text-muted-foreground">{t("panel.emptyHint")}</p>
+          <p className="max-w-popover-width text-caption text-text-tertiary">{t("panel.emptyHint")}</p>
         </div>
       ) : (
         <div

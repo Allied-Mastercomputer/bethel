@@ -3,6 +3,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { useApiErrorMessage } from "../../../api/api-error";
+import { PageCrumbs, type PageCrumb } from "../../../frame/page-crumbs";
 import { useI18n } from "../../../i18n/i18n-context";
 import { panelTab } from "../../../panel/panel-types";
 import { usePanel } from "../../../panel/use-panel";
@@ -57,12 +58,15 @@ export function SessionConversation({
   focus = Number.NaN,
   description,
   toolbar,
+  trail,
 }: {
   readonly session: string;
   /** The event to scroll to and highlight. */
   readonly focus?: number;
   readonly description?: string;
   readonly toolbar?: ReactNode;
+  /** The way to a page that is this conversation alone; the header shows it with the session's title at its end. */
+  readonly trail?: readonly PageCrumb[];
 }) {
   const { t } = useI18n();
   const message = useApiErrorMessage();
@@ -151,6 +155,9 @@ export function SessionConversation({
 
   return (
     <>
+      {trail !== undefined && (
+        <PageCrumbs crumbs={[...trail, { label: transcript?.info?.title ?? t("session.title") }]} />
+      )}
       <PageHeader
         title={transcript?.info?.title ?? t("session.title")}
         description={description ?? t("session.description", { id })}
@@ -158,13 +165,13 @@ export function SessionConversation({
         {transcript && <SessionStateBadge state={transcript.state} />}
       </PageHeader>
       {stream.error && (
-        <p role="alert" className="text-body text-destructive">
+        <p role="alert" className="text-body text-status-danger-fg">
           {message(stream.error)}
         </p>
       )}
       {!transcript && !stream.error && <Skeleton className="h-placeholder-height" />}
       {transcript?.turns.length === 0 && (
-        <p className="text-body text-muted-foreground">{t("transcript.empty")}</p>
+        <p className="text-body text-text-tertiary">{t("transcript.empty")}</p>
       )}
       {transcript && (
         <Transcript
@@ -187,7 +194,7 @@ export function SessionConversation({
         />
       )}
       {session && (
-        <div className="sticky bottom-0 -mx-(--spacing-padding-x) mt-auto flex flex-col gap-row-gap bg-background/95 px-(--spacing-padding-x) pt-inset pb-[max(env(safe-area-inset-bottom),var(--spacing-stack-gap))] backdrop-blur md:-mx-region-gap md:px-card-padding">
+        <div className="sticky bottom-0 -mx-(--spacing-padding-x) mt-auto flex flex-col gap-row-gap bg-surface-ground px-(--spacing-padding-x) pt-inset pb-[max(env(safe-area-inset-bottom),var(--spacing-stack-gap))] md:-mx-region-gap md:px-card-padding">
           <div className="flex flex-wrap items-center justify-between gap-row-gap">
             {settings && choices.data && (
               <div className="flex flex-wrap items-center gap-row-gap">

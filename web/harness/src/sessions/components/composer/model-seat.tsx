@@ -126,7 +126,7 @@ export function ModelSeat({
                     <span className="flex min-w-0 flex-col">
                       <span>{choice.name}</span>
                       {choice.summary !== null && (
-                        <span className="text-caption text-muted-foreground">{choice.summary}</span>
+                        <span className="text-caption text-text-tertiary">{choice.summary}</span>
                       )}
                     </span>
                     {settings.model === choice.name && (

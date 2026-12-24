@@ -34,13 +34,13 @@ describe("Sidebar", () => {
   it("shows the brand when the app gives no workspace", () => {
     setup({});
     expect(screen.getByText("The brand")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Switch workspace" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Switch workspace/ })).toBeNull();
   });
 
   it("opens the list of workspaces from the open workspace's row", async () => {
     const onSelect = vi.fn();
     const user = setup({ useWorkspaceSwitch: () => ({ title: "First workspace", detail: "12 pages", onSelect }) });
-    const row = screen.getByRole("button", { name: "Switch workspace" });
+    const row = screen.getByRole("button", { name: /Switch workspace/ });
     expect(row).toHaveTextContent("First workspace");
     expect(row).toHaveTextContent("12 pages");
     await user.click(row);

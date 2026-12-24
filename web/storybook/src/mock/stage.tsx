@@ -1,7 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ApiProvider } from "@allied/harness-web/api/api-provider";
+import { AppearanceContext } from "@allied/harness-web/appearance/appearance-context";
+import { appearanceSchema, type Appearance } from "@allied/harness-web/appearance/settings";
 import type { MuxStatus } from "@allied/harness-web/wire";
 import { ConfirmProvider } from "@allied/harness-web/confirm/confirm-provider";
+import { useModelsGroup } from "@allied/harness-web/models/use-models-group";
 import { HarnessProvider } from "@allied/harness-web/harness/harness-provider";
 import type { HarnessConfig } from "@allied/harness-web/harness/harness-context";
 import { harnessCatalogs } from "@allied/harness-web/i18n/catalogs";
@@ -11,7 +14,7 @@ import { sessionRowMenu } from "@allied/harness-web/sessions/components/session-
 import { ToolPreviewProvider } from "@allied/harness-web/tool-previews/tool-preview";
 import { Toaster } from "@allied/ui/sonner";
 import { TooltipProvider } from "@allied/ui/tooltip";
-import { MessagesSquare } from "lucide-react";
+import { MessagesSquare, SettingsIcon } from "lucide-react";
 import { fixtureConnection, type Fixtures } from "@allied/harness-web/api/fixture-connection";
 import { methodFixtures, streamFixtures } from "@allied/harness-web/fixtures";
 import { ScreenStage } from "@allied/workshop/stage";
@@ -29,13 +32,24 @@ const fixtures: Fixtures = {
 
 /** A stand-in app: one navigation entry, a wordmark, the fixtures' workspace as the open one, and a status card. */
 const config: HarnessConfig = {
-  nav: [{ to: "/", label: "sessions.title", icon: MessagesSquare, end: true }],
+  nav: [
+    { to: "/sessions", label: "sessions.title", icon: MessagesSquare },
+    { to: "/settings", label: "settings.title", icon: SettingsIcon, footer: true },
+  ],
   brand: <span className="text-title text-accent-default">Allied</span>,
   useWorkspaces: () => [{ id: "handbook", name: "Handbook" }],
   useWorkspaceSwitch: () => ({ title: "Handbook", detail: "2 sessions", onSelect: () => undefined }),
   useSidebarStatus: () => ({ title: "Connected", detail: "Every session is up to date." }),
+  useSettingsGroups: () => [useModelsGroup()],
   sessionRowMenu,
 };
+
+const look: Appearance = { mode: "system", density: "comfortable", theme: "neutral" };
+const lookSchema = appearanceSchema({
+  storageKey: "look",
+  themes: ["neutral", "catppuccin", "github", "gruvbox", "nord", "rose-pine", "tokyo-night"],
+  defaults: look,
+});
 
 /** The app-wide providers around `children`, on the fixture connection at `status`. */
 export function Stage({
@@ -54,6 +68,11 @@ export function Stage({
   const [connection] = useState(() => fixtureConnection(fixtures, status));
   const [own] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
   const queryClient = given ?? own;
+  // the toolbar sets how a story looks; the settings only remember what was picked
+  const [appearance, setAppearance] = useState(look);
+  const update = (change: Partial<Appearance>) => {
+    setAppearance((current) => ({ ...current, ...change }));
+  };
   return (
     <HarnessProvider config={config}>
       <ApiProvider connection={connection}>
@@ -61,9 +80,11 @@ export function Stage({
           <I18nProvider catalogs={harnessCatalogs}>
             <TooltipProvider>
               <ConfirmProvider>
-                <PanelRegistryProvider kinds={[]}>
-                  <ToolPreviewProvider previews={[]}>{children}</ToolPreviewProvider>
-                </PanelRegistryProvider>
+                <AppearanceContext value={{ appearance, schema: lookSchema, update }}>
+                  <PanelRegistryProvider kinds={[]}>
+                    <ToolPreviewProvider previews={[]}>{children}</ToolPreviewProvider>
+                  </PanelRegistryProvider>
+                </AppearanceContext>
                 {toaster && <Toaster />}
               </ConfirmProvider>
             </TooltipProvider>

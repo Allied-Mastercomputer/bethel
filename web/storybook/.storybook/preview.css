@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 @import "@allied/tokens/theme.css";
 @import "@allied/tokens/themes.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @import "@fontsource-variable/noto-sans-sc";
 @import "@fontsource-variable/noto-serif-sc";
 @import "../../harness/src/frame/frame.css";
@@ -12,12 +12,12 @@
    since a CJK monospace first gives tall line boxes and mismatched glyphs. */
 @theme {
   --font-sans:
-    "Inter Variable", "Noto Sans SC Variable", "Inter", "Noto Sans SC", "Source Han Sans SC",
+    "Geist Variable", "Noto Sans SC Variable", "Geist", "Inter", "Noto Sans SC", "Source Han Sans SC",
     "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-serif:
     "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
   --font-mono:
-    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Geist Mono Variable", "Geist Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
     "DejaVu Sans Mono", "Noto Sans Mono", "Noto Sans Mono CJK SC", monospace;
 }
 

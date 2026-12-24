@@ -3,6 +3,7 @@ import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";
+import { PageCrumbs } from "../../frame/page-crumbs";
 import { useHarness } from "../../harness/harness-context";
 import { useI18n } from "../../i18n/i18n-context";
 import { Button } from "@allied/ui/button";
@@ -73,6 +74,7 @@ export function SessionsPage() {
 
   return (
     <Page width="chat">
+      <PageCrumbs crumbs={[{ label: t("sessions.title") }]} />
       <PageHeader title={t("sessions.title")} description={t("sessions.description")}>
         <div className="pt-inset">
           <Button
@@ -98,7 +100,7 @@ export function SessionsPage() {
       />
       {sessions.isPending && <Skeleton className="h-placeholder-height" />}
       {sessions.isError && (
-        <p role="alert" className="text-body text-destructive">
+        <p role="alert" className="text-body text-status-danger-fg">
           {message(sessions.error)}
         </p>
       )}

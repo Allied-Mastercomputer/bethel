@@ -12,7 +12,7 @@ export function ApprovalPart({ part, actions }: PartProps<"approval">) {
     <div className="flex min-w-0 flex-wrap items-center gap-row-gap py-item-padding-y text-label">
       <ShieldQuestionIcon aria-hidden className="size-icon shrink-0 text-harness-approval" />
       <span className="font-medium">{t("transcript.approval.title", { name: part.name })}</span>
-      <span className="min-w-0 truncate font-mono text-caption text-muted-foreground">
+      <span className="min-w-0 truncate font-mono text-caption text-text-tertiary">
         {part.detail}
       </span>
       {part.allowed === null ? (

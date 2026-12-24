@@ -37,7 +37,7 @@ export function QueueList({
   }
   return (
     <section aria-label={t("composer.queue")} className="flex flex-col gap-inline-gap">
-      <h2 className="text-caption text-muted-foreground">{t("composer.queue")}</h2>
+      <h2 className="text-caption text-text-tertiary">{t("composer.queue")}</h2>
       <ol className="flex flex-col gap-inline-gap">
         {queue.map((item, index) => (
           <li

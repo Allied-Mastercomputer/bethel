@@ -70,7 +70,7 @@ export function SessionTree({
   return (
     <nav aria-label={t("tree.label")} className="flex flex-col gap-section-gap">
       <div className="flex flex-col gap-inline-gap">
-        <h2 className="px-inset-tight text-caption font-medium text-text-section">{t("tree.books")}</h2>
+        <h2 className="px-inset-tight text-caption font-medium text-text-tertiary">{t("tree.books")}</h2>
         {bookGroups.map((group) => (
           <TreeGroup
             key={group.key}
@@ -98,7 +98,7 @@ export function SessionTree({
           context={context}
           onNavigate={onNavigate}
           onNew={() => {
-            go("/?new=1");
+            go("/sessions?new=1");
           }}
         />
       ))}

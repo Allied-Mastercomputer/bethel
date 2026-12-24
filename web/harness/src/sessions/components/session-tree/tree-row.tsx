@@ -17,7 +17,7 @@ import { rowStatus, type RowStatus } from "./watermark";
 const dots: Readonly<Record<RowStatus, string>> = {
   waiting: "bg-status-waiting-fg",
   running: "bg-status-running-fg animate-pulse motion-reduce:animate-none",
-  unread: "bg-primary",
+  unread: "bg-accent-default",
 };
 
 /** One session in the tree: a link with its status dot and pin, and its menu (shown on hover or focus where hover exists). */
@@ -42,20 +42,20 @@ export function TreeRow({
       className={cn(
         "group flex items-center gap-inline-gap rounded-control pr-inset-tight",
         open
-          ? "bg-surface-active text-foreground"
-          : "[@media(hover:hover)]:hover:bg-sidebar-accent",
+          ? "bg-surface-active text-text-primary"
+          : "[@media(hover:hover)]:hover:bg-surface-hover",
       )}
     >
       <Link
         to={`/sessions/${row.info.id}`}
         aria-current={open ? "page" : undefined}
         onClick={onNavigate}
-        className="flex h-control-sm min-w-0 flex-1 items-center gap-row-gap rounded-control pl-control-sm text-label outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="flex h-control-sm min-w-0 flex-1 items-center gap-row-gap rounded-control pl-control-sm text-label outline-none focus-visible:ring-[3px] focus-visible:ring-line-focus/50"
       >
         <span className="truncate">{title}</span>
         {row.pinned && (
           <PinIcon
-            className="size-icon-sm shrink-0 text-muted-foreground"
+            className="size-icon-sm shrink-0 text-text-tertiary"
             aria-label={t("sessions.pinned")}
           />
         )}

@@ -1,44 +1,43 @@
 import { MenuIcon, PanelRightIcon, SearchIcon } from "lucide-react";
+import { ShellHeader as HeaderRow } from "@allied/ui/app-shell";
+import { IconButton } from "@allied/ui/icon-button";
+import { useHarness } from "../harness/harness-context";
 import { useI18n } from "../i18n/i18n-context";
 import { formatBinding, keybindings } from "../lib/keybindings";
-import { IconButton } from "@allied/ui/icon-button";
 import { ConnectionBadge } from "./connection-badge";
-import { useHarness } from "../harness/harness-context";
 import type { SidebarMode } from "./layout-store";
 
 /**
- * The bar above the main column: the drawer button and the app's wordmark below 768 px, the connection state, the
- * palette, the app's header items (notifications, display settings) and the side panel's toggle.
+ * The bar above the main column: the drawer button below 768 px, the open page's breadcrumbs (the page puts them in
+ * `crumbSlot`), the connection state, the palette, the app's header items and the side panel's toggle.
  */
 export function ShellHeader({
   sidebarMode,
   panelOpen,
+  crumbSlot,
   onOpenNavigation,
   onOpenPalette,
   onTogglePanel,
 }: {
   readonly sidebarMode: SidebarMode;
   readonly panelOpen: boolean;
+  /** Takes the element the breadcrumbs go in. */
+  readonly crumbSlot: (element: HTMLElement | null) => void;
   readonly onOpenNavigation: () => void;
   readonly onOpenPalette: () => void;
   readonly onTogglePanel: () => void;
 }) {
   const { t } = useI18n();
-  const { brand, headerItems } = useHarness();
-  const drawer = sidebarMode === "drawer";
+  const { headerItems } = useHarness();
   return (
-    <header className="sticky top-0 z-40 flex h-header-height items-center gap-row-gap border-b bg-background/95 px-(--spacing-padding-x) backdrop-blur">
-      {drawer && (
-        <>
-          <IconButton label={t("nav.open")} onClick={onOpenNavigation}>
-            <MenuIcon aria-hidden />
-          </IconButton>
-          <div className="hidden min-[480px]:block">
-            {brand}
-          </div>
-        </>
+    <HeaderRow className="sticky top-0 z-40 bg-surface-ground">
+      {sidebarMode === "drawer" && (
+        <IconButton label={t("nav.open")} onClick={onOpenNavigation}>
+          <MenuIcon aria-hidden />
+        </IconButton>
       )}
-      <div className="ml-auto flex items-center gap-inline-gap sm:gap-row-gap">
+      <div ref={crumbSlot} className="min-w-0 flex-1 overflow-hidden" />
+      <div className="flex shrink-0 items-center gap-inline-gap">
         <ConnectionBadge />
         <IconButton label={t("palette.open")} onClick={onOpenPalette}>
           <SearchIcon aria-hidden />
@@ -53,6 +52,6 @@ export function ShellHeader({
           <PanelRightIcon aria-hidden />
         </IconButton>
       </div>
-    </header>
+    </HeaderRow>
   );
 }

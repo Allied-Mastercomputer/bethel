@@ -14,7 +14,7 @@ export function DiffView({ session, seq }: { readonly session: string; readonly 
         return entry?.event.type === "diff" ? (
           <DiffTable path={entry.event.path} lines={entry.event.lines} />
         ) : (
-          <p className="text-body text-muted-foreground">{t("panel.diff.gone")}</p>
+          <p className="text-body text-text-tertiary">{t("panel.diff.gone")}</p>
         );
       }}
     </QueryView>

@@ -31,7 +31,7 @@ export function StatsDock({
   const context = usage?.context ?? null;
   const percent = context === null ? null : Math.round((context.used / context.limit) * 100);
   return (
-    <div className="flex flex-wrap items-center justify-end gap-inline-gap text-caption text-muted-foreground">
+    <div className="flex flex-wrap items-center justify-end gap-inline-gap text-caption text-text-tertiary">
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="ghost" size="sm">
@@ -45,11 +45,11 @@ export function StatsDock({
             <DialogTitle>{t("dock.activity")}</DialogTitle>
           </DialogHeader>
           <dl className="grid grid-cols-[1fr_auto] gap-x-section-gap gap-y-inline-gap text-body">
-            <dt className="text-muted-foreground">{t("dock.turns")}</dt>
+            <dt className="text-text-tertiary">{t("dock.turns")}</dt>
             <dd className="tabular-nums">{activity.turns}</dd>
-            <dt className="text-muted-foreground">{t("dock.steps")}</dt>
+            <dt className="text-text-tertiary">{t("dock.steps")}</dt>
             <dd className="tabular-nums">{activity.steps}</dd>
-            <dt className="text-muted-foreground">{t("dock.speedLabel")}</dt>
+            <dt className="text-text-tertiary">{t("dock.speedLabel")}</dt>
             <dd className="tabular-nums">
               {speed === null ? t("dock.noSpeed") : t("dock.speed", { speed })}
             </dd>
@@ -73,7 +73,7 @@ export function StatsDock({
             {context !== null && percent !== null && (
               <div className="flex flex-col gap-inline-gap">
                 <Progress value={percent} aria-label={t("usage.context")} />
-                <p className="text-caption text-muted-foreground">
+                <p className="text-caption text-text-tertiary">
                   {t("usage.contextLine", {
                     used: formatTokens(context.used, language),
                     limit: formatTokens(context.limit, language),
@@ -82,19 +82,19 @@ export function StatsDock({
               </div>
             )}
             <dl className="grid grid-cols-[1fr_auto] gap-x-section-gap gap-y-inline-gap text-body">
-              <dt className="text-muted-foreground">{t("usage.input")}</dt>
+              <dt className="text-text-tertiary">{t("usage.input")}</dt>
               <dd className="tabular-nums">{formatTokens(usage.total.tokens.input, language)}</dd>
-              <dt className="text-muted-foreground">{t("usage.output")}</dt>
+              <dt className="text-text-tertiary">{t("usage.output")}</dt>
               <dd className="tabular-nums">{formatTokens(usage.total.tokens.output, language)}</dd>
-              <dt className="text-muted-foreground">{t("usage.cache")}</dt>
+              <dt className="text-text-tertiary">{t("usage.cache")}</dt>
               <dd className="tabular-nums">{hit === null ? "0%" : `${String(hit)}%`}</dd>
-              <dt className="text-muted-foreground">{t("usage.cost")}</dt>
+              <dt className="text-text-tertiary">{t("usage.cost")}</dt>
               <dd className="tabular-nums">
                 {usage.total.cost_micros === null
                   ? t("usage.unpriced")
                   : formatCost(usage.total.cost_micros, language)}
               </dd>
-              <dt className="text-muted-foreground">{t("usage.turns")}</dt>
+              <dt className="text-text-tertiary">{t("usage.turns")}</dt>
               <dd className="tabular-nums">{usage.turns.length}</dd>
             </dl>
           </DialogContent>

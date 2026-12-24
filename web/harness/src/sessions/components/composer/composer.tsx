@@ -204,7 +204,7 @@ export function Composer({
           setImages((current) => current.filter((_, i) => i !== index));
         }}
       />
-      <div className="flex flex-col gap-row-gap rounded-card border bg-card p-inset focus-within:border-ring">
+      <div className="flex flex-col gap-row-gap rounded-card border bg-surface-raised p-inset focus-within:border-ring">
         <Textarea
           ref={field}
           aria-label={t("composer.field")}
@@ -255,7 +255,7 @@ export function Composer({
                   type="button"
                   role="radio"
                   aria-checked={when === choice}
-                  className="rounded-control px-item-padding-x py-item-padding-y text-label aria-checked:bg-accent aria-checked:text-accent-foreground"
+                  className="rounded-control px-item-padding-x py-item-padding-y text-label aria-checked:bg-surface-hover aria-checked:text-text-primary"
                   onClick={() => {
                     setWhen(choice);
                   }}
@@ -283,7 +283,7 @@ export function Composer({
         </div>
       </div>
       {problem !== null && (
-        <p role="alert" className="text-caption text-destructive">
+        <p role="alert" className="text-caption text-status-danger-fg">
           {problem}
         </p>
       )}

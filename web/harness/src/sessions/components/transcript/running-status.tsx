@@ -21,7 +21,7 @@ export function RunningStatus({ startedAt }: { readonly startedAt: string | null
   const started = startedAt === null ? null : Date.parse(startedAt);
   const elapsed = started === null || Number.isNaN(started) ? null : Math.max(now - started, 1000);
   return (
-    <div className="flex items-center gap-row-gap text-caption text-muted-foreground">
+    <div className="flex items-center gap-row-gap text-caption text-text-tertiary">
       <span role="status" className="sr-only">
         {t("transcript.running.started")}
       </span>

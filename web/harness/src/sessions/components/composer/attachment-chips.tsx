@@ -20,7 +20,7 @@ export function AttachmentChips({
     return null;
   }
   const chip =
-    "flex items-center gap-inline-gap rounded-pill border bg-secondary py-inset-tight pr-inset-tight pl-inset text-caption";
+    "flex items-center gap-inline-gap rounded-pill border bg-surface-selected py-inset-tight pr-inset-tight pl-inset text-caption";
   return (
     <ul aria-label={t("composer.attachments")} className="flex flex-wrap gap-row-gap">
       {units.map((unit, index) => (

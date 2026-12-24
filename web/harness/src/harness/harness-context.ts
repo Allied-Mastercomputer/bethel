@@ -26,6 +26,19 @@ export interface WorkspaceSwitchInfo {
   readonly onSelect: () => void;
 }
 
+/** One page of the settings, as the settings' sidebar lists it. */
+export interface SettingsPageItem {
+  readonly to: string;
+  readonly label: string;
+  readonly icon: LucideIcon;
+}
+
+/** A titled group of settings pages: the models, those of the open workspace, those of this machine. */
+export interface SettingsGroup {
+  readonly title: string;
+  readonly pages: readonly SettingsPageItem[];
+}
+
 /** What the app is doing now, for the card at the foot of the sidebar. */
 export interface SidebarStatusInfo {
   readonly title: string;
@@ -63,6 +76,10 @@ export interface HarnessConfig {
   readonly paletteActions?: readonly (() => readonly PaletteAction[])[];
   /** The menu of a session row: the harness's own items (`sessionRowMenu`) with the app's, in slot order. */
   readonly sessionRowMenu: readonly SessionRowMenuItem[];
+  /** The groups of settings pages after the app's own (appearance, shortcuts), in order; a hook. */
+  readonly useSettingsGroups?: () => readonly SettingsGroup[];
+  /** The name of each theme the app adds to the shared ones; a hook. */
+  readonly useThemeName?: () => (theme: string) => string;
   /** The message of each of the app's own error codes. */
   readonly errorMessages?: Readonly<Record<string, PlainMessageKey>>;
 }

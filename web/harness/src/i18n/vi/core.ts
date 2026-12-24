@@ -3,6 +3,7 @@ import type { core as en } from "../en/core";
 /** The Vietnamese messages of the shell, the errors and the screens' common words. */
 export const core = {
   "nav.label": "Chính",
+  "nav.crumbs": "Bạn đang ở đâu",
   "nav.open": "Mở điều hướng",
   "overlay.close": "Đóng",
   "sessions.title": "Phiên",

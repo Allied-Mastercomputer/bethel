@@ -28,17 +28,17 @@ export function ToolPart({ part }: PartProps<"tool">) {
   const capsule = part.outcome === null ? null : outcomeLabel[part.outcome];
   return (
     <Collapsible className="group/tool">
-      <CollapsibleTrigger className="flex w-full min-w-0 items-center gap-row-gap rounded-control py-item-padding-y text-left text-label outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [@media(hover:hover)]:hover:bg-surface-hover">
+      <CollapsibleTrigger className="flex w-full min-w-0 items-center gap-row-gap rounded-control py-item-padding-y text-left text-label outline-none focus-visible:ring-[3px] focus-visible:ring-line-focus/50 [@media(hover:hover)]:hover:bg-surface-hover">
         {part.outcome === null ? (
           <LoaderCircleIcon
             aria-hidden
             className="size-icon shrink-0 animate-spin motion-reduce:animate-none"
           />
         ) : (
-          <Icon aria-hidden className="size-icon shrink-0 text-muted-foreground" />
+          <Icon aria-hidden className="size-icon shrink-0 text-text-tertiary" />
         )}
         <span className="shrink-0 font-medium">{part.name}</span>
-        <span className="min-w-0 truncate font-mono text-caption text-muted-foreground">
+        <span className="min-w-0 truncate font-mono text-caption text-text-tertiary">
           {part.detail}
         </span>
         {capsule !== null && (
@@ -63,7 +63,7 @@ export function ToolPart({ part }: PartProps<"tool">) {
       </CollapsibleTrigger>
       <CollapsibleContent className="flex flex-col gap-row-gap py-padding-y pl-card-padding">
         <div className="flex flex-col gap-inline-gap">
-          <span className="text-caption text-muted-foreground">{t("transcript.tool.input")}</span>
+          <span className="text-caption text-text-tertiary">{t("transcript.tool.input")}</span>
           <pre className="rounded-control bg-surface-sunken p-inset font-mono text-code whitespace-pre-wrap">
             {part.detail === "" ? t("transcript.tool.noInput") : part.detail}
           </pre>
@@ -82,7 +82,7 @@ export function ToolPart({ part }: PartProps<"tool">) {
           />
         ))}
         <div className="flex flex-col gap-inline-gap">
-          <span className="text-caption text-muted-foreground">{t("transcript.tool.output")}</span>
+          <span className="text-caption text-text-tertiary">{t("transcript.tool.output")}</span>
           <pre className="max-h-menu-max-height overflow-auto rounded-control bg-surface-sunken p-inset font-mono text-code whitespace-pre-wrap">
             {shown === "" ? t("transcript.tool.noOutput") : shown}
           </pre>

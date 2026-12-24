@@ -144,7 +144,7 @@ export function TurnView({
     <article
       className={cn(
         "group/turn flex scroll-mt-20 flex-col gap-stack-gap rounded-card",
-        focused && "ring-2 ring-ring ring-offset-4 ring-offset-background",
+        focused && "ring-2 ring-line-focus ring-offset-4 ring-offset-background",
       )}
       data-seq={turn.seq}
     >
@@ -194,7 +194,7 @@ export function TurnView({
       {turn.end !== null && (
         <footer
           className={cn(
-            "flex flex-wrap items-center gap-row-gap text-caption text-muted-foreground",
+            "flex flex-wrap items-center gap-row-gap text-caption text-text-tertiary",
             !last &&
               "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/turn:opacity-100 [@media(hover:hover)]:group-hover/turn:opacity-100",
           )}

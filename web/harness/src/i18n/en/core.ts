@@ -2,6 +2,7 @@
 export const core = {
   "nav.label": "Main",
   "nav.open": "Open navigation",
+  "nav.crumbs": "Where you are",
   "overlay.close": "Close",
   "sessions.title": "Sessions",
   "sessions.description": "Agent sessions on this machine.",

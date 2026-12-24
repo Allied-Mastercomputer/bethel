@@ -17,7 +17,7 @@ export function QueryView<T>({
   }
   if (query.isError) {
     return (
-      <p role="alert" className="text-body text-destructive">
+      <p role="alert" className="text-body text-status-danger-fg">
         {message(query.error)}
       </p>
     );

@@ -7,7 +7,7 @@ import tokensCss from "@allied/tokens/tokens.css?inline";
  * The token stylesheet's root custom properties, so code that reads them (the frame sizes) sees the real values;
  * jsdom does not cascade custom properties from style sheets, so they go on the root element's style.
  */
-const rootBlock = /:root\s*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? "";
+const rootBlock = /:root[^{]*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? "";
 for (const [, name = "", value = ""] of rootBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
   document.documentElement.style.setProperty(name, value.trim());
 }

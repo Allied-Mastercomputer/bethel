@@ -44,15 +44,15 @@ export function SessionRow({
     <li className="flex items-center gap-row-gap p-inset hover:bg-surface-hover">
       <Link
         to={`/sessions/${row.info.id}`}
-        className="flex min-w-0 flex-1 flex-col gap-inline-gap rounded-control p-inset outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="flex min-w-0 flex-1 flex-col gap-inline-gap rounded-control p-inset outline-none focus-visible:ring-[3px] focus-visible:ring-line-focus/50"
       >
         <span className="flex items-center gap-row-gap">
           {row.pinned && (
-            <PinIcon className="size-icon-sm text-muted-foreground" aria-label={t("sessions.pinned")} />
+            <PinIcon className="size-icon-sm text-text-tertiary" aria-label={t("sessions.pinned")} />
           )}
           <span className="truncate text-body font-medium">{row.info.title}</span>
         </span>
-        <span className="flex flex-wrap items-center gap-row-gap text-caption text-muted-foreground">
+        <span className="flex flex-wrap items-center gap-row-gap text-caption text-text-tertiary">
           <SessionStateBadge state={row.info.state} />
           {row.waiting && <Badge variant="waiting">{t(`sessions.waiting.${row.waiting}`)}</Badge>}
           <span>{meta.join(t("list.separator"))}</span>

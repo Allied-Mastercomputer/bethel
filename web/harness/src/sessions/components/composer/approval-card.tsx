@@ -63,7 +63,7 @@ export function ApprovalCard({
     <section
       ref={setCard}
       aria-label={title}
-      className="flex flex-col gap-stack-gap rounded-card border border-harness-approval bg-background p-inset-wide"
+      className="flex flex-col gap-stack-gap rounded-card border border-harness-approval bg-surface-ground p-inset-wide"
     >
       <header className="flex items-center gap-row-gap">
         <ShieldQuestionIcon aria-hidden className="size-icon text-harness-approval" />
@@ -78,9 +78,9 @@ export function ApprovalCard({
       </header>
       <p className="font-mono text-caption break-words">{request.detail}</p>
       {request.reason !== null && (
-        <p className="text-caption text-muted-foreground">{request.reason}</p>
+        <p className="text-caption text-text-tertiary">{request.reason}</p>
       )}
-      <p className="text-caption text-muted-foreground">{t("transcript.approval.keys")}</p>
+      <p className="text-caption text-text-tertiary">{t("transcript.approval.keys")}</p>
       <div className="flex flex-wrap gap-row-gap">
         <Button
           disabled={sent}

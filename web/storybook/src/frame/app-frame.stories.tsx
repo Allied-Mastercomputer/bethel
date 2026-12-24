@@ -9,11 +9,11 @@ export default meta;
 
 const routes: RouteObject[] = [{ path: "/", Component: AppFrame, children: sessionsRoutes }];
 
-/** The shell on the sessions list (the home page). */
-export const Sessions: StoryObj = { render: () => <StagedRoutes routes={routes} path="/" /> };
+/** The shell on the sessions list. */
+export const Sessions: StoryObj = { render: () => <StagedRoutes routes={routes} path="/sessions" /> };
 
 /** The shell on one session: the transcript and the composer, replaying the fixture's run. */
 export const Session: StoryObj = { render: () => <StagedRoutes routes={routes} path="/sessions/s2" /> };
 
 /** The shell while the host is unreachable. */
-export const Offline: StoryObj = { render: () => <StagedRoutes routes={routes} path="/" status="closed" /> };
+export const Offline: StoryObj = { render: () => <StagedRoutes routes={routes} path="/sessions" status="closed" /> };
