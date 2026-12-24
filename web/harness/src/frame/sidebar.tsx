@@ -80,7 +80,7 @@ export function Sidebar({
     nav
       .filter((item) => (item.footer ?? false) === footer)
       .map((item) => <AppEntry key={item.to} item={item} rail={rail} onNavigate={onNavigate} />);
-  const newSession = follow(() => void navigate("/sessions?new=1"));
+  const newSession = follow(() => void navigate("/sessions/new"));
 
   return (
     <SidebarColumn aria-label={t("nav.label")} className="w-full">

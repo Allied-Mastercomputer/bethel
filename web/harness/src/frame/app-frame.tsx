@@ -58,7 +58,7 @@ function FrameBody() {
     setPaletteOpen(true);
   };
 
-  useHotkey("newSession", () => void navigate("/sessions?new=1"));
+  useHotkey("newSession", () => void navigate("/sessions/new"));
   useHotkey("settings", () => void navigate("/settings"));
   useHotkey("toggleSidebar", store.toggleSidebar);
   useHotkey("togglePanel", panel.toggle);

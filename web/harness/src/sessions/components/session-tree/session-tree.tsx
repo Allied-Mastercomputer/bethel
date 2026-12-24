@@ -82,7 +82,7 @@ export function SessionTree({
             context={context}
             onNavigate={onNavigate}
             onNew={() => {
-              go(`/?new=1&book=${encodeURIComponent(group.key)}`);
+              go(`/sessions/new?workspace=${encodeURIComponent(group.key)}`);
             }}
           />
         ))}
@@ -98,7 +98,7 @@ export function SessionTree({
           context={context}
           onNavigate={onNavigate}
           onNew={() => {
-            go("/sessions?new=1");
+            go("/sessions/new");
           }}
         />
       ))}

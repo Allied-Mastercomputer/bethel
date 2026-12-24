@@ -1,7 +1,7 @@
 import type { SessionRow } from "../../wire";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";
 import { PageCrumbs } from "../../frame/page-crumbs";
 import { useHarness } from "../../harness/harness-context";
@@ -16,7 +16,6 @@ import { groupSessions } from "../model/groups";
 import {
   useDeleteSession,
   useForkSession,
-  useOpenSession,
   usePinSession,
   useRenameSession,
   useSessions,
@@ -28,7 +27,7 @@ type Asking =
   | { readonly kind: "rename"; readonly row: SessionRow }
   | { readonly kind: "fork"; readonly row: SessionRow };
 
-/** The agent sessions, the home page: search, groups by workspace, and each session's actions. */
+/** The agent sessions: search, groups by workspace, and each session's actions. */
 export function SessionsPage() {
   const { t } = useI18n();
   const message = useApiErrorMessage();
@@ -42,13 +41,11 @@ export function SessionsPage() {
   };
   const sessions = useSessions(filter);
   const bookList = useHarness().useWorkspaces();
-  const open = useOpenSession();
   const rename = useRenameSession();
   const pin = usePinSession();
   const fork = useForkSession();
   const remove = useDeleteSession();
   const [asking, setAsking] = useState<Asking | null>(null);
-  const opening = search.get("new") !== null;
 
   const setParam = (name: string, value: string, empty: string) => {
     setSearch(
@@ -67,9 +64,6 @@ export function SessionsPage() {
   const close = () => {
     setAsking(null);
   };
-  const closeNew = () => {
-    setParam("new", "", "");
-  };
   const rows = sessions.data?.pages.flatMap((page) => page.items) ?? [];
 
   return (
@@ -77,13 +71,11 @@ export function SessionsPage() {
       <PageCrumbs crumbs={[{ label: t("sessions.title") }]} />
       <PageHeader title={t("sessions.title")} description={t("sessions.description")}>
         <div className="pt-inset">
-          <Button
-            onClick={() => {
-              setParam("new", "1", "");
-            }}
-          >
-            <PlusIcon aria-hidden />
-            {t("sessions.new")}
+          <Button asChild>
+            <Link to={book === EVERY_BOOK ? "/sessions/new" : `/sessions/new?workspace=${encodeURIComponent(book)}`}>
+              <PlusIcon aria-hidden />
+              {t("sessions.new")}
+            </Link>
           </Button>
         </div>
       </PageHeader>
@@ -134,21 +126,6 @@ export function SessionsPage() {
         >
           {t("list.more")}
         </Button>
-      )}
-      {opening && (
-        <TitleDialog
-          heading={t("sessions.new.title")}
-          description={t("sessions.new.description")}
-          action={t("sessions.new.action")}
-          initial=""
-          onClose={closeNew}
-          onSubmit={(title) => {
-            closeNew();
-            void open
-              .run({ title, ...(book === EVERY_BOOK ? {} : { workspace: book }) })
-              .then((row) => row && navigate(`/sessions/${row.info.id}`));
-          }}
-        />
       )}
       {asking?.kind === "rename" && (
         <TitleDialog

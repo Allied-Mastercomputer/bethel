@@ -1,9 +1,13 @@
 /** The English messages of the session list and a session's page. */
 export const sessions = {
-  "sessions.new.description": "A session over the chosen workspace, or none.",
   "sessions.new": "New session",
-  "sessions.new.title": "New session",
-  "sessions.new.action": "Open",
+  "sessions.start.title": "What shall we work on?",
+  "sessions.start.description": "Ask a question, or ask for a change. The agent shows what it wants to do before it does it.",
+  "sessions.start.suggestions": "Try asking",
+  "sessions.start.placeholder": "Ask, or say what to do",
+  "sessions.start.send": "Send",
+  "sessions.start.sending": "Sending",
+  "sessions.start.where": "Workspace of the session",
   "sessions.search": "Search sessions",
   "sessions.book": "Workspace",
   "sessions.everyBook": "Every workspace",

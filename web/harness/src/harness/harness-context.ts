@@ -68,6 +68,19 @@ export interface SidebarStatusInfo {
   readonly onSelect?: () => void;
 }
 
+/** The empty start of a conversation in one workspace; what is left out has a neutral text. */
+export interface SessionStart {
+  readonly title?: string;
+  readonly description?: string;
+  /** The app's mascot or logo above the question. */
+  readonly mark?: ReactNode;
+  readonly placeholder?: string;
+  /** What one may ask; picking one writes it in the composer. */
+  readonly suggestions?: readonly { readonly group?: string; readonly text: string }[];
+  /** What the agent works from, in one line. */
+  readonly status?: ReactNode;
+}
+
 /** A workspace sessions work in, as the session list names it. */
 export interface Workspace {
   readonly id: string;
@@ -94,6 +107,8 @@ export interface HarnessConfig {
   readonly newProjectPath?: string;
   /** The workspaces sessions can work in, in the order the lists show them; a hook. */
   readonly useWorkspaces: () => readonly Workspace[];
+  /** How a conversation starts in a workspace (or in none); a hook. */
+  readonly useSessionStart?: (workspace: string | null) => SessionStart;
   /** The units of a workspace (or of every one) whose name holds `query`, for `@` in the composer; a hook. */
   readonly useMentions?: (workspace: string | null, query: string | null) => readonly WorkRef[];
   /** The palette's actions beyond the pages and the sessions'; hooks, called in order on every render. */

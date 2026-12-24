@@ -17,7 +17,7 @@ export function useSessionActions(): readonly PaletteAction[] {
       group,
       label: t("sessions.new"),
       binding: keybindings.newSession,
-      run: () => void navigate("/sessions?new=1"),
+      run: () => void navigate("/sessions/new"),
     },
     ...rows.map((row): PaletteAction => ({
       id: `session:${row.info.id}`,

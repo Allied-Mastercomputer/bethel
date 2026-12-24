@@ -2,10 +2,14 @@ import type { sessions as en } from "../en/sessions";
 
 /** The Vietnamese messages of the session list and a session's page. */
 export const sessions = {
-  "sessions.new.description": "Một phiên làm việc trên không gian đã chọn, hoặc không gắn với không gian nào.",
   "sessions.new": "Phiên mới",
-  "sessions.new.title": "Phiên mới",
-  "sessions.new.action": "Mở",
+  "sessions.start.title": "Mình làm gì đây?",
+  "sessions.start.description": "Đặt câu hỏi hoặc yêu cầu thay đổi. Agent cho bạn xem việc định làm trước khi làm.",
+  "sessions.start.suggestions": "Thử hỏi",
+  "sessions.start.placeholder": "Hỏi, hoặc nói việc cần làm",
+  "sessions.start.send": "Gửi",
+  "sessions.start.sending": "Đang gửi",
+  "sessions.start.where": "Không gian của phiên",
   "sessions.search": "Tìm phiên",
   "sessions.book": "Không gian làm việc",
   "sessions.everyBook": "Mọi không gian",

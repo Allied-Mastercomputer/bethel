@@ -47,6 +47,14 @@ const config: HarnessConfig = {
   useProjectSummary: () => (project) =>
     project.name === "handbook" ? { facts: ["12 pages", "4 domains"], status: "Up to date", to: "/sessions" } : { to: "/sessions" },
   newProjectPath: "/projects/new",
+  useSessionStart: () => ({
+    title: "What do you want to know?",
+    suggestions: [
+      { group: "Pages", text: "Which pages are out of date?" },
+      { group: "Questions", text: "What is still open?" },
+    ],
+    status: "12 pages · checked 2 minutes ago",
+  }),
   useSidebarStatus: () => ({ title: "Connected", detail: "Every session is up to date." }),
   useSettingsGroups: () => [useModelsGroup()],
   sessionRowMenu,
