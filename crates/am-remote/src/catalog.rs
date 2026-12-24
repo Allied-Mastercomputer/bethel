@@ -1,7 +1,10 @@
 //! The method table of an API and the documents derived from it.
 
 use crate::{
-    method::is_name, Down, Examples, Kind, MethodFixture, Reply, Request, Scripts, StreamFixture, Up, WireError,
+    doc::{Gaps, Group, Owner, Text},
+    method::{group_of, is_name, is_shared},
+    page::{self, Entry},
+    Down, Examples, Kind, MethodFixture, Reply, Request, Scripts, StreamFixture, Up, WireError,
 };
 use schemars::{generate::SchemaSettings, JsonSchema, Schema, SchemaGenerator};
 use serde_json::{json, Map, Value};
@@ -51,9 +54,11 @@ pub enum FixtureError {
 }
 
 /// Every method and stream of an API, one type each, kept in name order. A host dispatches by it, and it derives the
-/// published documents: [`Catalog::openapi`], [`Catalog::json_schemas`] and [`Catalog::fixtures`].
+/// published documents: [`Catalog::openapi`], [`Catalog::json_schemas`], [`Catalog::fixtures`] and
+/// [`Catalog::listing`]. [`Catalog::undocumented`] names what still has no text.
 #[derive(Debug, Default)]
 pub struct Catalog {
+    groups: BTreeMap<&'static str, &'static Group>,
     methods: BTreeMap<&'static str, MethodEntry>,
     streams: BTreeMap<&'static str, StreamEntry>,
 }
@@ -62,6 +67,7 @@ pub struct Catalog {
 #[derive(Debug, Clone, Copy)]
 struct MethodEntry {
     info: MethodInfo,
+    doc: fn() -> Entry,
     types: fn(&mut SchemaGenerator) -> [Schema; 2],
     envelope: fn(&mut SchemaGenerator) -> [Schema; 2],
     fixture: fn() -> serde_json::Result<Value>,
@@ -72,6 +78,7 @@ struct MethodEntry {
 #[derive(Debug, Clone, Copy)]
 struct StreamEntry {
     info: StreamInfo,
+    doc: fn() -> Entry,
     types: fn(&mut SchemaGenerator) -> [Schema; 3],
     fixture: fn() -> serde_json::Result<Value>,
     reread: fn(Value) -> serde_json::Result<Value>,
@@ -84,18 +91,28 @@ impl Catalog {
         Catalog::default()
     }
 
-    /// The catalog with method `M`. A name that is not `<namespace>/<method>` fails the build.
+    /// The catalog with method `M`. A name that is not `<group>/<method>`, or `harness/<group>/<method>`, fails the
+    /// build.
     ///
     /// # Panics
-    /// The catalog already has a method or stream of that name.
+    /// The catalog already has a method or stream of that name, the group of another method disagrees with `M`'s,
+    /// or a `harness/` name does not belong to a shared group (or the reverse).
     #[must_use]
     pub fn method<M: Examples>(mut self) -> Catalog {
-        const { assert!(is_name(M::NAME), "a method name is <namespace>/<method>, each part lower kebab case") };
-        self.claim(M::NAME);
+        const { assert!(is_name(M::NAME), "a method name is <group>/<method>, or harness/<group>/<method>") };
+        self.claim(M::NAME, M::GROUP);
         self.methods.insert(
             M::NAME,
             MethodEntry {
                 info: MethodInfo { name: M::NAME, kind: M::KIND },
+                doc: || Entry {
+                    name: M::NAME,
+                    kind: Some(M::KIND),
+                    group: M::GROUP,
+                    text: Text::of::<M>(),
+                    errors: M::ERRORS,
+                    replaced_by: M::REPLACED_BY,
+                },
                 types: |g| [g.subschema_for::<M::Params>(), g.subschema_for::<M::Result>()],
                 envelope: |g| [g.subschema_for::<Request<M::Params>>(), g.subschema_for::<Reply<M::Result>>()],
                 fixture: || serde_json::to_value(MethodFixture { method: M::NAME.to_owned(), examples: M::examples() }),
@@ -107,18 +124,26 @@ impl Catalog {
         self
     }
 
-    /// The catalog with stream `S`. A name that is not `<namespace>/<method>` fails the build.
+    /// The catalog with stream `S`, named as a method is.
     ///
     /// # Panics
-    /// The catalog already has a method or stream of that name.
+    /// As [`Catalog::method`].
     #[must_use]
     pub fn stream<S: Scripts>(mut self) -> Catalog {
-        const { assert!(is_name(S::NAME), "a stream name is <namespace>/<method>, each part lower kebab case") };
-        self.claim(S::NAME);
+        const { assert!(is_name(S::NAME), "a stream name is <group>/<method>, or harness/<group>/<method>") };
+        self.claim(S::NAME, S::GROUP);
         self.streams.insert(
             S::NAME,
             StreamEntry {
                 info: StreamInfo { name: S::NAME },
+                doc: || Entry {
+                    name: S::NAME,
+                    kind: None,
+                    group: S::GROUP,
+                    text: Text::of::<S>(),
+                    errors: S::ERRORS,
+                    replaced_by: S::REPLACED_BY,
+                },
                 types: |g| {
                     [g.subschema_for::<S::Params>(), g.subschema_for::<S::Item>(), g.subschema_for::<S::Uplink>()]
                 },
@@ -131,8 +156,67 @@ impl Catalog {
         self
     }
 
-    fn claim(&self, name: &str) {
+    fn claim(&mut self, name: &'static str, group: &'static Group) {
         assert!(!self.methods.contains_key(name) && !self.streams.contains_key(name), "{name} is in the catalog twice");
+        assert!(
+            is_shared(name) == (group.owner == Owner::Shared),
+            "{name}: the names of a shared group, and only they, start with harness/"
+        );
+        let known = self.groups.entry(group_of(name)).or_insert(group);
+        assert!(*known == group, "{name}: its group is described in two ways");
+    }
+
+    /// What the documents say of every method and stream, in name order.
+    fn entries(&self) -> Vec<Entry> {
+        let methods = self.methods.values().map(|entry| (entry.doc)());
+        let mut all: Vec<Entry> = methods.chain(self.streams.values().map(|entry| (entry.doc)())).collect();
+        all.sort_by_key(|entry| entry.name);
+        all
+    }
+
+    /// The groups in the order they are read: the shared ones first, each owner's by name.
+    fn sorted_groups(&self) -> Vec<(&'static str, &'static Group)> {
+        let mut groups: Vec<_> = self.groups.iter().map(|(name, group)| (*name, *group)).collect();
+        groups.sort_by_key(|(name, group)| (group.owner != Owner::Shared, group.owner.title(), *name));
+        groups
+    }
+
+    /// The page that lists every method and stream by group, the shared ones first, as Markdown.
+    #[must_use]
+    pub fn listing(&self, title: &str) -> String {
+        let entries = self.entries();
+        let groups: Vec<_> = self
+            .sorted_groups()
+            .into_iter()
+            .map(|(name, group)| (name, group, entries.iter().filter(|e| group_of(e.name) == name).collect()))
+            .collect();
+        page::listing(title, &groups)
+    }
+
+    /// What a reader of the documents would find no text for: a method or stream, a type, a field, or a case of an
+    /// enum. A field may lean on the text of its type when no other field beside it has that type. A method that is
+    /// to be replaced needs only its own text.
+    #[must_use]
+    pub fn undocumented(&self) -> Vec<String> {
+        let schemas = self.json_schemas();
+        let mut found: Vec<String> =
+            self.entries().iter().filter(|e| e.text.summary.is_empty()).map(|e| e.name.to_owned()).collect();
+        let mut look = |document: &Value, list: &str, parts: &[&str], stays: &dyn Fn(&str) -> bool| {
+            let mut gaps = Gaps::new(document);
+            for (name, schema) in document[list].as_object().into_iter().flatten().filter(|(name, _)| stays(name)) {
+                for part in parts {
+                    gaps.walk(&format!("{name} {part}"), &schema[part]);
+                }
+            }
+            found.extend(gaps.found);
+        };
+        let method_stays = |name: &str| self.methods.get(name).is_some_and(|m| (m.doc)().replaced_by.is_none());
+        let stream_stays = |name: &str| self.streams.get(name).is_some_and(|s| (s.doc)().replaced_by.is_none());
+        look(&schemas.methods, "methods", &["params", "result"], &method_stays);
+        look(&schemas.streams, "streams", &["params", "item", "uplink"], &stream_stays);
+        found.sort();
+        found.dedup();
+        found
     }
 
     /// The unary methods, in name order.
@@ -145,9 +229,11 @@ impl Catalog {
         self.streams.values().map(|entry| entry.info)
     }
 
-    /// The `OpenAPI` 3.1 document of the unary methods: `POST <server>/<namespace>/<method>` with a [`Request`] body
-    /// and a [`Reply`] answer, tagged by namespace; `x-kind` and `x-risk` carry each method's [`Kind`]. The
-    /// streams are not in it; [`Catalog::json_schemas`] describes them.
+    /// The `OpenAPI` 3.1 document of the unary methods: `POST <server>/<name>` with a [`Request`] body and a [`Reply`]
+    /// answer, each with its text, errors and examples, tagged by group. `x-kind` and `x-risk` carry the method's
+    /// [`Kind`], `x-owner` whose it is and `x-code` where its code is; `x-tagGroups` puts the shared groups apart
+    /// from the harness's own. The streams are named in the text of their group; [`Catalog::json_schemas`] describes
+    /// them.
     #[must_use]
     pub fn openapi(&self, info: &ApiInfo<'_>) -> Value {
         let mut generator =
@@ -157,16 +243,43 @@ impl Catalog {
             .values()
             .map(|entry| {
                 let [request, reply] = (entry.envelope)(&mut generator);
-                (format!("/{}", entry.info.name), json!({ "post": operation(entry.info, request, reply) }))
+                let examples = (entry.fixture)().unwrap_or_default();
+                let doc = (entry.doc)();
+                (format!("/{}", entry.info.name), json!({ "post": operation(&doc, request, reply, &examples) }))
             })
             .collect();
         json!({
             "openapi": "3.1.0",
             "info": { "title": info.title, "version": info.version },
             "servers": [{ "url": info.server }],
+            "tags": self.tags(),
+            "x-tagGroups": self.tag_groups(),
             "paths": paths,
             "components": { "schemas": generator.take_definitions(true) },
         })
+    }
+
+    /// Each group as a tag, with its text.
+    fn tags(&self) -> Vec<Value> {
+        let entries = self.entries();
+        let tag = |(name, group): (&'static str, &'static Group)| {
+            let streams: Vec<&Entry> =
+                entries.iter().filter(|e| e.kind.is_none() && group_of(e.name) == name).collect();
+            json!({ "name": name, "x-displayName": group.title, "description": page::group(group, &streams) })
+        };
+        self.sorted_groups().into_iter().map(tag).collect()
+    }
+
+    /// The groups by owner, the shared ones first.
+    fn tag_groups(&self) -> Vec<Value> {
+        let mut out: Vec<(&str, Vec<&str>)> = Vec::new();
+        for (name, group) in self.sorted_groups() {
+            match out.last_mut() {
+                Some((owner, tags)) if *owner == group.owner.title() => tags.push(name),
+                _ => out.push((group.owner.title(), vec![name])),
+            }
+        }
+        out.into_iter().map(|(owner, tags)| json!({ "name": owner, "tags": tags })).collect()
     }
 
     /// The JSON Schema documents of the methods and of the streams.
@@ -231,21 +344,46 @@ impl Catalog {
     }
 }
 
-/// The `OpenAPI` operation of one method.
-fn operation(info: MethodInfo, request: Schema, reply: Schema) -> Value {
-    let namespace = info.name.split_once('/').map_or(info.name, |(namespace, _)| namespace);
-    let mut operation = kind_fields(info.kind, "x-kind", "x-risk");
-    operation.insert("operationId".to_owned(), json!(info.name));
-    operation.insert("tags".to_owned(), json!([namespace]));
+/// The `OpenAPI` operation of one method; `fixture` holds its examples.
+fn operation(doc: &Entry, request: Schema, reply: Schema, fixture: &Value) -> Value {
+    let mut operation = doc.kind.map_or_default(|kind| kind_fields(kind, "x-kind", "x-risk"));
+    operation.insert("operationId".to_owned(), json!(doc.name));
+    operation.insert("tags".to_owned(), json!([group_of(doc.name)]));
+    operation.insert("summary".to_owned(), json!(doc.text.summary));
+    operation.insert("description".to_owned(), json!(page::method(doc)));
+    if doc.replaced_by.is_some() {
+        operation.insert("deprecated".to_owned(), json!(true));
+    }
+    operation.insert("x-owner".to_owned(), json!(doc.group.owner.title()));
+    let place = |place: crate::Place| json!({ "repo": place.repo, "package": place.package });
+    operation.insert(
+        "x-code".to_owned(),
+        json!({
+            "contract": place(doc.group.contract),
+            "handlers": place(doc.group.handlers),
+            "logic": place(doc.group.logic),
+        }),
+    );
+    let codes: Vec<&str> = doc.errors.iter().map(|error| error.code.as_str()).collect();
+    operation.insert("x-errors".to_owned(), json!(codes));
+    let examples = |body: &dyn Fn(&Value) -> Value| -> Map<String, Value> {
+        let all = fixture["examples"].as_array().into_iter().flatten();
+        all.filter_map(|e| Some((e["name"].as_str()?.to_owned(), json!({ "value": body(e) })))).collect()
+    };
+    let requests = examples(&|e| json!({ "rpc_id": "1", "args": e["args"] }));
+    let replies = examples(&|e| json!({ "rpc_id": "1", "result": e["result"] }));
     operation.insert(
         "requestBody".to_owned(),
-        json!({ "required": true, "content": { "application/json": { "schema": request.to_value() } } }),
+        json!({
+            "required": true,
+            "content": { "application/json": { "schema": request.to_value(), "examples": requests } },
+        }),
     );
     operation.insert(
         "responses".to_owned(),
         json!({ "200": {
             "description": "The reply: the result or a wire error.",
-            "content": { "application/json": { "schema": reply.to_value() } },
+            "content": { "application/json": { "schema": reply.to_value(), "examples": replies } },
         } }),
     );
     Value::Object(operation)

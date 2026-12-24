@@ -6,8 +6,8 @@
 mod api;
 
 use am_remote::ts::{BindingError, Bindings, Register};
-use am_remote::{Example, Examples, Kind, Method};
-use api::{GetNote, ListNotes, SaveNote, Ticks};
+use am_remote::{ErrorDoc, Example, Examples, Group, Kind, Method};
+use api::{GetNote, ListNotes, SaveNote, Ticks, NOTES};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -26,16 +26,18 @@ fn every_type_gets_a_file_and_the_table_names_them() {
     {
         assert!(files.contains_key(Path::new(name)), "{name}");
     }
-    assert!(files[Path::new("Note.ts")].contains("export type Note = { id: number, text: string, };"));
+    let note = &files[Path::new("Note.ts")];
+    assert!(note.contains("id: number,") && note.contains("What it says."), "{note}");
 
     let methods = &files[Path::new("methods.ts")];
     for line in [
         r#"import type { Page } from "./Page.ts";"#,
+        "  /** Lists the notes, newest first. */",
         r#"  "note/list": { params: null; result: Page<Note> };"#,
         r#"  "note/get": { kind: "query" },"#,
         r#"  "note/save": { kind: "command", risk: "plain" },"#,
         "} as const satisfies { readonly [M in keyof Methods]: Kind };",
-        r#"  "clock/ticks": { params: null; item: Tick; uplink: never };"#,
+        r#"  "harness/clock/ticks": { params: null; item: Tick; uplink: never };"#,
     ] {
         assert!(methods.lines().any(|candidate| candidate == line), "{line}\n{methods}");
     }
@@ -60,11 +62,15 @@ mod other {
 #[derive(Serialize, Deserialize, JsonSchema, ts_rs::TS)]
 struct OtherRef;
 
+/// Reads another note.
+#[derive(JsonSchema)]
 struct GetOther;
 
 impl Method for GetOther {
     const NAME: &'static str = "other/get";
     const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
     type Params = OtherRef;
     type Result = other::Note;
 }

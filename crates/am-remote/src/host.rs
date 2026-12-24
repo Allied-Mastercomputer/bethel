@@ -5,7 +5,7 @@
 //! A command whose arguments carry a `request_id` is answered once: a call that repeats the same method and id gets
 //! the first reply again, so a client may resend after a lost reply without the command running twice.
 
-use crate::{Catalog, ErrorCode, Kind, Method, Stream, WireError};
+use crate::{doc, Catalog, ErrorCode, ErrorDoc, Kind, Method, Stream, WireError};
 use serde::{de::DeserializeOwned, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
@@ -118,7 +118,13 @@ type StreamFn = dyn Fn(Value, Receiver<Value>) -> Result<Feed<Value>, WireError>
 
 struct MethodEntry {
     kind: Kind,
+    errors: &'static [ErrorDoc],
     run: Arc<MethodFn>,
+}
+
+struct StreamEntry {
+    errors: &'static [ErrorDoc],
+    run: Arc<StreamFn>,
 }
 
 /// The handlers of an API, by method and stream name, for the names of one [`Catalog`]. A name the catalog lists
@@ -127,8 +133,9 @@ struct MethodEntry {
 pub struct Router {
     listed: BTreeSet<&'static str>,
     methods: BTreeMap<&'static str, MethodEntry>,
-    streams: BTreeMap<&'static str, Arc<StreamFn>>,
+    streams: BTreeMap<&'static str, StreamEntry>,
     replies: Mutex<Replies>,
+    strict: bool,
 }
 
 impl std::fmt::Debug for Router {
@@ -145,7 +152,28 @@ impl Router {
     #[must_use]
     pub fn new(catalog: &Catalog) -> Router {
         let listed = catalog.methods().map(|m| m.name).chain(catalog.streams().map(|s| s.name)).collect();
-        Router { listed, methods: BTreeMap::new(), streams: BTreeMap::new(), replies: Mutex::new(Replies::default()) }
+        Router {
+            listed,
+            methods: BTreeMap::new(),
+            streams: BTreeMap::new(),
+            replies: Mutex::new(Replies::default()),
+            strict: false,
+        }
+    }
+
+    /// The same router for a test: an error a handler answers with that its method does not list
+    /// ([`Method::ERRORS`]) is a panic, so the documented errors stay the ones a client meets.
+    #[must_use]
+    pub fn strict(mut self) -> Router {
+        self.strict = true;
+        self
+    }
+
+    fn told<T>(&self, name: &str, errors: &[ErrorDoc], reply: Result<T, WireError>) -> Result<T, WireError> {
+        if let (true, Err(error)) = (self.strict, &reply) {
+            assert!(doc::lists(errors, error), "{name} answered {}, which it does not list: {error}", error.code);
+        }
+        reply
     }
 
     /// The router with `handler` serving method `M`.
@@ -162,7 +190,7 @@ impl Router {
             let params = serde_json::from_value::<M::Params>(args).map_err(|e| invalid(M::NAME, &e))?;
             encode(handler(params)?)
         };
-        self.methods.insert(M::NAME, MethodEntry { kind: M::KIND, run: Arc::new(run) });
+        self.methods.insert(M::NAME, MethodEntry { kind: M::KIND, errors: M::ERRORS, run: Arc::new(run) });
         self
     }
 
@@ -186,7 +214,7 @@ impl Router {
             let typed = handler(params, Uplinks { rx: uplink, _item: std::marker::PhantomData })?;
             Ok(relay(typed))
         };
-        self.streams.insert(S::NAME, Arc::new(run));
+        self.streams.insert(S::NAME, StreamEntry { errors: S::ERRORS, run: Arc::new(run) });
         self
     }
 
@@ -206,7 +234,7 @@ impl Router {
                 return reply;
             }
         }
-        let reply = (entry.run)(args);
+        let reply = self.told(name, entry.errors, (entry.run)(args));
         if let Some(key) = key {
             self.lock().keep(key, reply.clone());
         }
@@ -215,11 +243,11 @@ impl Router {
 
     /// Opens stream `name` with `params`.
     pub fn open(&self, name: &str, params: Value) -> Result<Opened, WireError> {
-        let Some(run) = self.streams.get(name) else {
+        let Some(entry) = self.streams.get(name) else {
             return Err(self.missing(name));
         };
         let (uplink, rx) = mpsc::channel();
-        let items = run(params, rx)?;
+        let items = self.told(name, entry.errors, (entry.run)(params, rx))?;
         Ok(Opened { items, uplink })
     }
 

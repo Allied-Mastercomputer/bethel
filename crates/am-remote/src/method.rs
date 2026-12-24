@@ -1,5 +1,6 @@
 //! One type per method and per stream: its name, what it does and the types it carries.
 
+use crate::doc::{ErrorDoc, Group, SHARED};
 use schemars::{JsonSchema, Schema, SchemaGenerator};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use std::borrow::Cow;
@@ -66,20 +67,33 @@ impl Kind {
     }
 }
 
-/// A unary method: one request, one reply.
-pub trait Method: 'static {
-    /// `<namespace>/<method>`, each part lower kebab case.
+/// A unary method: one request, one reply. The doc comment of the type that stands for it is its text in the
+/// published documents: the first sentence says what it does.
+pub trait Method: JsonSchema + 'static {
+    /// `<group>/<method>`, or `harness/<group>/<method>` for a shared group; each part lower kebab case.
     const NAME: &'static str;
     const KIND: Kind;
+    /// The group its name starts with.
+    const GROUP: &'static Group;
+    /// The errors it answers with, beside the wire's own.
+    const ERRORS: &'static [ErrorDoc];
+    /// The shared group that will take its place, when one will.
+    const REPLACED_BY: Option<&'static str> = None;
     type Params: Wire;
     type Result: Wire;
 }
 
 /// A stream method: opened with its params on the multiplexer, it yields items in order and reads the client's
-/// uplink items while it is open.
-pub trait Stream: 'static {
-    /// `<namespace>/<method>`, each part lower kebab case.
+/// uplink items while it is open. Its text is the doc comment of the type that stands for it, as a method's is.
+pub trait Stream: JsonSchema + 'static {
+    /// `<group>/<method>`, or `harness/<group>/<method>` for a shared group; each part lower kebab case.
     const NAME: &'static str;
+    /// The group its name starts with.
+    const GROUP: &'static Group;
+    /// The errors it refuses to open with, beside the wire's own.
+    const ERRORS: &'static [ErrorDoc];
+    /// The shared group that will take its place, when one will.
+    const REPLACED_BY: Option<&'static str> = None;
     type Params: Wire;
     type Item: Wire;
     /// What the client may send while the stream is open; [`NoUplink`] when nothing.
@@ -118,8 +132,8 @@ impl ts_rs::TS for NoUplink {
     }
 }
 
-/// Whether `name` is `<namespace>/<method>`: two lower kebab-case parts, each starting with a letter, joined by
-/// one slash.
+/// Whether `name` is `<group>/<method>`, or `harness/<group>/<method>`: lower kebab-case parts, each starting with a
+/// letter, joined by slashes. A shared name has three parts and any other name two.
 pub(crate) const fn is_name(name: &str) -> bool {
     let bytes = name.as_bytes();
     let mut slashes = 0;
@@ -137,7 +151,25 @@ pub(crate) const fn is_name(name: &str) -> bool {
         }
         i += 1;
     }
-    slashes == 1 && !part_start
+    !part_start && slashes == if is_shared(name) { 2 } else { 1 }
+}
+
+/// Whether `name` starts with the part that marks a shared method.
+pub(crate) const fn is_shared(name: &str) -> bool {
+    let (name, mark) = (name.as_bytes(), SHARED.as_bytes());
+    let mut i = 0;
+    while i < mark.len() {
+        if i >= name.len() || name[i] != mark[i] {
+            return false;
+        }
+        i += 1;
+    }
+    i < name.len() && name[i] == b'/'
+}
+
+/// The group part of a name: all but its last part.
+pub(crate) fn group_of(name: &str) -> &str {
+    name.rsplit_once('/').map_or(name, |(group, _)| group)
 }
 
 #[cfg(test)]
@@ -145,11 +177,23 @@ mod tests {
     use super::is_name;
 
     #[test]
-    fn names_are_two_kebab_parts() {
-        for good in ["note/get", "note-book/save-all", "a1/b2"] {
+    fn a_name_has_two_parts_and_a_shared_one_three() {
+        for good in ["note/get", "note-book/save-all", "a1/b2", "harness/note/get", "harnesses/get"] {
             assert!(is_name(good), "{good}");
         }
-        for bad in ["note", "note/", "/get", "note/get/all", "Note/get", "note/1get", "note//get", "note_x/get", ""] {
+        for bad in [
+            "note",
+            "note/",
+            "/get",
+            "note/get/all",
+            "Note/get",
+            "note/1get",
+            "note//get",
+            "note_x/get",
+            "",
+            "harness/get",
+            "harness/note/get/all",
+        ] {
             assert!(!is_name(bad), "{bad}");
         }
     }

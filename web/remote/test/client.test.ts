@@ -35,10 +35,10 @@ test("call posts to the method's path and returns its result", async () => {
   assert.deepEqual(await client.call("note/list", null), { items: notes, next: null });
 });
 
-test("namespaces call their methods, and a wire error is an ApiError with its code and details", async () => {
+test("groups call their methods, the shared ones under harness, and a wire error is an ApiError with its code and details", async () => {
   const client = createClient<Methods>(METHODS, { baseUrl: "/api/", fetch: noteHost });
   assert.deepEqual(await client.note.save({ request_id: "r-1", id: 2, text: "second" }), { id: 2, text: "second" });
-  assert.equal((await client.system.hello({})).version, "1.0.0");
+  assert.equal((await client.harness.system.hello({})).version, "1.0.0");
   await assert.rejects(client.note.get({ id: 99 }), (error: unknown) => {
     assert.ok(error instanceof ApiError);
     const typed = error as ApiError<NoteErrorCode>;
@@ -53,12 +53,12 @@ test("a failed transport is an ApiError of its own code", async () => {
     baseUrl: "/api",
     fetch: () => Promise.reject(new TypeError("offline")),
   });
-  await assert.rejects(unreachable.system.hello({}), (error: ApiError) => error.is(TRANSPORT_FAILED));
+  await assert.rejects(unreachable.harness.system.hello({}), (error: ApiError) => error.is(TRANSPORT_FAILED));
   const broken = createClient<Methods>(METHODS, { baseUrl: "/api", fetch: async () => new Response("", { status: 502 }) });
-  await assert.rejects(broken.system.hello({}), (error: ApiError) => error.code === TRANSPORT_FAILED);
+  await assert.rejects(broken.harness.system.hello({}), (error: ApiError) => error.code === TRANSPORT_FAILED);
   const confused = createClient<Methods>(METHODS, {
     baseUrl: "/api",
     fetch: async () => new Response(JSON.stringify({ rpc_id: "other", result: { ok: {} } })),
   });
-  await assert.rejects(confused.system.hello({}), (error: ApiError) => error.code === TRANSPORT_FAILED);
+  await assert.rejects(confused.harness.system.hello({}), (error: ApiError) => error.code === TRANSPORT_FAILED);
 });

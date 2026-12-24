@@ -3,8 +3,8 @@
 //! files are returned, not written, so a test can compare them with the ones checked in.
 
 use crate::{
-    Catalog, Down, Ending, Examples, Kind, MethodFixture, Outcome, Reply, Request, Risk, Scripts, StreamFixture, Up,
-    WireError,
+    Catalog, Down, Ending, Examples, Kind, MethodFixture, Outcome, Reply, Request, Risk, Scripts, StreamFixture, Text,
+    Up, WireError,
 };
 use std::{
     any::TypeId,
@@ -80,12 +80,14 @@ pub struct Bindings {
 #[derive(Debug, Clone, Copy)]
 struct MethodTypes {
     kind: Kind,
+    text: fn() -> Text,
     types: fn(&mut Files<'_>) -> [TsType; 2],
 }
 
 /// What `methods.ts` needs of one stream.
 #[derive(Debug, Clone, Copy)]
 struct StreamTypes {
+    text: fn() -> Text,
     types: fn(&mut Files<'_>) -> [TsType; 3],
 }
 
@@ -96,7 +98,11 @@ impl Register for Bindings {
         M::Params: TS,
         M::Result: TS,
     {
-        let types = MethodTypes { kind: M::KIND, types: |files| [files.add::<M::Params>(), files.add::<M::Result>()] };
+        let types = MethodTypes {
+            kind: M::KIND,
+            text: Text::of::<M>,
+            types: |files| [files.add::<M::Params>(), files.add::<M::Result>()],
+        };
         self.methods.insert(M::NAME, types);
         self
     }
@@ -108,8 +114,10 @@ impl Register for Bindings {
         S::Item: TS,
         S::Uplink: TS,
     {
-        let types =
-            StreamTypes { types: |files| [files.add::<S::Params>(), files.add::<S::Item>(), files.add::<S::Uplink>()] };
+        let types = StreamTypes {
+            text: Text::of::<S>,
+            types: |files| [files.add::<S::Params>(), files.add::<S::Item>(), files.add::<S::Uplink>()],
+        };
         self.streams.insert(S::NAME, types);
         self
     }
@@ -145,7 +153,7 @@ impl Bindings {
             .iter()
             .map(|(name, method)| {
                 let [params, result] = (method.types)(&mut files);
-                MethodLine { name, kind: method.kind, params, result }
+                MethodLine { name, summary: (method.text)().summary, kind: method.kind, params, result }
             })
             .collect();
         let streams: Vec<_> = self
@@ -153,7 +161,7 @@ impl Bindings {
             .iter()
             .map(|(name, stream)| {
                 let [params, item, uplink] = (stream.types)(&mut files);
-                StreamLine { name, params, item, uplink }
+                StreamLine { name, summary: (stream.text)().summary, params, item, uplink }
             })
             .collect();
 
@@ -168,6 +176,7 @@ impl Bindings {
 /// A unary method as `methods.ts` lists it.
 struct MethodLine {
     name: &'static str,
+    summary: String,
     kind: Kind,
     params: TsType,
     result: TsType,
@@ -176,6 +185,7 @@ struct MethodLine {
 /// A stream as `methods.ts` lists it.
 struct StreamLine {
     name: &'static str,
+    summary: String,
     params: TsType,
     item: TsType,
     uplink: TsType,
@@ -198,7 +208,8 @@ fn methods_ts(cfg: &Config, kind: &TsType, methods: &[MethodLine], streams: &[St
     let mut out = String::from(NOTE);
     imports.render(cfg, &mut out);
     out.push_str("\n/** The unary methods by name: their params and result. */\nexport type Methods = {\n");
-    for MethodLine { name, params, result, .. } in methods {
+    for MethodLine { name, summary, params, result, .. } in methods {
+        comment(&mut out, summary);
         push(&mut out, format_args!("  \"{name}\": {{ params: {}; result: {} }};\n", params.name, result.name));
     }
     out.push_str("};\n\n/** What each unary method does: a query, or a command with its risk. */\n");
@@ -213,7 +224,8 @@ fn methods_ts(cfg: &Config, kind: &TsType, methods: &[MethodLine], streams: &[St
     out.push_str("} as const satisfies { readonly [M in keyof Methods]: Kind };\n\n");
     out.push_str("/** The streams by name: their params, their items and what the client may send. */\n");
     out.push_str("export type Streams = {\n");
-    for StreamLine { name, params, item, uplink } in streams {
+    for StreamLine { name, summary, params, item, uplink } in streams {
+        comment(&mut out, summary);
         push(
             &mut out,
             format_args!(
@@ -234,6 +246,13 @@ fn index_ts<'a>(cfg: &Config, types: impl Iterator<Item = &'a PathBuf>) -> Strin
     }
     push(&mut out, format_args!("export * from \"{}\";\n", import_path(cfg, Path::new("methods.ts"))));
     out
+}
+
+/// A line that says what the entry below it does.
+fn comment(out: &mut String, summary: &str) {
+    if !summary.is_empty() {
+        push(out, format_args!("  /** {}. */\n", summary.replace("*/", "* /")));
+    }
 }
 
 /// Appends formatted text to `out`.

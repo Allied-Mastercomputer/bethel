@@ -4,8 +4,9 @@
 
 mod api;
 
-use am_remote::{ApiInfo, Catalog, FixtureError, Kind, Risk};
-use api::{GetNote, ListNotes, SaveNote, Ticks};
+use am_remote::{ApiInfo, Catalog, ErrorDoc, Example, Examples, FixtureError, Group, Kind, Method, Risk, SHARED};
+use api::{GetNote, ListNotes, Note, NoteRef, SaveNote, Ticks, CLOCK, NOTES};
+use schemars::JsonSchema;
 use serde_json::{json, Value};
 
 fn catalog() -> Catalog {
@@ -38,7 +39,7 @@ fn methods_and_streams_come_in_name_order() {
         methods,
         [("note/get", Kind::Query), ("note/list", Kind::Query), ("note/save", Kind::Command { risk: Risk::Plain })]
     );
-    assert_eq!(catalog.streams().map(|info| info.name).collect::<Vec<_>>(), ["clock/ticks"]);
+    assert_eq!(catalog.streams().map(|info| info.name).collect::<Vec<_>>(), ["harness/clock/ticks"]);
 }
 
 #[test]
@@ -76,7 +77,7 @@ fn json_schemas_name_the_tags_of_an_enum() {
     assert_eq!(schemas.methods["$schema"], "https://json-schema.org/draft/2020-12/schema");
     assert_eq!(schemas.methods["methods"]["note/save"]["risk"], "plain");
     assert_eq!(schemas.methods["methods"]["note/get"]["params"]["$ref"], "#/$defs/NoteRef");
-    assert_eq!(schemas.streams["streams"]["clock/ticks"]["uplink"], json!(false));
+    assert_eq!(schemas.streams["streams"]["harness/clock/ticks"]["uplink"], json!(false));
 
     let tick = &schemas.streams["$defs"]["Tick"];
     let tags: Vec<_> =
@@ -91,10 +92,13 @@ fn json_schemas_name_the_tags_of_an_enum() {
 fn fixtures_read_back_into_their_types() {
     let catalog = catalog();
     let fixtures = catalog.fixtures().unwrap();
-    assert_eq!(fixtures.keys().copied().collect::<Vec<_>>(), ["clock/ticks", "note/get", "note/list", "note/save"]);
+    assert_eq!(
+        fixtures.keys().copied().collect::<Vec<_>>(),
+        ["harness/clock/ticks", "note/get", "note/list", "note/save"]
+    );
     assert_eq!(fixtures["note/get"]["examples"][1]["result"]["error"]["code"], "note/not-found");
     assert_eq!(
-        fixtures["clock/ticks"]["scripts"][0]["items"][1],
+        fixtures["harness/clock/ticks"]["scripts"][0]["items"][1],
         json!({"seq": 2, "value": {"type": "beat", "at": 10}})
     );
     for (name, fixture) in &fixtures {
@@ -105,4 +109,148 @@ fn fixtures_read_back_into_their_types() {
     broken["examples"][0]["args"]["id"] = json!("one");
     assert!(matches!(catalog.reread("note/get", broken), Err(FixtureError::Invalid { .. })));
     assert!(matches!(catalog.reread("note/drop", json!({})), Err(FixtureError::Unknown(_))));
+}
+#[test]
+fn openapi_tells_what_each_method_does_and_whose_it_is() {
+    let doc = catalog().openapi(&ApiInfo { title: "Notes", version: "1.0.0", server: "/api" });
+    let get = &doc["paths"]["/note/get"]["post"];
+    assert_eq!(get["summary"], "Reads one note");
+    let text = get["description"].as_str().unwrap();
+    for part in [
+        "Reads one note. An answer never changes it.",
+        "**Notes**, query.",
+        "| `note/not-found` | no note has the number |",
+        "| `request/invalid` |",
+        "| handlers | `notes / notes-api` |",
+    ] {
+        assert!(text.contains(part), "{part} is not in:\n{text}");
+    }
+    assert_eq!(get["x-owner"], "Notes");
+    assert_eq!(get["x-errors"], json!(["note/not-found"]));
+    assert_eq!(get["x-code"]["logic"], json!({ "repo": "notes", "package": "notes-core" }));
+    let content = &get["requestBody"]["content"]["application/json"];
+    assert_eq!(content["examples"]["found"]["value"]["args"], json!({ "id": 1 }));
+    let reply = &get["responses"]["200"]["content"]["application/json"]["examples"]["missing"]["value"];
+    assert_eq!(reply["result"]["error"]["code"], "note/not-found");
+}
+
+#[test]
+fn the_shared_groups_come_first_and_name_their_streams() {
+    let doc = catalog().openapi(&ApiInfo { title: "Notes", version: "1.0.0", server: "/api" });
+    assert_eq!(
+        doc["x-tagGroups"],
+        json!([{ "name": "Shared", "tags": ["harness/clock"] }, { "name": "Notes", "tags": ["note"] }])
+    );
+    let clock = doc["tags"][0]["description"].as_str().unwrap();
+    assert!(clock.contains("- `harness/clock/ticks`: Tells each beat of the clock."), "{clock}");
+
+    let page = catalog().listing("Notes API");
+    let (shared, own) = (page.find("## Shared").unwrap(), page.find("## Notes").unwrap());
+    assert!(shared < own, "{page}");
+    assert!(page.contains("| `note/save` | command | Writes a note |"), "{page}");
+    assert!(page.contains("| `harness/clock/ticks` | stream | Tells each beat of the clock |"), "{page}");
+}
+
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, JsonSchema)]
+struct Bare {
+    told: Told,
+    left: Told,
+    right: Told,
+    silent: u32,
+    mood: Mood,
+}
+
+/// A type with a text.
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, JsonSchema)]
+struct Told(u32);
+
+/// A mood.
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, JsonSchema)]
+enum Mood {
+    Calm,
+    Cross,
+}
+
+#[derive(JsonSchema)]
+struct Silent;
+
+impl Method for Silent {
+    const NAME: &'static str = "note/silent";
+    const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
+    type Params = ();
+    type Result = Bare;
+}
+
+impl Examples for Silent {
+    fn examples() -> Vec<Example<(), Bare>> {
+        Vec::new()
+    }
+}
+
+#[test]
+fn what_has_no_text_is_named() {
+    assert_eq!(catalog().undocumented(), Vec::<String>::new());
+    let gaps = catalog().method::<Silent>().undocumented();
+    assert_eq!(
+        gaps,
+        ["Bare", "Bare.left", "Bare.right", "Bare.silent", "Bare.told", "Mood (its values)", "note/silent"]
+    );
+}
+
+/// Replaces a silent method.
+#[derive(JsonSchema)]
+struct Leaving;
+
+impl Method for Leaving {
+    const NAME: &'static str = "note/leaving";
+    const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
+    const REPLACED_BY: Option<&'static str> = Some("harness/note");
+    type Params = ();
+    type Result = Bare;
+}
+
+impl Examples for Leaving {
+    fn examples() -> Vec<Example<(), Bare>> {
+        Vec::new()
+    }
+}
+
+#[test]
+fn a_method_to_be_replaced_says_so_and_needs_no_more_text() {
+    let catalog = catalog().method::<Leaving>();
+    assert_eq!(catalog.undocumented(), Vec::<String>::new());
+    let doc = catalog.openapi(&ApiInfo { title: "Notes", version: "1.0.0", server: "/api" });
+    let leaving = &doc["paths"]["/note/leaving"]["post"];
+    assert_eq!(leaving["deprecated"], true);
+    assert!(leaving["description"].as_str().unwrap().contains("by the shared group `harness/note`"));
+}
+
+/// Claims a shared name for the harness's own group.
+#[derive(JsonSchema)]
+struct Posing;
+
+impl Method for Posing {
+    const NAME: &'static str = "harness/note/get";
+    const KIND: Kind = Kind::Query;
+    const GROUP: &'static Group = &NOTES;
+    const ERRORS: &'static [ErrorDoc] = &[];
+    type Params = NoteRef;
+    type Result = Note;
+}
+
+impl Examples for Posing {
+    fn examples() -> Vec<Example<NoteRef, Note>> {
+        Vec::new()
+    }
+}
+
+#[test]
+#[should_panic(expected = "start with harness/")]
+fn a_shared_name_needs_a_shared_group() {
+    assert!(Posing::NAME.starts_with(SHARED) && NOTES != CLOCK);
+    let _ = Catalog::new().method::<Posing>();
 }

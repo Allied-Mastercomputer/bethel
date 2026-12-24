@@ -13,19 +13,34 @@ export type Params<T extends MethodTable, M extends MethodName<T>> = T[M]["param
 /** What a method returns. */
 export type Result<T extends MethodTable, M extends MethodName<T>> = T[M]["result"];
 
-type NamespaceOf<M extends string> = M extends `${infer Namespace}/${string}` ? Namespace : never;
-type MethodOf<M extends string> = M extends `${string}/${infer Method}` ? Method : never;
+/** The first part of a shared method's name; the methods every harness has are under it. */
+const SHARED = "harness";
 
-/** The methods of one namespace, by their camel-case names: `client.note.get(params)`. */
-export type Namespace<T extends MethodTable, N extends string> = {
-  readonly [M in Extract<MethodName<T>, `${N}/${string}`> as CamelCase<MethodOf<M>>]: (
+type SharedGroupOf<M extends string> = M extends `harness/${infer Group}/${string}` ? Group : never;
+type GroupOf<M extends string> = M extends `harness/${string}`
+  ? never
+  : M extends `${infer Group}/${string}`
+    ? Group
+    : never;
+type MethodOf<M extends string, G extends string> = M extends `${G}/${infer Method}` ? Method : never;
+
+/** The methods of one group, by their camel-case names: `client.note.get(params)`. */
+export type Group<T extends MethodTable, G extends string> = {
+  readonly [M in Extract<MethodName<T>, `${G}/${string}`> as CamelCase<MethodOf<M, G>>]: (
     params: Params<T, M>,
   ) => Promise<Result<T, M>>;
 };
 
-/** A typed client of an API: one property per namespace, plus `call` by name. */
+/**
+ * A typed client of an API: one property per group of the harness's own, the shared groups under `harness`
+ * (`client.harness.session.list(params)`), plus `call` by name.
+ */
 export type Client<T extends MethodTable> = {
-  readonly [N in NamespaceOf<MethodName<T>> as CamelCase<N>]: Namespace<T, N>;
+  readonly [G in GroupOf<MethodName<T>> as CamelCase<G>]: Group<T, G>;
+} & {
+  readonly harness: {
+    readonly [G in SharedGroupOf<MethodName<T>> as CamelCase<G>]: Group<T, `harness/${G}`>;
+  };
 } & {
   /** Calls `method`; rejects with an {@link ApiError} on a wire error or a transport failure. */
   call<M extends MethodName<T>>(method: M, params: Params<T, M>): Promise<Result<T, M>>;
@@ -41,7 +56,7 @@ export interface ClientOptions {
 
 /**
  * A client of the API whose methods are the keys of `methods` (an API's generated `METHODS`, one entry per method
- * of `T`); it posts each call to `<baseUrl>/<namespace>/<method>`.
+ * of `T`); it posts each call to `<baseUrl>/<name>`.
  */
 export function createClient<T extends MethodTable>(
   methods: { readonly [M in MethodName<T>]: unknown },
@@ -75,11 +90,15 @@ export function createClient<T extends MethodTable>(
     return reply.result.ok;
   }
 
-  const namespaces: Record<string, Record<string, (params: never) => Promise<unknown>>> = {};
+  type Groups = Record<string, Record<string, (params: never) => Promise<unknown>>>;
+  const own: Groups = {};
+  const shared: Groups = {};
   for (const method of Object.keys(methods) as MethodName<T>[]) {
-    const [namespace = "", name = ""] = method.split("/");
-    (namespaces[camelCase(namespace)] ??= {})[camelCase(name)] = (params: Params<T, typeof method>) =>
+    const parts = method.split("/");
+    const groups = parts[0] === SHARED ? shared : own;
+    const [group = "", name = ""] = parts.slice(-2);
+    (groups[camelCase(group)] ??= {})[camelCase(name)] = (params: Params<T, typeof method>) =>
       call(method, params);
   }
-  return { ...namespaces, call } as Client<T>;
+  return { ...own, [SHARED]: shared, call } as unknown as Client<T>;
 }

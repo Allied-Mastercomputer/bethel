@@ -7,7 +7,7 @@ export {
   type ClientOptions,
   type MethodName,
   type MethodTable,
-  type Namespace,
+  type Group,
   type Params,
   type Result,
 } from "./client.ts";

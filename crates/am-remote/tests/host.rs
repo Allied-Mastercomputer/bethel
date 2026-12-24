@@ -46,7 +46,7 @@ fn listed_but_unserved_names_are_unavailable_and_others_unknown() {
     assert_eq!(router.call(ListNotes::NAME, Value::Null).unwrap_err().code, ErrorCode::METHOD_UNAVAILABLE);
     assert_eq!(router.open(Ticks::NAME, Value::Null).unwrap_err().code, ErrorCode::METHOD_UNAVAILABLE);
     assert_eq!(router.call("note/burn", Value::Null).unwrap_err().code, ErrorCode::METHOD_UNKNOWN);
-    assert_eq!(router.unavailable(), vec!["clock/ticks", "note/list", "note/save"]);
+    assert_eq!(router.unavailable(), vec!["harness/clock/ticks", "note/list", "note/save"]);
     assert!(router.serves(GetNote::NAME));
 }
 
@@ -111,10 +111,13 @@ fn a_failed_stream_ends_with_its_error() {
 }
 
 /// A stream whose uplink is its params' type, to read what the client sends.
+#[derive(schemars::JsonSchema)]
 struct Echo;
 
 impl Stream for Echo {
-    const NAME: &'static str = "clock/echo";
+    const NAME: &'static str = "harness/clock/echo";
+    const GROUP: &'static am_remote::Group = &api::CLOCK;
+    const ERRORS: &'static [am_remote::ErrorDoc] = &[];
     type Params = ();
     type Item = u64;
     type Uplink = u64;
@@ -144,4 +147,19 @@ fn a_stream_reads_the_clients_uplink_until_it_ends() {
     assert_eq!(opened.items.next(WAIT), Next::Item(json!(42)));
     drop(opened.uplink);
     assert_eq!(opened.items.next(WAIT), Next::End);
+}
+#[test]
+fn a_strict_router_passes_a_listed_error_and_a_wire_error() {
+    let router = router().strict();
+    assert_eq!(router.call(GetNote::NAME, json!({ "id": 9 })).unwrap_err().code.as_str(), "note/not-found");
+    assert_eq!(router.call(GetNote::NAME, json!({})).unwrap_err().code, ErrorCode::REQUEST_INVALID);
+}
+
+#[test]
+#[should_panic(expected = "note/save answered note/full, which it does not list")]
+fn a_strict_router_stops_at_an_error_the_method_does_not_list() {
+    let router = Router::new(&catalog())
+        .on::<SaveNote>(|_| Err(am_remote::WireError::new(ErrorCode::from_static("note/full"), "no room")))
+        .strict();
+    let _ = router.call(SaveNote::NAME, json!({ "id": 2, "text": "second" }));
 }
