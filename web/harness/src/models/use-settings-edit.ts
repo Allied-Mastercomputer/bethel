@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useApiErrorMessage } from "../api/api-error";
 import { keys } from "../api/keys";
+import { useSettingsWorkspace } from "../settings/use-settings-workspace";
 import { ApiError, type ModelLayer } from "../wire";
 import { useLayers } from "./queries";
 
@@ -36,8 +36,7 @@ export function useSettingsError(): (error: unknown) => string {
 }
 
 export function useSettingsEdit(): SettingsEdit {
-  const [search] = useSearchParams();
-  const workspace = search.get("workspace") ?? undefined;
+  const workspace = useSettingsWorkspace();
   const client = useQueryClient();
   const message = useSettingsError();
   const layers = useLayers(workspace);

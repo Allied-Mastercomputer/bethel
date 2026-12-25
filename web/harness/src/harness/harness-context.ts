@@ -130,6 +130,8 @@ export interface HarnessConfig {
   readonly paletteActions?: readonly (() => readonly PaletteAction[])[];
   /** The menu of a session row: the harness's own items (`sessionRowMenu`) with the app's, in slot order. */
   readonly sessionRowMenu: readonly SessionRowMenuItem[];
+  /** The layer that keeps what a person sets for a workspace, such as the project's file; the first one when absent. */
+  readonly settingsHome?: string;
   /** The groups of settings pages after the app's own (appearance, shortcuts), in order; a hook. */
   readonly useSettingsGroups?: () => readonly SettingsGroup[];
   /** The name of each theme the app adds to the shared ones; a hook. */

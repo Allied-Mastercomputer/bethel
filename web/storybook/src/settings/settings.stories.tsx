@@ -8,7 +8,7 @@ import { StagedRoutes } from "../mock/stage";
 const meta: Meta = { title: "Settings/Settings" };
 export default meta;
 
-const routes: RouteObject[] = [{ path: "/", Component: AppFrame, children: settingsRoutes([modelsSection]) }];
+const routes: RouteObject[] = [{ path: "/", Component: AppFrame, children: settingsRoutes([modelsSection()]) }];
 
 const at = (path: string): StoryObj => ({ render: () => <StagedRoutes routes={routes} path={path} /> });
 
