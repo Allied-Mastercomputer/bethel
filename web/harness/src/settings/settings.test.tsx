@@ -21,7 +21,16 @@ function app(path: string, config: Setting["config"] = {}) {
             element: <PageCrumbs crumbs={[{ label: "Pages", to: "/pages" }, { label: "Page one" }]} />,
           },
           { path: "pages", element: <p>All pages</p> },
-          ...settingsRoutes([{ path: "own", element: <p>A page of the app</p> }]),
+          ...settingsRoutes([
+            {
+              paths: ["own"],
+              load: () =>
+                Promise.resolve({
+                  useHeading: () => ({ title: "Handbook", description: "What this handbook uses." }),
+                  parts: [{ path: "own", Card: () => <p>A card of the app</p> }],
+                }),
+            },
+          ]),
         ],
       },
     ],
@@ -54,11 +63,11 @@ describe("the settings", () => {
     expect(screen.getByRole("button", { name: "New session" })).toBeVisible();
   });
 
-  it("list the groups the app gives after the app's own pages", async () => {
+  it("show the sections the app gives after the app's own", async () => {
     app("/settings/own", {
       useSettingsGroups: () => [{ title: "Handbook", pages: [{ to: "/settings/own", label: "Sources", icon: CpuIcon }] }],
     });
-    expect(await screen.findByText("A page of the app")).toBeVisible();
+    expect(await screen.findByText("A card of the app")).toBeVisible();
     expect(screen.getByRole("link", { name: "Sources" })).toHaveAttribute("aria-current", "page");
   });
 

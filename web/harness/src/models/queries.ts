@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useApi } from "../api/api-context";
 import { keys } from "../api/keys";
 import { useCommand } from "../api/use-command";
-import { useI18n } from "../i18n/i18n-context";
 
 /** The params of a query over `workspace`'s settings, or over the harness's own without one. */
 const scoped = (workspace?: string) => (workspace === undefined ? {} : { workspace });
@@ -58,22 +57,7 @@ const everything = () => [keys.model.all()];
 export function useModelCommands() {
   return {
     setRunner: useCommand("harness/model/set-runner", { invalidates: everything }),
-    removeRunner: useCommand("harness/model/remove-runner", { invalidates: everything }),
     setRoute: useCommand("harness/model/set-route", { invalidates: everything }),
-    removeRoute: useCommand("harness/model/remove-route", { invalidates: everything }),
     useProfile: useCommand("harness/model/use-profile", { invalidates: everything }),
-    removeProfile: useCommand("harness/model/remove-profile", { invalidates: everything }),
   };
-}
-
-/** One short call through a runner, after the person agrees to spend its tokens. */
-export function useTestRunner() {
-  const { t } = useI18n();
-  return useCommand("harness/model/test", {
-    confirm: ({ runner }) => ({
-      title: t("models.test.title", { runner }),
-      description: t("models.test.description"),
-      action: t("models.test.action"),
-    }),
-  });
 }

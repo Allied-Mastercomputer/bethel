@@ -1,17 +1,7 @@
-import type { RouteObject } from "react-router";
+import type { LazySettingsSection } from "../settings/section";
 
-/** The model settings' pages, for `settingsRoutes`. */
-export const modelsRoutes: readonly RouteObject[] = [
-  {
-    path: "models/layers",
-    lazy: async () => ({ Component: (await import("./pages/layers-page")).LayersPage }),
-  },
-  {
-    path: "models/runners",
-    lazy: async () => ({ Component: (await import("./pages/runners-page")).RunnersPage }),
-  },
-  {
-    path: "models/profiles",
-    lazy: async () => ({ Component: (await import("./pages/profiles-page")).ProfilesPage }),
-  },
-];
+/** The model settings as a section of the settings page, for `settingsRoutes`. */
+export const modelsSection: LazySettingsSection = {
+  paths: ["models/layers", "models/runners", "models/profiles"],
+  load: async () => (await import("./section")).section,
+};
