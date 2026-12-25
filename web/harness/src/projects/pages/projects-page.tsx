@@ -8,7 +8,7 @@ import { SectionHeader } from "@allied/ui/section-header";
 import { Segmented } from "@allied/ui/segmented";
 import { Skeleton } from "@allied/ui/skeleton";
 import { useContext, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";
 import { ConfirmContext } from "../../confirm/confirm-context";
 import { PageCrumbs } from "../../frame/page-crumbs";
@@ -35,7 +35,9 @@ export function ProjectsPage() {
   const [query, setQuery] = useState("");
   const [order, setOrder] = useState<ProjectOrder>("recent");
   /** The open dialog: for any folder, or for the new place of one project. */
-  const [opening, setOpening] = useState<"any" | ProjectRow | null>(null);
+  const [opening, setOpening] = useState<"any" | ProjectRow | null>(
+    useSearchParams()[0].has("open") ? "any" : null,
+  );
   const groups = groupProjects(projects.data ?? [], query, order);
   const failure = [pin, archive, forget, forgetMissing].find((command) => command.isError)?.error;
 

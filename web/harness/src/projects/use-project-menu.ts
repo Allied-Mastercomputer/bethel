@@ -1,3 +1,4 @@
+import { FolderOpenIcon, LayersIcon } from "lucide-react";
 import { useNavigate } from "react-router";
 import type { WorkspaceMenuInfo } from "../harness/harness-context";
 import { useHarness } from "../harness/harness-context";
@@ -19,17 +20,21 @@ export function useProjectMenu(current: string | undefined): WorkspaceMenuInfo {
     id: project.id,
     title: project.name,
     detail: project.path,
-    meta: formatAgo(project.opened, language),
+    meta: project.trusted || project.skipped === 0 ? formatAgo(project.opened, language) : t("projects.notTrusted"),
     current: project.id === current,
     onSelect: () => void navigate(summaryOf?.(project)?.to ?? "/projects"),
   });
   return {
+    title: t("projects.title"),
     searchPlaceholder: t("projects.find"),
     emptyLabel: t("projects.noMatch"),
     groups: [
       { label: t("projects.pinned"), entries: pinned.map(entry) },
       { label: t("projects.order.recent"), entries: others.map(entry) },
     ],
-    actions: [{ label: t("projects.all"), onSelect: () => void navigate("/projects") }],
+    actions: [
+      { label: t("projects.all"), icon: LayersIcon, onSelect: () => void navigate("/projects") },
+      { label: t("projects.open"), icon: FolderOpenIcon, onSelect: () => void navigate("/projects?open") },
+    ],
   };
 }

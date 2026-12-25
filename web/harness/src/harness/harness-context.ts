@@ -39,10 +39,12 @@ export interface WorkspaceSwitchInfo {
 
 /** The list of workspaces the sidebar's top row opens, and what else can be done from it. */
 export interface WorkspaceMenuInfo {
+  /** What the app calls its workspaces, over them in the command palette. */
+  readonly title: string;
   readonly searchPlaceholder: string;
   readonly emptyLabel: string;
   readonly groups: readonly WorkspaceGroup[];
-  readonly actions: readonly { readonly label: string; readonly onSelect: () => void }[];
+  readonly actions: readonly { readonly label: string; readonly icon: LucideIcon; readonly onSelect: () => void }[];
 }
 
 /** What the app adds to a project's row in the list of projects. */
@@ -124,7 +126,9 @@ export interface HarnessConfig {
   readonly useSessionStart?: (workspace: string | null) => SessionStart;
   /** The units of a workspace (or of every one) whose name holds `query`, for `@` in the composer; a hook. */
   readonly useMentions?: (workspace: string | null, query: string | null) => readonly WorkRef[];
-  /** The palette's actions beyond the pages and the sessions'; hooks, called in order on every render. */
+  /** What the palette's field says one can look for. */
+  readonly palettePlaceholder?: PlainMessageKey;
+  /** What the palette finds in the open workspace (its chapters, its pages); hooks, called in order on every render. */
   readonly paletteActions?: readonly (() => readonly PaletteAction[])[];
   /** The menu of a session row: the harness's own items (`sessionRowMenu`) with the app's, in slot order. */
   readonly sessionRowMenu: readonly SessionRowMenuItem[];

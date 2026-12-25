@@ -53,6 +53,7 @@ describe("Sidebar", () => {
       useWorkspaceSwitch: () => ({
         title: "First workspace",
         menu: {
+          title: "Workspaces",
           searchPlaceholder: "Find a workspace",
           emptyLabel: "None",
           groups: [{ label: "Recent", entries: [{ title: "Second workspace", detail: "/work/second", onSelect }] }],

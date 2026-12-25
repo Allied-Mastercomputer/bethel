@@ -64,6 +64,7 @@ export function WorkspaceSwitcher({
         >
           {menu.actions.map((action) => (
             <Button key={action.label} variant="ghost" size="sm" className="justify-start" onClick={pick(action.onSelect)}>
+              <action.icon aria-hidden />
               {action.label}
             </Button>
           ))}
