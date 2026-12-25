@@ -9,6 +9,7 @@ use crate::{doc, Catalog, ErrorCode, ErrorDoc, Kind, Method, Stream, WireError};
 use serde::{de::DeserializeOwned, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
@@ -21,12 +22,20 @@ const KEPT_REPLIES: usize = 1024;
 #[derive(Debug)]
 pub struct Feeder<T> {
     tx: Sender<Result<T, WireError>>,
+    left: Arc<AtomicBool>,
 }
 
 impl<T> Feeder<T> {
     /// Sends the stream's next item; false when the stream is closed and nobody reads any more.
     pub fn send(&self, item: T) -> bool {
         self.tx.send(Ok(item)).is_ok()
+    }
+
+    /// Whether the stream is closed and nobody reads any more: for a handler that looks for news and may have none to
+    /// send for a long time.
+    #[must_use]
+    pub fn closed(&self) -> bool {
+        self.left.load(Ordering::Relaxed)
     }
 
     /// Ends the stream with `error`.
@@ -37,7 +46,7 @@ impl<T> Feeder<T> {
 
 impl<T> Clone for Feeder<T> {
     fn clone(&self) -> Feeder<T> {
-        Feeder { tx: self.tx.clone() }
+        Feeder { tx: self.tx.clone(), left: Arc::clone(&self.left) }
     }
 }
 
@@ -46,6 +55,17 @@ impl<T> Clone for Feeder<T> {
 #[derive(Debug)]
 pub struct Feed<T> {
     rx: Receiver<Result<T, WireError>>,
+    reader: Reader,
+}
+
+/// Tells the feeders of a stream when its reader is gone.
+#[derive(Debug)]
+struct Reader(Arc<AtomicBool>);
+
+impl Drop for Reader {
+    fn drop(&mut self) {
+        self.0.store(true, Ordering::Relaxed);
+    }
 }
 
 /// What a [`Feed`] gives next.
@@ -65,9 +85,10 @@ impl<T> Feed<T> {
     /// A stream that starts with `snapshot`, and the feeder for the items after it.
     pub fn start(snapshot: T) -> (Feeder<T>, Feed<T>) {
         let (tx, rx) = mpsc::channel();
-        let feeder = Feeder { tx };
+        let left = Arc::new(AtomicBool::new(false));
+        let feeder = Feeder { tx, left: Arc::clone(&left) };
         feeder.send(snapshot);
-        (feeder, Feed { rx })
+        (feeder, Feed { rx, reader: Reader(left) })
     }
 
     /// The next item, waiting at most `wait`.
@@ -308,8 +329,9 @@ impl Replies {
 /// A typed feed turned into a feed of JSON values, by a thread that ends with it.
 fn relay<T: Serialize + Send + 'static>(typed: Feed<T>) -> Feed<Value> {
     let (tx, rx) = mpsc::channel();
+    let Feed { rx: items, reader } = typed;
     std::thread::spawn(move || {
-        for item in typed.rx {
+        for item in items {
             let item = item.and_then(encode);
             let failed = item.is_err();
             if tx.send(item).is_err() || failed {
@@ -317,7 +339,7 @@ fn relay<T: Serialize + Send + 'static>(typed: Feed<T>) -> Feed<Value> {
             }
         }
     });
-    Feed { rx }
+    Feed { rx, reader }
 }
 
 fn encode<T: Serialize>(value: T) -> Result<Value, WireError> {

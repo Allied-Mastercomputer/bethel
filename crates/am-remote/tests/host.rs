@@ -99,6 +99,22 @@ fn a_stream_sends_its_snapshot_then_its_items_then_ends() {
 }
 
 #[test]
+fn a_handler_with_no_news_learns_that_its_reader_left() {
+    let (tell, told) = std::sync::mpsc::channel();
+    let tell = std::sync::Mutex::new(tell);
+    let router = Router::new(&catalog()).feed::<Ticks>(move |(), _uplink| {
+        let (feeder, feed) = Feed::start(Tick::Snapshot { count: 0 });
+        tell.lock().unwrap().send(feeder).unwrap();
+        Ok(feed)
+    });
+    let opened = router.open(Ticks::NAME, Value::Null).unwrap();
+    let feeder = told.recv_timeout(WAIT).unwrap();
+    assert!(!feeder.closed());
+    drop(opened.items);
+    assert!(feeder.closed());
+}
+
+#[test]
 fn a_failed_stream_ends_with_its_error() {
     let router = Router::new(&catalog()).feed::<Ticks>(|(), _uplink| {
         let (feeder, feed) = Feed::start(Tick::Snapshot { count: 0 });

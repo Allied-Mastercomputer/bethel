@@ -1,0 +1,334 @@
+{
+  "examples": [
+    {
+      "args": {
+        "run": "run-7",
+        "workspace": "garden"
+      },
+      "name": "waiting",
+      "result": {
+        "ok": {
+          "entry": {
+            "head": {
+              "can_cancel": false,
+              "can_resume": false,
+              "continued_by": null,
+              "cost_micros": 710000,
+              "ended": null,
+              "id": "run-7",
+              "note": null,
+              "started": "2026-12-24T08:51:00Z",
+              "status": "waiting",
+              "step": "2-check",
+              "title": "Write notes 1 to 3",
+              "tokens": {
+                "cache_read": 88000,
+                "cache_write": 9100,
+                "input": 21400,
+                "output": 5200
+              },
+              "waits_for": {
+                "kind": "answer",
+                "limit": null,
+                "question": "q-12",
+                "text": "Which of the two dates is right?"
+              }
+            },
+            "own": {},
+            "workspace": "garden"
+          },
+          "limits": [
+            {
+              "cap": 2000000,
+              "counts": "money_micros",
+              "id": "run",
+              "raisable": true,
+              "setting": {
+                "key": "runs.max_cost_usd",
+                "layer": "project"
+              },
+              "title": "This run",
+              "used": 710000
+            }
+          ],
+          "own": {},
+          "steps": [
+            {
+              "own": {},
+              "step": {
+                "cost_micros": 250000,
+                "ended": "2026-12-24T09:02:05Z",
+                "id": "1-write",
+                "model": "medium",
+                "note": "420 words drafted",
+                "started": "2026-12-24T08:58:10Z",
+                "status": "done",
+                "title": "Write",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-1"
+              }
+            },
+            {
+              "own": {},
+              "step": {
+                "cost_micros": 250000,
+                "ended": "2026-12-24T09:02:05Z",
+                "id": "2-write",
+                "model": "medium",
+                "note": "380 words drafted",
+                "started": "2026-12-24T08:58:10Z",
+                "status": "done",
+                "title": "Write",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-2"
+              }
+            },
+            {
+              "own": {},
+              "step": {
+                "cost_micros": null,
+                "ended": null,
+                "id": "2-check",
+                "model": "medium",
+                "note": "1 question for you",
+                "started": "2026-12-24T08:58:10Z",
+                "status": "waiting",
+                "title": "Check",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-2"
+              }
+            },
+            {
+              "own": {},
+              "step": {
+                "cost_micros": null,
+                "ended": null,
+                "id": "3-write",
+                "model": null,
+                "note": null,
+                "started": null,
+                "status": "pending",
+                "title": "Write",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-3"
+              }
+            }
+          ],
+          "units": [
+            {
+              "id": "note-1",
+              "status": "done",
+              "title": "Roses"
+            },
+            {
+              "id": "note-2",
+              "status": "waiting",
+              "title": "Tulips"
+            },
+            {
+              "id": "note-3",
+              "status": "pending",
+              "title": "Pruning"
+            }
+          ],
+          "ways": []
+        }
+      }
+    },
+    {
+      "args": {
+        "run": "run-6",
+        "workspace": "garden"
+      },
+      "name": "at-its-limit",
+      "result": {
+        "ok": {
+          "entry": {
+            "head": {
+              "can_cancel": false,
+              "can_resume": true,
+              "continued_by": null,
+              "cost_micros": 2020000,
+              "ended": null,
+              "id": "run-6",
+              "note": null,
+              "started": "2026-12-24T08:51:00Z",
+              "status": "waiting",
+              "step": "4-write",
+              "title": "Write notes 4 to 9",
+              "tokens": {
+                "cache_read": 88000,
+                "cache_write": 9100,
+                "input": 21400,
+                "output": 5200
+              },
+              "waits_for": {
+                "kind": "budget",
+                "limit": "run",
+                "question": null,
+                "text": "$2.02 of $2.00 is used"
+              }
+            },
+            "own": {},
+            "workspace": "garden"
+          },
+          "limits": [
+            {
+              "cap": 2000000,
+              "counts": "money_micros",
+              "id": "run",
+              "raisable": true,
+              "setting": {
+                "key": "runs.max_cost_usd",
+                "layer": "project"
+              },
+              "title": "This run",
+              "used": 2020000
+            }
+          ],
+          "own": {},
+          "steps": [
+            {
+              "own": {},
+              "step": {
+                "cost_micros": 250000,
+                "ended": "2026-12-24T09:02:05Z",
+                "id": "1-write",
+                "model": "medium",
+                "note": "420 words drafted",
+                "started": "2026-12-24T08:58:10Z",
+                "status": "done",
+                "title": "Write",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-1"
+              }
+            },
+            {
+              "own": {},
+              "step": {
+                "cost_micros": 250000,
+                "ended": "2026-12-24T09:02:05Z",
+                "id": "2-write",
+                "model": "medium",
+                "note": "380 words drafted",
+                "started": "2026-12-24T08:58:10Z",
+                "status": "done",
+                "title": "Write",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-2"
+              }
+            },
+            {
+              "own": {},
+              "step": {
+                "cost_micros": null,
+                "ended": null,
+                "id": "2-check",
+                "model": "medium",
+                "note": "1 question for you",
+                "started": "2026-12-24T08:58:10Z",
+                "status": "waiting",
+                "title": "Check",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-2"
+              }
+            },
+            {
+              "own": {},
+              "step": {
+                "cost_micros": null,
+                "ended": null,
+                "id": "3-write",
+                "model": null,
+                "note": null,
+                "started": null,
+                "status": "pending",
+                "title": "Write",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-3"
+              }
+            }
+          ],
+          "units": [
+            {
+              "id": "note-1",
+              "status": "done",
+              "title": "Roses"
+            },
+            {
+              "id": "note-2",
+              "status": "waiting",
+              "title": "Tulips"
+            },
+            {
+              "id": "note-3",
+              "status": "pending",
+              "title": "Pruning"
+            }
+          ],
+          "ways": [
+            {
+              "about": "Starts again at the step it stopped before.",
+              "id": "go-on",
+              "title": "Go on"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "run": "run-0",
+        "workspace": "garden"
+      },
+      "name": "unknown",
+      "result": {
+        "error": {
+          "code": "run/not-found",
+          "message": "no run run-0 in garden"
+        }
+      }
+    }
+  ],
+  "method": "harness/run/get"
+}

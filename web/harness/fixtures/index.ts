@@ -25,6 +25,11 @@ import harnessProjectRekey from "./harness/project/rekey.json" with { type: "jso
 import harnessProjectTrust from "./harness/project/trust.json" with { type: "json" };
 import harnessProjectTrustReview from "./harness/project/trust-review.json" with { type: "json" };
 import harnessProjectUntrust from "./harness/project/untrust.json" with { type: "json" };
+import harnessRunCancel from "./harness/run/cancel.json" with { type: "json" };
+import harnessRunFollow from "./harness/run/follow.json" with { type: "json" };
+import harnessRunGet from "./harness/run/get.json" with { type: "json" };
+import harnessRunList from "./harness/run/list.json" with { type: "json" };
+import harnessRunResume from "./harness/run/resume.json" with { type: "json" };
 import harnessSessionAnswer from "./harness/session/answer.json" with { type: "json" };
 import harnessSessionApprove from "./harness/session/approve.json" with { type: "json" };
 import harnessSessionCancel from "./harness/session/cancel.json" with { type: "json" };
@@ -86,6 +91,10 @@ export const methodFixtures = {
   "harness/project/trust": harnessProjectTrust,
   "harness/project/trust-review": harnessProjectTrustReview,
   "harness/project/untrust": harnessProjectUntrust,
+  "harness/run/cancel": harnessRunCancel,
+  "harness/run/get": harnessRunGet,
+  "harness/run/list": harnessRunList,
+  "harness/run/resume": harnessRunResume,
   "harness/session/answer": harnessSessionAnswer,
   "harness/session/approve": harnessSessionApprove,
   "harness/session/cancel": harnessSessionCancel,
@@ -114,5 +123,6 @@ export const methodFixtures = {
 
 /** The fixture of every stream, by name. */
 export const streamFixtures = {
+  "harness/run/follow": harnessRunFollow,
   "harness/session/follow": harnessSessionFollow,
 } satisfies Record<keyof Streams, unknown> as unknown as StreamFixtures;

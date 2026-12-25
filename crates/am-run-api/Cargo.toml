@@ -1,6 +1,6 @@
 [package]
 name = "am-run-api"
-description = "What every harness tells of a run: its head, its steps and the shape of its live feed"
+description = "The runs contract of a harness API: listing, reading, following, stopping and resuming runs, their types, error codes and fixtures"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,10 +9,14 @@ repository.workspace = true
 
 [dependencies]
 am-remote = { path = "../am-remote", features = ["ts"] }
+am-session-api = { path = "../am-session-api" }
 am-session-proto = { path = "../am-session-proto", features = ["schema", "ts"] }
 schemars.workspace = true
 serde.workspace = true
 ts-rs.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
 
 [lints]
 workspace = true

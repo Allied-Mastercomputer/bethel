@@ -34,6 +34,16 @@ import type { ProjectTrustReview } from "./ProjectTrustReview.ts";
 import type { ProjectTrustReviewParams } from "./ProjectTrustReviewParams.ts";
 import type { ProjectUntrustParams } from "./ProjectUntrustParams.ts";
 import type { ProjectsForgotten } from "./ProjectsForgotten.ts";
+import type { RunCancelParams } from "./RunCancelParams.ts";
+import type { RunEntry } from "./RunEntry.ts";
+import type { RunFollowItem } from "./RunFollowItem.ts";
+import type { RunFollowParams } from "./RunFollowParams.ts";
+import type { RunGetParams } from "./RunGetParams.ts";
+import type { RunHead } from "./RunHead.ts";
+import type { RunListParams } from "./RunListParams.ts";
+import type { RunNothing } from "./RunNothing.ts";
+import type { RunResumeParams } from "./RunResumeParams.ts";
+import type { RunView } from "./RunView.ts";
 import type { RunnerKind } from "./RunnerKind.ts";
 import type { RunnerModels } from "./RunnerModels.ts";
 import type { RunnerRow } from "./RunnerRow.ts";
@@ -121,6 +131,14 @@ export type Methods = {
   "harness/project/trust-review": { params: ProjectTrustReviewParams; result: ProjectTrustReview };
   /** Stops trusting a project. */
   "harness/project/untrust": { params: ProjectUntrustParams; result: ProjectRow };
+  /** Stops a run. */
+  "harness/run/cancel": { params: RunCancelParams; result: RunHead };
+  /** Reads one run whole: its steps, its limits, how it can go on, and what the harness tells of it. */
+  "harness/run/get": { params: RunGetParams; result: RunView<RunNothing, RunNothing, RunNothing> };
+  /** Lists runs, the ones started last first, a page at a time. */
+  "harness/run/list": { params: RunListParams; result: Page<RunEntry<RunNothing>> };
+  /** Makes a run go on from the step it was at; its model steps spend again. */
+  "harness/run/resume": { params: RunResumeParams; result: RunHead };
   /** Answers a question the agent asked. */
   "harness/session/answer": { params: SessionAnswerParams; result: Accepted };
   /** Allows or denies a tool call that waits for approval. */
@@ -196,6 +214,10 @@ export const METHODS = {
   "harness/project/trust": { kind: "command", risk: "destructive" },
   "harness/project/trust-review": { kind: "query" },
   "harness/project/untrust": { kind: "command", risk: "plain" },
+  "harness/run/cancel": { kind: "command", risk: "destructive" },
+  "harness/run/get": { kind: "query" },
+  "harness/run/list": { kind: "query" },
+  "harness/run/resume": { kind: "command", risk: "spends" },
   "harness/session/answer": { kind: "command", risk: "plain" },
   "harness/session/approve": { kind: "command", risk: "plain" },
   "harness/session/cancel": { kind: "command", risk: "destructive" },
@@ -224,6 +246,8 @@ export const METHODS = {
 
 /** The streams by name: their params, their items and what the client may send. */
 export type Streams = {
+  /** Follows a run as it goes: a snapshot, then what changes. */
+  "harness/run/follow": { params: RunFollowParams; item: RunFollowItem<RunNothing, RunNothing, RunNothing>; uplink: never };
   /** Follows a session as it goes. */
   "harness/session/follow": { params: SessionFollowParams; item: SessionFollowItem; uplink: never };
 };

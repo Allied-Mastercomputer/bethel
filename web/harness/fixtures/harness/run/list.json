@@ -1,0 +1,167 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "every-run",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "head": {
+                "can_cancel": false,
+                "can_resume": false,
+                "continued_by": null,
+                "cost_micros": 710000,
+                "ended": null,
+                "id": "run-7",
+                "note": null,
+                "started": "2026-12-24T08:51:00Z",
+                "status": "waiting",
+                "step": "2-check",
+                "title": "Write notes 1 to 3",
+                "tokens": {
+                  "cache_read": 88000,
+                  "cache_write": 9100,
+                  "input": 21400,
+                  "output": 5200
+                },
+                "waits_for": {
+                  "kind": "answer",
+                  "limit": null,
+                  "question": "q-12",
+                  "text": "Which of the two dates is right?"
+                }
+              },
+              "own": {},
+              "workspace": "garden"
+            },
+            {
+              "head": {
+                "can_cancel": false,
+                "can_resume": true,
+                "continued_by": null,
+                "cost_micros": 2020000,
+                "ended": null,
+                "id": "run-6",
+                "note": null,
+                "started": "2026-12-24T08:51:00Z",
+                "status": "waiting",
+                "step": "4-write",
+                "title": "Write notes 4 to 9",
+                "tokens": {
+                  "cache_read": 88000,
+                  "cache_write": 9100,
+                  "input": 21400,
+                  "output": 5200
+                },
+                "waits_for": {
+                  "kind": "budget",
+                  "limit": "run",
+                  "question": null,
+                  "text": "$2.02 of $2.00 is used"
+                }
+              },
+              "own": {},
+              "workspace": "garden"
+            },
+            {
+              "head": {
+                "can_cancel": false,
+                "can_resume": false,
+                "continued_by": null,
+                "cost_micros": 710000,
+                "ended": "2026-12-24T09:40:00Z",
+                "id": "run-5",
+                "note": "3 notes written",
+                "started": "2026-12-24T08:51:00Z",
+                "status": "done",
+                "step": null,
+                "title": "Write notes 1 to 3",
+                "tokens": {
+                  "cache_read": 88000,
+                  "cache_write": 9100,
+                  "input": 21400,
+                  "output": 5200
+                },
+                "waits_for": null
+              },
+              "own": {},
+              "workspace": "garden"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "status": "waiting"
+      },
+      "name": "those-that-wait",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "head": {
+                "can_cancel": false,
+                "can_resume": false,
+                "continued_by": null,
+                "cost_micros": 710000,
+                "ended": null,
+                "id": "run-7",
+                "note": null,
+                "started": "2026-12-24T08:51:00Z",
+                "status": "waiting",
+                "step": "2-check",
+                "title": "Write notes 1 to 3",
+                "tokens": {
+                  "cache_read": 88000,
+                  "cache_write": 9100,
+                  "input": 21400,
+                  "output": 5200
+                },
+                "waits_for": {
+                  "kind": "answer",
+                  "limit": null,
+                  "question": "q-12",
+                  "text": "Which of the two dates is right?"
+                }
+              },
+              "own": {},
+              "workspace": "garden"
+            },
+            {
+              "head": {
+                "can_cancel": false,
+                "can_resume": true,
+                "continued_by": null,
+                "cost_micros": 2020000,
+                "ended": null,
+                "id": "run-6",
+                "note": null,
+                "started": "2026-12-24T08:51:00Z",
+                "status": "waiting",
+                "step": "4-write",
+                "title": "Write notes 4 to 9",
+                "tokens": {
+                  "cache_read": 88000,
+                  "cache_write": 9100,
+                  "input": 21400,
+                  "output": 5200
+                },
+                "waits_for": {
+                  "kind": "budget",
+                  "limit": "run",
+                  "question": null,
+                  "text": "$2.02 of $2.00 is used"
+                }
+              },
+              "own": {},
+              "workspace": "garden"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "method": "harness/run/list"
+}

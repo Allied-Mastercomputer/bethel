@@ -1,0 +1,285 @@
+{
+  "scripts": [
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "run": {
+              "entry": {
+                "head": {
+                  "can_cancel": true,
+                  "can_resume": false,
+                  "continued_by": null,
+                  "cost_micros": 710000,
+                  "ended": null,
+                  "id": "run-7",
+                  "note": null,
+                  "started": "2026-12-24T08:51:00Z",
+                  "status": "running",
+                  "step": "2-check",
+                  "title": "Write notes 1 to 3",
+                  "tokens": {
+                    "cache_read": 88000,
+                    "cache_write": 9100,
+                    "input": 21400,
+                    "output": 5200
+                  },
+                  "waits_for": null
+                },
+                "own": {},
+                "workspace": "garden"
+              },
+              "limits": [
+                {
+                  "cap": 2000000,
+                  "counts": "money_micros",
+                  "id": "run",
+                  "raisable": true,
+                  "setting": {
+                    "key": "runs.max_cost_usd",
+                    "layer": "project"
+                  },
+                  "title": "This run",
+                  "used": 710000
+                }
+              ],
+              "own": {},
+              "steps": [
+                {
+                  "own": {},
+                  "step": {
+                    "cost_micros": 250000,
+                    "ended": "2026-12-24T09:02:05Z",
+                    "id": "1-write",
+                    "model": "medium",
+                    "note": "420 words drafted",
+                    "started": "2026-12-24T08:58:10Z",
+                    "status": "done",
+                    "title": "Write",
+                    "tokens": {
+                      "cache_read": 0,
+                      "cache_write": 0,
+                      "input": 0,
+                      "output": 0
+                    },
+                    "unit": "note-1"
+                  }
+                },
+                {
+                  "own": {},
+                  "step": {
+                    "cost_micros": 250000,
+                    "ended": "2026-12-24T09:02:05Z",
+                    "id": "2-write",
+                    "model": "medium",
+                    "note": "380 words drafted",
+                    "started": "2026-12-24T08:58:10Z",
+                    "status": "done",
+                    "title": "Write",
+                    "tokens": {
+                      "cache_read": 0,
+                      "cache_write": 0,
+                      "input": 0,
+                      "output": 0
+                    },
+                    "unit": "note-2"
+                  }
+                },
+                {
+                  "own": {},
+                  "step": {
+                    "cost_micros": null,
+                    "ended": null,
+                    "id": "2-check",
+                    "model": "medium",
+                    "note": null,
+                    "started": "2026-12-24T08:58:10Z",
+                    "status": "running",
+                    "title": "Check",
+                    "tokens": {
+                      "cache_read": 0,
+                      "cache_write": 0,
+                      "input": 0,
+                      "output": 0
+                    },
+                    "unit": "note-2"
+                  }
+                },
+                {
+                  "own": {},
+                  "step": {
+                    "cost_micros": null,
+                    "ended": null,
+                    "id": "3-write",
+                    "model": null,
+                    "note": null,
+                    "started": null,
+                    "status": "pending",
+                    "title": "Write",
+                    "tokens": {
+                      "cache_read": 0,
+                      "cache_write": 0,
+                      "input": 0,
+                      "output": 0
+                    },
+                    "unit": "note-3"
+                  }
+                }
+              ],
+              "units": [
+                {
+                  "id": "note-1",
+                  "status": "done",
+                  "title": "Roses"
+                },
+                {
+                  "id": "note-2",
+                  "status": "running",
+                  "title": "Tulips"
+                },
+                {
+                  "id": "note-3",
+                  "status": "pending",
+                  "title": "Pruning"
+                }
+              ],
+              "ways": []
+            },
+            "type": "snapshot"
+          }
+        },
+        {
+          "seq": 2,
+          "value": {
+            "step": "2-check",
+            "text": "The two notes give two dates.",
+            "type": "output"
+          }
+        },
+        {
+          "seq": 3,
+          "value": {
+            "step": {
+              "own": {},
+              "step": {
+                "cost_micros": null,
+                "ended": null,
+                "id": "2-check",
+                "model": "medium",
+                "note": "1 question for you",
+                "started": "2026-12-24T08:58:10Z",
+                "status": "waiting",
+                "title": "Check",
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
+                },
+                "unit": "note-2"
+              }
+            },
+            "type": "step"
+          }
+        },
+        {
+          "seq": 4,
+          "value": {
+            "type": "unit",
+            "unit": {
+              "id": "note-2",
+              "status": "waiting",
+              "title": "Tulips"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "value": {
+            "limits": [
+              {
+                "cap": 2000000,
+                "counts": "money_micros",
+                "id": "run",
+                "raisable": true,
+                "setting": {
+                  "key": "runs.max_cost_usd",
+                  "layer": "project"
+                },
+                "title": "This run",
+                "used": 760000
+              }
+            ],
+            "type": "limits"
+          }
+        },
+        {
+          "seq": 6,
+          "value": {
+            "own": {},
+            "type": "own"
+          }
+        },
+        {
+          "seq": 7,
+          "value": {
+            "head": {
+              "can_cancel": false,
+              "can_resume": false,
+              "continued_by": null,
+              "cost_micros": 710000,
+              "ended": null,
+              "id": "run-7",
+              "note": null,
+              "started": "2026-12-24T08:51:00Z",
+              "status": "waiting",
+              "step": "2-check",
+              "title": "Write notes 1 to 3",
+              "tokens": {
+                "cache_read": 88000,
+                "cache_write": 9100,
+                "input": 21400,
+                "output": 5200
+              },
+              "waits_for": {
+                "kind": "answer",
+                "limit": null,
+                "question": "q-12",
+                "text": "Which of the two dates is right?"
+              }
+            },
+            "type": "head"
+          }
+        }
+      ],
+      "name": "one-run",
+      "params": {
+        "run": "run-7",
+        "workspace": "garden"
+      }
+    },
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "run": null,
+            "type": "snapshot"
+          }
+        }
+      ],
+      "name": "none-yet",
+      "params": {
+        "workspace": "garden"
+      }
+    }
+  ],
+  "stream": "harness/run/follow"
+}

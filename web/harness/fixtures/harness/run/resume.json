@@ -1,0 +1,75 @@
+{
+  "examples": [
+    {
+      "args": {
+        "caps": [
+          {
+            "cap": 3000000,
+            "limit": "run"
+          }
+        ],
+        "request_id": "r-2",
+        "run": "run-6",
+        "workspace": "garden"
+      },
+      "name": "with-a-higher-limit",
+      "result": {
+        "ok": {
+          "can_cancel": true,
+          "can_resume": false,
+          "continued_by": null,
+          "cost_micros": 2020000,
+          "ended": null,
+          "id": "run-6",
+          "note": null,
+          "started": "2026-12-24T08:51:00Z",
+          "status": "queued",
+          "step": "4-write",
+          "title": "Write notes 4 to 9",
+          "tokens": {
+            "cache_read": 88000,
+            "cache_write": 9100,
+            "input": 21400,
+            "output": 5200
+          },
+          "waits_for": null
+        }
+      }
+    },
+    {
+      "args": {
+        "caps": [
+          {
+            "cap": 2000000,
+            "limit": "run"
+          }
+        ],
+        "request_id": "r-2",
+        "run": "run-6",
+        "workspace": "garden"
+      },
+      "name": "limit-not-higher",
+      "result": {
+        "error": {
+          "code": "run/refused",
+          "message": "2020000 is used already: the limit has to be higher"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-2",
+        "run": "run-7",
+        "workspace": "garden"
+      },
+      "name": "works-already",
+      "result": {
+        "error": {
+          "code": "run/busy",
+          "message": "run-7 works already"
+        }
+      }
+    }
+  ],
+  "method": "harness/run/resume"
+}

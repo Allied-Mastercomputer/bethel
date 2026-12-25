@@ -25,7 +25,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "am-agent-view"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-session-proto",
  "am-tokens",
@@ -36,7 +36,7 @@ dependencies = [
 
 [[package]]
 name = "am-mcp-server"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "regex",
  "serde_json",
@@ -45,10 +45,11 @@ dependencies = [
 
 [[package]]
 name = "am-model-api"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-project-api",
  "am-remote",
+ "am-run-api",
  "am-session-api",
  "am-settings-api",
  "schemars",
@@ -68,7 +69,7 @@ dependencies = [
 
 [[package]]
 name = "am-project-api"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-remote",
  "schemars",
@@ -79,7 +80,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "schemars",
  "serde",
@@ -90,7 +91,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote-client"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -104,18 +105,20 @@ dependencies = [
 
 [[package]]
 name = "am-run-api"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-remote",
+ "am-session-api",
  "am-session-proto",
  "schemars",
  "serde",
+ "serde_json",
  "ts-rs",
 ]
 
 [[package]]
 name = "am-session-api"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-remote",
  "am-session-proto",
@@ -127,7 +130,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-proto"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "schemars",
  "serde",
@@ -138,7 +141,7 @@ dependencies = [
 
 [[package]]
 name = "am-settings-api"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -150,7 +153,7 @@ dependencies = [
 
 [[package]]
 name = "am-system-api"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-remote",
  "schemars",
@@ -178,7 +181,7 @@ dependencies = [
 
 [[package]]
 name = "am-tui-runtime"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "am-tokens",
  "am-tui-kit",

@@ -1,5 +1,5 @@
 //! The generated parts of `web/harness` (`src/gen`: the TypeScript types and the method table of the groups its screens
-//! use: sessions, models, projects and settings; `fixtures`: their examples) are what the contract crates make today.
+//! use: sessions, models, projects, settings and runs, with nothing of a harness's own beside them; `fixtures`: their examples) are what the contract crates make today.
 //! `AM_HARNESS_WEB_BLESS=1` rewrites them (and drops the files no longer made); read the diff before committing it.
 
 #![allow(clippy::unwrap_used, reason = "tests")]
@@ -11,6 +11,7 @@ use am_remote::{
     ts::{Bindings, Register},
     Catalog, ErrorCode,
 };
+use am_run_api::RunErrorCode;
 use am_session_api::SessionErrorCode;
 use am_settings_api::SettingsErrorCode;
 use std::path::Path;
@@ -19,7 +20,8 @@ const BLESS: &str = "AM_HARNESS_WEB_BLESS";
 
 fn register<R: Register>(registry: R) -> R {
     let registry = am_model_api::register(am_session_api::register(registry));
-    am_settings_api::register(am_project_api::register(registry))
+    let registry = am_settings_api::register(am_project_api::register(registry));
+    am_run_api::register::<am_run_api::Plain, _>(registry)
 }
 
 /// `<name>.ts`: the codes the methods of a group add to the wire's own, as a string union.
@@ -55,7 +57,8 @@ fn the_web_harness_files_are_current() {
         .file(
             "src/gen/SettingsErrorCode.ts",
             error_codes("SettingsErrorCode", "settings", SettingsErrorCode::ALL.map(SettingsErrorCode::code)),
-        );
+        )
+        .file("src/gen/RunErrorCode.ts", error_codes("RunErrorCode", "run", RunErrorCode::ALL.map(RunErrorCode::code)));
     if std::env::var_os(BLESS).is_some() {
         published.write(&root).unwrap();
         return;
