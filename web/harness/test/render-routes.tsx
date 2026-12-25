@@ -45,7 +45,7 @@ export function renderRoutes(routes: RouteObject[], path: string, { refuse = {},
   const appearance = schema.defaults;
   const updateAppearance = vi.fn();
   render(
-    <HarnessContext
+    <HarnessContext.Provider
       value={{ useNav: () => ({ items: [] }), brand: <span>The brand</span>, useWorkspaces: () => [], sessionRowMenu: [], ...config }}
     >
       <ApiProvider connection={connection}>
@@ -53,15 +53,15 @@ export function renderRoutes(routes: RouteObject[], path: string, { refuse = {},
           <I18nProvider catalogs={harnessCatalogs}>
             <TooltipProvider>
               <ConfirmProvider>
-                <AppearanceContext value={{ appearance, schema, update: updateAppearance }}>
+                <AppearanceContext.Provider value={{ appearance, schema, update: updateAppearance }}>
                   <RouterProvider router={router} />
-                </AppearanceContext>
+                </AppearanceContext.Provider>
               </ConfirmProvider>
             </TooltipProvider>
           </I18nProvider>
         </QueryClientProvider>
       </ApiProvider>
-    </HarnessContext>,
+    </HarnessContext.Provider>,
   );
   const sent = (method: string) => calls.find((call) => call.method === method)?.args;
   return { user: userEvent.setup(), router, sent, updateAppearance };

@@ -76,8 +76,8 @@ dependencies = [
 
 [[package]]
 name = "am-pets"
-version = "0.13.0"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.13.0#1b9cdfa7b0cccc701b06d08f214d09e0952f6c15"
+version = "0.14.0"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.14.0#035f4b2dac4cf41fb54414593502e9e03d8ba215"
 dependencies = [
  "am-tokens",
  "aseprite-loader",
@@ -179,13 +179,13 @@ dependencies = [
 
 [[package]]
 name = "am-tokens"
-version = "0.13.0"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.13.0#1b9cdfa7b0cccc701b06d08f214d09e0952f6c15"
+version = "0.14.0"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.14.0#035f4b2dac4cf41fb54414593502e9e03d8ba215"
 
 [[package]]
 name = "am-tui-kit"
-version = "0.13.0"
-source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.13.0#1b9cdfa7b0cccc701b06d08f214d09e0952f6c15"
+version = "0.14.0"
+source = "git+https://github.com/Allied-Mastercomputer/roselle?tag=v0.14.0#035f4b2dac4cf41fb54414593502e9e03d8ba215"
 dependencies = [
  "am-pets",
  "am-tokens",

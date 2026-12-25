@@ -20,9 +20,9 @@ function setup(call: Client["call"], ask: Ask = () => Promise.resolve(true)) {
         kinds: METHODS,
       }}
     >
-      <ConfirmContext value={ask}>
+      <ConfirmContext.Provider value={ask}>
         <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-      </ConfirmContext>
+      </ConfirmContext.Provider>
     </ApiProvider>
   );
   return { queryClient, wrapper };

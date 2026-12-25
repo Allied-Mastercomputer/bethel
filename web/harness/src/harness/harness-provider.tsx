@@ -9,5 +9,5 @@ export function HarnessProvider({
   readonly config: HarnessConfig;
   readonly children: ReactNode;
 }) {
-  return <HarnessContext value={config}>{children}</HarnessContext>;
+  return <HarnessContext.Provider value={config}>{children}</HarnessContext.Provider>;
 }

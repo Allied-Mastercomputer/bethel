@@ -15,17 +15,17 @@ importers:
         specifier: link:../remote
         version: link:../remote
       '@allied/tokens':
-        specifier: github:Allied-Mastercomputer/roselle#v0.13.0&path:/web/tokens
-        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens
+        specifier: github:Allied-Mastercomputer/roselle#v0.14.0&path:/design/tokens
+        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens
       '@allied/ui':
-        specifier: github:Allied-Mastercomputer/roselle#v0.13.0&path:/web/ui
-        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/ui(@shikijs/themes@3.23.0)(@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(react@19.3.1)(supports-color@7.2.0)(unified@11.0.5))(class-variance-authority@0.7.1)(clsx@2.1.1)(cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(streamdown@2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0))(tailwind-merge@3.7.3)
+        specifier: github:Allied-Mastercomputer/roselle#v0.14.0&path:/design/ui
+        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/ui(@shikijs/themes@3.23.0)(@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(react@19.3.1)(supports-color@7.2.0)(unified@11.0.5))(class-variance-authority@0.7.1)(clsx@2.1.1)(cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(streamdown@2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0))(tailwind-merge@3.7.3)
       '@allied/web-config':
-        specifier: github:Allied-Mastercomputer/roselle#v0.13.0&path:/web/config
-        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/config(@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens)(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.2)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(supports-color@7.2.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))
+        specifier: github:Allied-Mastercomputer/roselle#v0.14.0&path:/design/tooling/config
+        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tooling/config(@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens)(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.2)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(supports-color@7.2.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))
       '@allied/workshop':
-        specifier: github:Allied-Mastercomputer/roselle#v0.13.0&path:/web/workshop
-        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/workshop(@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens)(@storybook/react-vite@11.0.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)))(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: github:Allied-Mastercomputer/roselle#v0.14.0&path:/design/tooling/workshop
+        version: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tooling/workshop(@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens)(@storybook/react-vite@11.0.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)))(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@fontsource-variable/geist':
         specifier: 5.3.1
         version: 5.3.1
@@ -110,13 +110,13 @@ importers:
 
 packages:
 
-  '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens':
-    resolution: {gitHosted: true, integrity: sha512-jul2VvAjWK0iMbXg1ZlRhW3OUYBRQgvFNsKhcTQVgeMG0KZgMygL7nXNa4yhxY7c0wxt3mLZb44plWyUuDkx0Q==, path: /web/tokens, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15}
-    version: 0.13.0
+  '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens':
+    resolution: {gitHosted: true, integrity: sha512-HFuuIAH/NEt6rg4RBnaVib9GB47c+xab18aNASPfEW39ity8IfTi+fG+eVL1LX69N9DX3XhQLyijPZ6BINp9WQ==, path: /design/tokens, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215}
+    version: 0.14.0
 
-  '@allied/ui@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/ui':
-    resolution: {gitHosted: true, integrity: sha512-jul2VvAjWK0iMbXg1ZlRhW3OUYBRQgvFNsKhcTQVgeMG0KZgMygL7nXNa4yhxY7c0wxt3mLZb44plWyUuDkx0Q==, path: /web/ui, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15}
-    version: 0.13.0
+  '@allied/ui@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/ui':
+    resolution: {gitHosted: true, integrity: sha512-HFuuIAH/NEt6rg4RBnaVib9GB47c+xab18aNASPfEW39ity8IfTi+fG+eVL1LX69N9DX3XhQLyijPZ6BINp9WQ==, path: /design/ui, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215}
+    version: 0.14.0
     peerDependencies:
       '@streamdown/cjk': ^1.0.5
       class-variance-authority: ^0.7.1
@@ -130,9 +130,9 @@ packages:
       streamdown: ^2.8.0
       tailwind-merge: ^3.7.3
 
-  '@allied/web-config@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/config':
-    resolution: {gitHosted: true, integrity: sha512-jul2VvAjWK0iMbXg1ZlRhW3OUYBRQgvFNsKhcTQVgeMG0KZgMygL7nXNa4yhxY7c0wxt3mLZb44plWyUuDkx0Q==, path: /web/config, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15}
-    version: 0.13.0
+  '@allied/web-config@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tooling/config':
+    resolution: {gitHosted: true, integrity: sha512-HFuuIAH/NEt6rg4RBnaVib9GB47c+xab18aNASPfEW39ity8IfTi+fG+eVL1LX69N9DX3XhQLyijPZ6BINp9WQ==, path: /design/tooling/config, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215}
+    version: 0.14.0
     hasBin: true
     peerDependencies:
       '@allied/tokens': '*'
@@ -161,9 +161,9 @@ packages:
       vitest:
         optional: true
 
-  '@allied/workshop@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/workshop':
-    resolution: {gitHosted: true, integrity: sha512-jul2VvAjWK0iMbXg1ZlRhW3OUYBRQgvFNsKhcTQVgeMG0KZgMygL7nXNa4yhxY7c0wxt3mLZb44plWyUuDkx0Q==, path: /web/workshop, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15}
-    version: 0.13.0
+  '@allied/workshop@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tooling/workshop':
+    resolution: {gitHosted: true, integrity: sha512-HFuuIAH/NEt6rg4RBnaVib9GB47c+xab18aNASPfEW39ity8IfTi+fG+eVL1LX69N9DX3XhQLyijPZ6BINp9WQ==, path: /design/tooling/workshop, tarball: https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215}
+    version: 0.14.0
     hasBin: true
     peerDependencies:
       '@allied/tokens': '*'
@@ -3935,9 +3935,9 @@ packages:
 
 snapshots:
 
-  '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens': {}
+  '@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens': {}
 
-  '@allied/ui@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/ui(@shikijs/themes@3.23.0)(@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(react@19.3.1)(supports-color@7.2.0)(unified@11.0.5))(class-variance-authority@0.7.1)(clsx@2.1.1)(cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(streamdown@2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0))(tailwind-merge@3.7.3)':
+  '@allied/ui@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/ui(@shikijs/themes@3.23.0)(@streamdown/cjk@1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(react@19.3.1)(supports-color@7.2.0)(unified@11.0.5))(class-variance-authority@0.7.1)(clsx@2.1.1)(cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1))(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(streamdown@2.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0))(tailwind-merge@3.7.3)':
     dependencies:
       '@pierre/diffs': 1.7.3(@shikijs/themes@3.23.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@streamdown/cjk': 1.0.5(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(react@19.3.1)(supports-color@7.2.0)(unified@11.0.5)
@@ -3955,7 +3955,7 @@ snapshots:
     transitivePeerDependencies:
       - '@shikijs/themes'
 
-  '@allied/web-config@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/config(@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens)(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.2)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(supports-color@7.2.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))':
+  '@allied/web-config@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tooling/config(@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens)(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.2)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(supports-color@7.2.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))':
     dependencies:
       '@eslint/js': 10.0.1(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
       '@tailwindcss/vite': 4.3.5(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))
@@ -3974,7 +3974,7 @@ snapshots:
       typescript-eslint: 8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       vite: 8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)
     optionalDependencies:
-      '@allied/tokens': https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens
+      '@allied/tokens': https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens
       eslint: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
       prettier: 3.10.2
       storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
@@ -4006,9 +4006,9 @@ snapshots:
       - prettier-plugin-svelte
       - supports-color
 
-  '@allied/workshop@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/workshop(@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens)(@storybook/react-vite@11.0.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)))(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@allied/workshop@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tooling/workshop(@allied/tokens@https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens)(@storybook/react-vite@11.0.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)))(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@allied/tokens': https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/1b9cdfa7b0cccc701b06d08f214d09e0952f6c15#path:/web/tokens
+      '@allied/tokens': https://codeload.github.com/Allied-Mastercomputer/roselle/tar.gz/035f4b2dac4cf41fb54414593502e9e03d8ba215#path:/design/tokens
       '@storybook/react-vite': 11.0.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))
       axe-core: 4.14.1
       react: 19.3.1

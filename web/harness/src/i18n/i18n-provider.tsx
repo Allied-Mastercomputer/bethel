@@ -29,5 +29,5 @@ export function I18nProvider({
 
   const value = useMemo(() => ({ language, t }), [language, t]);
 
-  return <I18nContext value={value}>{children}</I18nContext>;
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

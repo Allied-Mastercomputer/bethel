@@ -19,11 +19,11 @@ function setup(extra: Partial<HarnessConfig>, onOpenPalette?: () => void) {
   };
   const wrap = (node: ReactNode) => (
     <I18nProvider catalogs={harnessCatalogs}>
-      <HarnessContext value={config}>
+      <HarnessContext.Provider value={config}>
         <TooltipProvider>
           <MemoryRouter>{node}</MemoryRouter>
         </TooltipProvider>
-      </HarnessContext>
+      </HarnessContext.Provider>
     </I18nProvider>
   );
   render(wrap(<Sidebar mode="expanded" {...(onOpenPalette ? { onOpenPalette } : {})} />));

@@ -98,11 +98,11 @@ export function Stage({
           <I18nProvider catalogs={harnessCatalogs}>
             <TooltipProvider>
               <ConfirmProvider>
-                <AppearanceContext value={{ appearance, schema: lookSchema, update }}>
+                <AppearanceContext.Provider value={{ appearance, schema: lookSchema, update }}>
                   <PanelRegistryProvider kinds={[]}>
                     <ToolPreviewProvider previews={[]}>{children}</ToolPreviewProvider>
                   </PanelRegistryProvider>
-                </AppearanceContext>
+                </AppearanceContext.Provider>
                 {toaster && <Toaster />}
               </ConfirmProvider>
             </TooltipProvider>

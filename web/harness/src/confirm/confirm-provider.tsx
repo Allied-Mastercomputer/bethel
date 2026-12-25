@@ -40,7 +40,7 @@ export function ConfirmProvider({ children }: { readonly children: ReactNode }) 
   );
 
   return (
-    <ConfirmContext value={ask}>
+    <ConfirmContext.Provider value={ask}>
       {children}
       <AlertDialog
         open={pending !== null}
@@ -70,6 +70,6 @@ export function ConfirmProvider({ children }: { readonly children: ReactNode }) 
           </AlertDialogContent>
         )}
       </AlertDialog>
-    </ConfirmContext>
+    </ConfirmContext.Provider>
   );
 }

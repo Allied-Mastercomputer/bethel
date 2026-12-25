@@ -35,9 +35,9 @@ export function AppFrame() {
     createLayoutStore(localStorage, (query) => matchMedia(query), readFrameSizes()),
   );
   return (
-    <LayoutContext value={store}>
+    <LayoutContext.Provider value={store}>
       <FrameBody />
-    </LayoutContext>
+    </LayoutContext.Provider>
   );
 }
 
@@ -87,7 +87,7 @@ function FrameBody() {
   } as CSSProperties;
 
   return (
-    <ReturnPathContext value={returnPath}>
+    <ReturnPathContext.Provider value={returnPath}>
       <div
         className="app-frame bg-surface-sunken pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-text-primary"
         data-sidebar={mode}
@@ -128,11 +128,11 @@ function FrameBody() {
               onTogglePanel={panel.toggle}
             />
             <main data-scroller="" className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-              <CrumbSlotContext value={crumbSlot}>
-                <ActionSlotContext value={actionSlot}>
+              <CrumbSlotContext.Provider value={crumbSlot}>
+                <ActionSlotContext.Provider value={actionSlot}>
                   <Outlet />
-                </ActionSlotContext>
-              </CrumbSlotContext>
+                </ActionSlotContext.Provider>
+              </CrumbSlotContext.Provider>
             </main>
           </div>
           {panelOpen && (
@@ -181,7 +181,7 @@ function FrameBody() {
         </Sheet>
         <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       </div>
-    </ReturnPathContext>
+    </ReturnPathContext.Provider>
   );
 }
 

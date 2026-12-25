@@ -38,5 +38,5 @@ export function AppearanceProvider({
   }, []);
 
   const value = useMemo(() => ({ appearance, schema, update }), [appearance, schema, update]);
-  return <AppearanceContext value={value}>{children}</AppearanceContext>;
+  return <AppearanceContext.Provider value={value}>{children}</AppearanceContext.Provider>;
 }

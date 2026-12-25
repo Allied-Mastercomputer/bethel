@@ -12,7 +12,7 @@ export function PanelRegistryProvider({
   readonly children: ReactNode;
 }) {
   const byKind = useMemo(() => new Map(kinds.map((kind) => [kind.kind, kind])), [kinds]);
-  return <PanelRegistryContext value={byKind}>{children}</PanelRegistryContext>;
+  return <PanelRegistryContext.Provider value={byKind}>{children}</PanelRegistryContext.Provider>;
 }
 
 /** The registered tab kinds, by kind. */

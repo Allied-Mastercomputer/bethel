@@ -10,5 +10,5 @@ export function ApiProvider({
   readonly connection: ApiConnection;
   readonly children: ReactNode;
 }) {
-  return <ApiContext value={connection}>{children}</ApiContext>;
+  return <ApiContext.Provider value={connection}>{children}</ApiContext.Provider>;
 }

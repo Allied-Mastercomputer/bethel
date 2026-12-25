@@ -37,7 +37,7 @@ export function ToolPreviewProvider({
     }
     return map;
   }, [previews]);
-  return <ToolPreviewContext value={byTool}>{children}</ToolPreviewContext>;
+  return <ToolPreviewContext.Provider value={byTool}>{children}</ToolPreviewContext.Provider>;
 }
 
 /** The previews registered for a tool name; none for a tool no feature knows. */
