@@ -10,6 +10,7 @@ repository.workspace = true
 [dependencies]
 am-remote = { path = "../am-remote", features = ["ts"] }
 am-session-api = { path = "../am-session-api" }
+am-settings-api = { path = "../am-settings-api" }
 schemars.workspace = true
 serde.workspace = true
 ts-rs.workspace = true

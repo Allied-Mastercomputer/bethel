@@ -4,10 +4,11 @@
 use crate::error::{REFUSED, STALE};
 use crate::profile::ModelRoute;
 use crate::runner::RunnerId;
-use crate::setting::{RunnerSettingContent, SettingRevision};
+use crate::setting::RunnerSettingContent;
 use crate::MODELS;
 use am_remote::{ErrorDoc, Group, Kind, Method, RequestId, Risk};
 use am_session_api::WorkspaceId;
+use am_settings_api::SettingRevision;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

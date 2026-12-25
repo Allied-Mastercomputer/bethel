@@ -1,0 +1,425 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "two-files",
+      "result": {
+        "ok": {
+          "groups": [
+            {
+              "about": "How far a run goes by itself.",
+              "id": "runs",
+              "settings": [
+                {
+                  "about": "At or over it the run stops and can go on.",
+                  "block": null,
+                  "counts": "next_run",
+                  "default": null,
+                  "key": "runs.max_cost_usd",
+                  "layer": null,
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "kind": "number",
+                    "max": null,
+                    "min": 0.0,
+                    "unit": "USD"
+                  },
+                  "sources": [],
+                  "title": "Most a run may cost",
+                  "value": null,
+                  "without": "no limit",
+                  "writable": true
+                },
+                {
+                  "about": "How often a failed step is tried again.",
+                  "block": null,
+                  "counts": "next_run",
+                  "default": {
+                    "kind": "whole",
+                    "number": 2
+                  },
+                  "key": "runs.retries",
+                  "layer": "project",
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "kind": "whole",
+                    "max": 9,
+                    "min": 0,
+                    "unit": "times"
+                  },
+                  "sources": [
+                    {
+                      "layer": "user",
+                      "skipped": false,
+                      "value": {
+                        "kind": "whole",
+                        "number": 3
+                      },
+                      "written": "3"
+                    },
+                    {
+                      "layer": "project",
+                      "skipped": false,
+                      "value": {
+                        "kind": "whole",
+                        "number": 5
+                      },
+                      "written": "5"
+                    }
+                  ],
+                  "title": "Tries",
+                  "value": {
+                    "kind": "whole",
+                    "number": 5
+                  },
+                  "without": null,
+                  "writable": true
+                },
+                {
+                  "about": "What the run does then.",
+                  "block": null,
+                  "counts": "next_run",
+                  "default": {
+                    "kind": "text",
+                    "text": "ask"
+                  },
+                  "key": "runs.on_failure",
+                  "layer": null,
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "choices": [
+                      {
+                        "label": "Ask me",
+                        "value": "ask"
+                      },
+                      {
+                        "label": "Fail the run",
+                        "value": "fail"
+                      }
+                    ],
+                    "kind": "one_of"
+                  },
+                  "sources": [],
+                  "title": "When tries run out",
+                  "value": {
+                    "kind": "text",
+                    "text": "ask"
+                  },
+                  "without": null,
+                  "writable": true
+                },
+                {
+                  "about": "Runs when a run stops or ends.",
+                  "block": null,
+                  "counts": "next_run",
+                  "default": null,
+                  "key": "notify.command",
+                  "layer": "user",
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": true,
+                  "note": "It starts a program, so it is changed in the file only",
+                  "problem": null,
+                  "shape": {
+                    "kind": "text"
+                  },
+                  "sources": [
+                    {
+                      "layer": "user",
+                      "skipped": false,
+                      "value": {
+                        "kind": "text",
+                        "text": "notify-send notes"
+                      },
+                      "written": "\"notify-send notes\""
+                    }
+                  ],
+                  "title": "Notify command",
+                  "value": {
+                    "kind": "text",
+                    "text": "notify-send notes"
+                  },
+                  "without": null,
+                  "writable": false
+                }
+              ],
+              "title": "Runs"
+            },
+            {
+              "about": "How notes are kept and found.",
+              "id": "notes",
+              "settings": [
+                {
+                  "about": "These changes wait for your answer; the others are made at once.",
+                  "block": null,
+                  "counts": "now",
+                  "default": {
+                    "items": [
+                      "remove"
+                    ],
+                    "kind": "list"
+                  },
+                  "key": "notes.ask_first",
+                  "layer": null,
+                  "layers": [
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "choices": [
+                      {
+                        "label": "Add a note",
+                        "value": "add"
+                      },
+                      {
+                        "label": "Merge two notes",
+                        "value": "merge"
+                      },
+                      {
+                        "label": "Remove a note",
+                        "value": "remove"
+                      }
+                    ],
+                    "kind": "some_of"
+                  },
+                  "sources": [],
+                  "title": "Ask me first",
+                  "value": {
+                    "items": [
+                      "remove"
+                    ],
+                    "kind": "list"
+                  },
+                  "without": null,
+                  "writable": true
+                },
+                {
+                  "about": "Folders that are never read.",
+                  "block": null,
+                  "counts": "next_run",
+                  "default": {
+                    "items": [],
+                    "kind": "list"
+                  },
+                  "key": "notes.skip",
+                  "layer": null,
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "kind": "list"
+                  },
+                  "sources": [],
+                  "title": "Skip",
+                  "value": {
+                    "items": [],
+                    "kind": "list"
+                  },
+                  "without": null,
+                  "writable": true
+                },
+                {
+                  "about": "Suggest links between notes.",
+                  "block": null,
+                  "counts": "next_run",
+                  "default": {
+                    "kind": "flag",
+                    "on": true
+                  },
+                  "key": "notes.links",
+                  "layer": null,
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "kind": "flag"
+                  },
+                  "sources": [],
+                  "title": "Link notes",
+                  "value": {
+                    "kind": "flag",
+                    "on": true
+                  },
+                  "without": null,
+                  "writable": true
+                },
+                {
+                  "about": "Where new notes go.",
+                  "block": null,
+                  "counts": "next_run",
+                  "default": {
+                    "kind": "text",
+                    "text": "inbox"
+                  },
+                  "key": "notes.folder",
+                  "layer": null,
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "kind": "path"
+                  },
+                  "sources": [],
+                  "title": "Folder",
+                  "value": {
+                    "kind": "text",
+                    "text": "inbox"
+                  },
+                  "without": null,
+                  "writable": true
+                },
+                {
+                  "about": "The server that finds notes by meaning.",
+                  "block": "search",
+                  "counts": "restart",
+                  "default": null,
+                  "key": "search.url",
+                  "layer": null,
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "kind": "text"
+                  },
+                  "sources": [],
+                  "title": "Search server",
+                  "value": null,
+                  "without": "search by words only",
+                  "writable": true
+                },
+                {
+                  "about": "The model that server uses.",
+                  "block": "search",
+                  "counts": "restart",
+                  "default": null,
+                  "key": "search.model",
+                  "layer": null,
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "kind": "text"
+                  },
+                  "sources": [],
+                  "title": "Search model",
+                  "value": null,
+                  "without": "search by words only",
+                  "writable": true
+                },
+                {
+                  "about": "The variable that holds the server's key.",
+                  "block": null,
+                  "counts": "next_run",
+                  "default": null,
+                  "key": "search.key_env",
+                  "layer": null,
+                  "layers": [
+                    "user",
+                    "project"
+                  ],
+                  "needs_trust": false,
+                  "note": null,
+                  "problem": null,
+                  "shape": {
+                    "kind": "variable"
+                  },
+                  "sources": [],
+                  "title": "Search key",
+                  "value": null,
+                  "without": null,
+                  "writable": true
+                }
+              ],
+              "title": "Notes"
+            }
+          ],
+          "layers": [
+            {
+              "id": "defaults",
+              "note": "Built into the harness",
+              "path": null,
+              "revision": "e3b0c44298fc1c14",
+              "title": "Defaults",
+              "trusted": true,
+              "writable": false
+            },
+            {
+              "id": "user",
+              "note": null,
+              "path": "/home/ada/.config/notes/config.toml",
+              "revision": "4f1c2a9be07d3356",
+              "title": "This machine",
+              "trusted": true,
+              "writable": true
+            },
+            {
+              "id": "project",
+              "note": null,
+              "path": "/home/ada/garden/notes.toml",
+              "revision": "9b0d77e1c2f4a865",
+              "title": "Project",
+              "trusted": true,
+              "writable": true
+            }
+          ],
+          "problems": []
+        }
+      }
+    },
+    {
+      "args": {
+        "workspace": "draft"
+      },
+      "name": "unreadable",
+      "result": {
+        "error": {
+          "code": "settings/refused",
+          "message": "/home/ada/draft/notes.toml: expected a value at line 4"
+        }
+      }
+    }
+  ],
+  "method": "harness/settings/get"
+}

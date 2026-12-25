@@ -25,6 +25,7 @@ pub const MODELS: Group = Group {
     logic: Place::new("zaratul", "am-routing"),
 };
 
+pub use am_settings_api::SettingRevision;
 pub use error::ModelErrorCode;
 pub use profile::{
     ExplainRoutes, ListLayers, ListProfiles, ModelAlias, ModelCaller, ModelExplain, ModelExplainParams,
@@ -36,7 +37,7 @@ pub use runner::{
     RunnerId, RunnerKey, RunnerKind, RunnerModel, RunnerModels, RunnerModelsOf, RunnerOffer, RunnerRow, RunnerState,
     RunnerTest, RunnerUse, TestRunner,
 };
-pub use setting::{RunnerSetting, RunnerSettingContent, RunnerSettingInfo, RunnerSettingShape, SettingRevision};
+pub use setting::{RunnerSetting, RunnerSettingContent, RunnerSettingInfo, RunnerSettingShape};
 pub use write::{
     ModelChanged, ModelRemoveProfileParams, ModelRemoveRouteParams, ModelRemoveRunnerParams, ModelSetRouteParams,
     ModelSetRunnerParams, ModelUseProfileParams, RemoveProfile, RemoveRoute, RemoveRunner, RunnerChange,

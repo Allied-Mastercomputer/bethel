@@ -67,6 +67,10 @@ import type { SessionRow } from "./SessionRow.ts";
 import type { SessionSettings } from "./SessionSettings.ts";
 import type { SessionUsage } from "./SessionUsage.ts";
 import type { SessionUsageParams } from "./SessionUsageParams.ts";
+import type { SettingsChangeParams } from "./SettingsChangeParams.ts";
+import type { SettingsChanged } from "./SettingsChanged.ts";
+import type { SettingsReadParams } from "./SettingsReadParams.ts";
+import type { SettingsView } from "./SettingsView.ts";
 import type { SlashCommand } from "./SlashCommand.ts";
 
 /** The unary methods by name: their params and result. */
@@ -161,6 +165,10 @@ export type Methods = {
   "harness/session/revert": { params: SessionRevertParams; result: Accepted };
   /** Reads what a session has used: tokens and cost for each turn and in total, and how full the model's context is. */
   "harness/session/usage": { params: SessionUsageParams; result: SessionUsage };
+  /** Reads the settings the harness lets a person change, in the groups a settings screen shows, with the value each layer gives them. */
+  "harness/settings/get": { params: SettingsReadParams; result: SettingsView };
+  /** Changes settings in one layer: sets them, or resets them so that the layer below holds again. */
+  "harness/settings/set": { params: SettingsChangeParams; result: SettingsChanged };
 };
 
 /** What each unary method does: a query, or a command with its risk. */
@@ -210,6 +218,8 @@ export const METHODS = {
   "harness/session/retry": { kind: "command", risk: "spends" },
   "harness/session/revert": { kind: "command", risk: "destructive" },
   "harness/session/usage": { kind: "query" },
+  "harness/settings/get": { kind: "query" },
+  "harness/settings/set": { kind: "command", risk: "plain" },
 } as const satisfies { readonly [M in keyof Methods]: Kind };
 
 /** The streams by name: their params, their items and what the client may send. */

@@ -1,0 +1,127 @@
+{
+  "examples": [
+    {
+      "args": {
+        "changes": [
+          {
+            "key": "runs.max_cost_usd",
+            "value": {
+              "kind": "number",
+              "number": 2.5
+            }
+          }
+        ],
+        "layer": "user",
+        "request_id": "r-1",
+        "revision": "4f1c2a9be07d3356"
+      },
+      "name": "set",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "problems": [],
+          "revision": "0a6e51c7d29b8f40"
+        }
+      }
+    },
+    {
+      "args": {
+        "changes": [
+          {
+            "key": "runs.retries",
+            "value": null
+          }
+        ],
+        "layer": "user",
+        "request_id": "r-1",
+        "revision": "4f1c2a9be07d3356"
+      },
+      "name": "reset",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "problems": [],
+          "revision": "c8127be5a3f06d91"
+        }
+      }
+    },
+    {
+      "args": {
+        "changes": [
+          {
+            "key": "search.url",
+            "value": {
+              "kind": "text",
+              "text": "http://127.0.0.1:8100"
+            }
+          },
+          {
+            "key": "search.model",
+            "value": {
+              "kind": "text",
+              "text": "embed-small"
+            }
+          }
+        ],
+        "layer": "user",
+        "request_id": "r-1",
+        "revision": "4f1c2a9be07d3356"
+      },
+      "name": "together",
+      "result": {
+        "ok": {
+          "layer": "user",
+          "problems": [],
+          "revision": "71d9e4b20c5f8a36"
+        }
+      }
+    },
+    {
+      "args": {
+        "changes": [
+          {
+            "key": "runs.max_cost_usd",
+            "value": {
+              "kind": "number",
+              "number": 2.5
+            }
+          }
+        ],
+        "layer": "user",
+        "request_id": "r-1",
+        "revision": "0000000000000000"
+      },
+      "name": "stale",
+      "result": {
+        "error": {
+          "code": "settings/stale",
+          "message": "the user layer changed since it was read; read it again"
+        }
+      }
+    },
+    {
+      "args": {
+        "changes": [
+          {
+            "key": "notify.command",
+            "value": {
+              "kind": "text",
+              "text": "anything"
+            }
+          }
+        ],
+        "layer": "user",
+        "request_id": "r-1",
+        "revision": "4f1c2a9be07d3356"
+      },
+      "name": "in-the-file-only",
+      "result": {
+        "error": {
+          "code": "settings/refused",
+          "message": "notify.command starts a program; change it in /home/ada/.config/notes/config.toml"
+        }
+      }
+    }
+  ],
+  "method": "harness/settings/set"
+}

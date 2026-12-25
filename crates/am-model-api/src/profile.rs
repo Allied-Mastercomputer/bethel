@@ -2,10 +2,10 @@
 
 use crate::error::{NO_PROFILE, UNREADABLE};
 use crate::runner::{RunnerId, RunnerUse};
-use crate::setting::SettingRevision;
 use crate::MODELS;
 use am_remote::{ErrorDoc, Group, Kind, Method};
 use am_session_api::{Effort, WorkspaceId};
+use am_settings_api::SettingRevision;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

@@ -1,0 +1,21 @@
+[package]
+name = "am-settings-api"
+description = "The settings contract of a harness API: reading and changing what a harness lets a person set, its types, error codes and fixtures"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+am-remote = { path = "../am-remote", features = ["ts"] }
+am-session-api = { path = "../am-session-api" }
+schemars.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

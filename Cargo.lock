@@ -50,6 +50,7 @@ dependencies = [
  "am-project-api",
  "am-remote",
  "am-session-api",
+ "am-settings-api",
  "schemars",
  "serde",
  "serde_json",
@@ -132,6 +133,18 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+ "ts-rs",
+]
+
+[[package]]
+name = "am-settings-api"
+version = "0.15.0"
+dependencies = [
+ "am-remote",
+ "am-session-api",
+ "schemars",
+ "serde",
+ "serde_json",
  "ts-rs",
 ]
 
