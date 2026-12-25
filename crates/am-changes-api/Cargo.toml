@@ -1,0 +1,24 @@
+[package]
+name = "am-changes-api"
+description = "The changes contract of a harness API: the stream that tells a client what to read again, its types and fixtures"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+am-remote = { path = "../am-remote", features = ["ts"] }
+am-project-api = { path = "../am-project-api" }
+am-run-api = { path = "../am-run-api" }
+am-session-api = { path = "../am-session-api" }
+am-session-proto = { path = "../am-session-proto", features = ["schema", "ts"] }
+schemars.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

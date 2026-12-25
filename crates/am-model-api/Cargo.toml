@@ -16,6 +16,7 @@ serde.workspace = true
 ts-rs.workspace = true
 
 [dev-dependencies]
+am-changes-api = { path = "../am-changes-api" }
 am-project-api = { path = "../am-project-api" }
 am-run-api = { path = "../am-run-api" }
 serde_json.workspace = true

@@ -24,6 +24,7 @@ of [roselle](https://github.com/Allied-Mastercomputer/roselle) and
 | `am-project-api` | The projects of a harness API: the `harness/project/*` methods that list, open, pin and forget the projects of this machine, and show what a project would start before the person trusts it, with their error codes and fixtures. |
 | `am-settings-api` | The settings of a harness API: the `harness/settings/*` methods that read and change what a harness lets a person set (what each setting takes, the file that sets it, what a reset brings back), with their error codes and fixtures. |
 | `am-run-api` | The runs of a harness API: the `harness/run/*` methods that list, read, stop and go on with runs and the `harness/run/follow` stream, with their error codes and fixtures. A run tells its head, steps, units and limits in the same words everywhere; a harness names its own parts beside them with `RunParts`. |
+| `am-changes-api` | The changes of a harness API: the `harness/changes/follow` stream that tells a client which run, session, settings or project changed, so it reads again only that, and whether it missed anything while it was away. A harness names its own changes beside them with `ChangeParts`. |
 | `am-remote-client` | The blocking client of an `am-remote` API: typed calls and streams, in process over a host router or to a server over HTTP and one WebSocket with its token, and `ContractSessions`, the `SessionClient` port over the session contract, so an agent screen drives a host in another process unchanged. |
 | `am-mcp-server` | The protocol parts of an MCP tool server over stdio, with no SDK: the line filter in front of the SDK (parse, request and method errors, unknown tools, a lenient `initialize`) and the protocol versions, the portable cut of a tool schema with the MCP annotations of the tool's `Effect`, the byte size a model reads of a tool, and the check of arguments against the full schema with typed refusals. |
 | `am-agent-view` | The agent screen: the transcript of a session (streamed text, thinking, tool cards, diffs, questions), the composer and the approval layer. |
@@ -58,18 +59,18 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0", features = ["ts"] }
-am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-system-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-model-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-settings-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-project-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-run-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
-am-mcp-server = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.18.0" }
+am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0", features = ["ts"] }
+am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-system-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-model-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-settings-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-project-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-run-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-mcp-server = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
 ```
 
 The web packages are TypeScript sources taken by tag and path (pnpm):

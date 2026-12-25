@@ -1,0 +1,133 @@
+{
+  "scripts": [
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "change": {
+              "type": "ready"
+            },
+            "mark": "5f2c-41"
+          }
+        },
+        {
+          "seq": 2,
+          "value": {
+            "change": {
+              "head": {
+                "can_cancel": false,
+                "can_resume": false,
+                "continued_by": null,
+                "cost_micros": 710000,
+                "ended": null,
+                "id": "run-7",
+                "note": null,
+                "started": "2026-12-24T08:51:00Z",
+                "status": "waiting",
+                "step": "2-check",
+                "title": "Write notes 1 to 3",
+                "tokens": {
+                  "cache_read": 88000,
+                  "cache_write": 9100,
+                  "input": 21400,
+                  "output": 5200
+                },
+                "waits_for": {
+                  "kind": "answer",
+                  "limit": null,
+                  "question": "q-12",
+                  "text": "Which of the two dates is right?"
+                }
+              },
+              "type": "run",
+              "workspace": "garden"
+            },
+            "mark": "5f2c-42"
+          }
+        },
+        {
+          "seq": 3,
+          "value": {
+            "change": {
+              "session": "s2",
+              "state": "waiting",
+              "type": "session",
+              "unread": false,
+              "waiting": "approval",
+              "workspace": "garden"
+            },
+            "mark": "5f2c-43"
+          }
+        },
+        {
+          "seq": 4,
+          "value": {
+            "change": {
+              "project": "p-garden",
+              "type": "projects"
+            },
+            "mark": "5f2c-44"
+          }
+        },
+        {
+          "seq": 5,
+          "value": {
+            "change": {
+              "type": "settings",
+              "workspace": null
+            },
+            "mark": "5f2c-45"
+          }
+        },
+        {
+          "seq": 6,
+          "value": {
+            "change": {
+              "session": "s1",
+              "type": "session_gone",
+              "workspace": null
+            },
+            "mark": "5f2c-46"
+          }
+        }
+      ],
+      "name": "every-workspace",
+      "params": {}
+    },
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "change": {
+              "type": "ready"
+            },
+            "mark": "5f2c-46"
+          }
+        },
+        {
+          "seq": 2,
+          "value": {
+            "change": {
+              "type": "settings",
+              "workspace": "garden"
+            },
+            "mark": "5f2c-47"
+          }
+        }
+      ],
+      "name": "one-workspace",
+      "params": {
+        "workspace": "garden"
+      }
+    }
+  ],
+  "stream": "harness/changes/follow"
+}

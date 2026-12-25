@@ -132,7 +132,7 @@ in
       inherit pkgs;
       pname = "${name}-web-storybook";
       root = ../web/storybook;
-      hash = "sha256-t89UOZaNBDjE+ts0ifcyEhZfBLSjonlDAxbi/O57okY=";
+      hash = "sha256-S7ZKv8dWDqT6mFfRc+zcUlCO1lxVN6M5CUC4F5LhO4E=";
     };
   };
 

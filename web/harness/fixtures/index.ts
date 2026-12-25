@@ -2,6 +2,7 @@
 import type { MethodFixture } from "../src/gen/MethodFixture.ts";
 import type { Methods, Streams } from "../src/gen/methods.ts";
 import type { StreamFixture } from "../src/gen/StreamFixture.ts";
+import harnessChangesFollow from "./harness/changes/follow.json" with { type: "json" };
 import harnessModelExplain from "./harness/model/explain.json" with { type: "json" };
 import harnessModelKinds from "./harness/model/kinds.json" with { type: "json" };
 import harnessModelLayers from "./harness/model/layers.json" with { type: "json" };
@@ -123,6 +124,7 @@ export const methodFixtures = {
 
 /** The fixture of every stream, by name. */
 export const streamFixtures = {
+  "harness/changes/follow": harnessChangesFollow,
   "harness/run/follow": harnessRunFollow,
   "harness/session/follow": harnessSessionFollow,
 } satisfies Record<keyof Streams, unknown> as unknown as StreamFixtures;
