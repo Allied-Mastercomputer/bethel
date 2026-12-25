@@ -16,9 +16,7 @@ function composer(props: Partial<ComponentProps<typeof PromptComposer>> = {}) {
           initialText=""
           running={false}
           commands={[{ name: "review", summary: "Review a page", args: null }]}
-          units={[]}
           onTextChange={vi.fn()}
-          onMention={vi.fn()}
           onSend={onSend}
           onStop={vi.fn()}
           {...props}
@@ -49,15 +47,6 @@ describe("PromptComposer", () => {
     expect(screen.getByRole("option", { name: /review/ })).toBeVisible();
     await user.keyboard("{Enter}");
     expect(field).toHaveValue("/review ");
-  });
-
-  it("sends a mentioned unit along", async () => {
-    const unit = { kind: "section", workspace: "handbook", key: "12", label: "Section12" } as const;
-    const { user, field, onSend } = composer({ units: [unit] });
-    await user.type(field, "@Se{Enter}ok{Enter}");
-    expect(onSend).toHaveBeenCalledWith(
-      expect.objectContaining({ text: "@Section12 ok", attachments: [{ type: "unit", unit }] }),
-    );
   });
 
   it("steers the agent while it works", async () => {

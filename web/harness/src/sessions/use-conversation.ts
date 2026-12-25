@@ -1,9 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
-import { useHarness } from "../harness/harness-context";
 import { useI18n } from "../i18n/i18n-context";
-import { useDebounced } from "../lib/use-debounced";
 import { panelTab } from "../panel/panel-types";
 import { usePanel } from "../panel/use-panel";
 import type { QueueActions } from "./components/dock/prompt-queue";
@@ -32,14 +30,11 @@ import {
 } from "./queries";
 import { useAcknowledge } from "./use-acknowledge";
 
-const noMentions = () => [];
-
 /** One session as its page shows it: its turns as they stream in, what waits for the reader, and every command. */
 export function useConversation(id: string) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const panel = usePanel();
-  const { useMentions = noMentions } = useHarness();
   const stream = useSessionStream(id);
   const session = followed(stream.items);
   const events = session?.events ?? [];
@@ -48,8 +43,6 @@ export function useConversation(id: string) {
   const workspace = session?.row.workspace ?? null;
   useAcknowledge(id, session?.row.unread ?? false);
 
-  const [mention, setMention] = useState<string | null>(null);
-  const units = useMentions(workspace, useDebounced(mention, 150));
   const commands = useSlashCommands(id);
 
   const prompt = usePrompt();
@@ -133,7 +126,6 @@ export function useConversation(id: string) {
     putOff,
     echoes: { shown: liveEchoes(echoes, events), drop },
     commands: commands.data ?? [],
-    units: mention === null ? [] : units,
     draft: drafts.load(id),
     actions: {
       turns,
@@ -141,7 +133,6 @@ export function useConversation(id: string) {
       queue,
       send,
       stop: () => void cancel.run({ session: id }),
-      mention: setMention,
       keepDraft: (text: string) => {
         drafts.save(id, text);
       },

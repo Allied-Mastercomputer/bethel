@@ -1,12 +1,12 @@
 import { Badge } from "@allied/ui/badge";
 import { Composer } from "@allied/ui/composer";
 import { ErrorText } from "@allied/ui/error-text";
-import { AtSignIcon, ImageIcon, XIcon, type LucideIcon } from "lucide-react";
+import { ImageIcon, XIcon } from "lucide-react";
 import { useState } from "react";
-import type { Attachment, Delivery, SlashCommand, WorkRef } from "../../../wire";
+import type { Attachment, Delivery, SlashCommand } from "../../../wire";
 import { useI18n } from "../../../i18n/i18n-context";
-import { readImage, unitAttachment, type PickedImage } from "../../model/attachments";
-import { complete, triggerAt, type Trigger } from "../../model/trigger";
+import { readImage, type PickedImage } from "../../model/attachments";
+import { commandAt, complete } from "../../model/slash-command";
 
 /** What the reader sends: the words, when they reach the agent, and what goes along. */
 export interface Outgoing {
@@ -15,22 +15,18 @@ export interface Outgoing {
   readonly attachments: Attachment[];
 }
 
-const sameUnit = (a: WorkRef) => (b: WorkRef) => a.kind === b.kind && a.key === b.key;
-
-/** One thing that goes along with the prompt, which can be taken off. */
-function AttachedChip({
-  icon: Icon,
+/** An image that goes along with the prompt, which can be taken off. */
+function ImageChip({
   name,
   onRemove,
 }: {
-  readonly icon: LucideIcon;
   readonly name: string;
   readonly onRemove: () => void;
 }) {
   const { t } = useI18n();
   return (
     <Badge variant="secondary">
-      <Icon aria-hidden />
+      <ImageIcon aria-hidden />
       {name}
       <button type="button" aria-label={t("composer.remove", { name })} onClick={onRemove}>
         <XIcon aria-hidden className="size-icon-sm" />
@@ -40,61 +36,41 @@ function AttachedChip({
 }
 
 /**
- * The composer of a conversation: `/` at the start offers the agent's commands, `@` the units of the workspace, and
- * images can be pasted. While the agent works, a prompt steers it now.
+ * The composer of a conversation: `/` at the start offers the agent's commands, and images can be pasted. While the
+ * agent works, a prompt steers it now.
  */
 export function PromptComposer({
   initialText,
   running,
   commands,
-  units,
   onTextChange,
-  onMention,
   onSend,
   onStop,
 }: {
   readonly initialText: string;
   readonly running: boolean;
   readonly commands: readonly SlashCommand[];
-  /** The units that match the mention being written. */
-  readonly units: readonly WorkRef[];
   readonly onTextChange: (text: string) => void;
-  readonly onMention: (query: string | null) => void;
   readonly onSend: (outgoing: Outgoing) => void;
   readonly onStop: () => void;
 }) {
   const { t } = useI18n();
   const [text, setText] = useState(initialText);
-  const [trigger, setTrigger] = useState<Trigger | null>(null);
-  const [mentioned, setMentioned] = useState<readonly WorkRef[]>([]);
+  /** What is typed of a command, up to the caret; null outside one. */
+  const [typed, setTyped] = useState<string | null>(null);
   const [images, setImages] = useState<readonly PickedImage[]>([]);
   const [problem, setProblem] = useState<string | null>(null);
 
-  const matching = trigger?.kind === "command" ? commands.filter(({ name }) => name.startsWith(trigger.query)) : [];
-  const items =
-    trigger?.kind === "mention"
-      ? units.map((unit) => ({ key: `${unit.kind}:${unit.key}`, label: unit.label, detail: unit.key }))
-      : matching.map(({ name, args, summary }) => ({
-          key: name,
-          label: args === null ? `/${name}` : `/${name} ${args}`,
-          detail: summary,
-        }));
-
-  const change = (next: string, found: Trigger | null) => {
+  const matching = typed === null ? [] : commands.filter(({ name }) => name.startsWith(typed));
+  const change = (next: string, command: string | null) => {
     setText(next);
     onTextChange(next);
-    setTrigger(found);
-    onMention(found?.kind === "mention" ? found.query : null);
+    setTyped(command);
   };
   const pick = (index: number) => {
-    const unit = units[index];
-    if (trigger?.kind === "mention" && unit !== undefined) {
-      setMentioned((current) => (current.some(sameUnit(unit)) ? current : [...current, unit]));
-      change(complete(text, trigger, `@${unit.label}`).text, null);
-    }
     const command = matching[index];
-    if (trigger?.kind === "command" && command !== undefined) {
-      change(complete(text, trigger, `/${command.name}`).text, null);
+    if (typed !== null && command !== undefined) {
+      change(complete(text, typed, command.name), null);
     }
   };
   const attach = async (files: Iterable<File>) => {
@@ -112,13 +88,9 @@ export function PromptComposer({
     onSend({
       text: text.trim(),
       when: "steer",
-      attachments: [
-        ...mentioned.map(unitAttachment),
-        ...images.map(({ mediaType, data }): Attachment => ({ type: "image", media_type: mediaType, data })),
-      ],
+      attachments: images.map(({ mediaType, data }): Attachment => ({ type: "image", media_type: mediaType, data })),
     });
     change("", null);
-    setMentioned([]);
     setImages([]);
   };
 
@@ -127,7 +99,7 @@ export function PromptComposer({
       <Composer
         value={text}
         onValueChange={(next, caret) => {
-          change(next, triggerAt(next, caret));
+          change(next, commandAt(next, caret));
         }}
         onSubmit={send}
         onStop={onStop}
@@ -144,38 +116,29 @@ export function PromptComposer({
         sendLabel={t("composer.send")}
         stopLabel={t("composer.cancel")}
         options={{
-          label: t(trigger?.kind === "mention" ? "composer.mentions" : "composer.commands"),
-          items,
+          label: t("composer.commands"),
+          items: matching.map(({ name, args, summary }) => ({
+            key: name,
+            label: args === null ? `/${name}` : `/${name} ${args}`,
+            detail: summary,
+          })),
           onPick: pick,
           onDismiss: () => {
             change(text, null);
           },
         }}
         attachments={
-          mentioned.length + images.length === 0 ? undefined : (
-            <>
-              {mentioned.map((unit) => (
-                <AttachedChip
-                  key={`${unit.kind}:${unit.key}`}
-                  icon={AtSignIcon}
-                  name={unit.label}
-                  onRemove={() => {
-                    setMentioned((current) => current.filter((other) => !sameUnit(unit)(other)));
-                  }}
-                />
-              ))}
-              {images.map((image, index) => (
-                <AttachedChip
+          images.length === 0
+            ? undefined
+            : images.map((image, index) => (
+                <ImageChip
                   key={`${image.name}:${String(index)}`}
-                  icon={ImageIcon}
                   name={image.name}
                   onRemove={() => {
                     setImages((current) => current.filter((other) => other !== image));
                   }}
                 />
-              ))}
-            </>
-          )
+              ))
         }
       />
       {problem !== null && <ErrorText role="alert">{problem}</ErrorText>}

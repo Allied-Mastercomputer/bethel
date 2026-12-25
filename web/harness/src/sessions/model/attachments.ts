@@ -1,5 +1,3 @@
-import type { Attachment, WorkRef } from "../../wire";
-
 /** The largest image the composer sends, in bytes. */
 export const IMAGE_LIMIT = 5 * 1024 * 1024;
 
@@ -28,9 +26,4 @@ export async function readImage(file: File): Promise<PickedImage | ImageProblem>
     binary += String.fromCharCode(byte);
   }
   return { name: file.name, mediaType: file.type, data: btoa(binary) };
-}
-
-/** A mentioned unit of a workspace as a prompt attachment. */
-export function unitAttachment(unit: WorkRef): Attachment {
-  return { type: "unit", unit: { kind: unit.kind, workspace: unit.workspace, key: unit.key, label: unit.label } };
 }

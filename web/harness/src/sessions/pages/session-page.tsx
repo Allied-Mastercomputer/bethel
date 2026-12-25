@@ -64,9 +64,7 @@ export function SessionPage() {
                   initialText={conversation.draft}
                   running={conversation.running}
                   commands={conversation.commands}
-                  units={conversation.units}
                   onTextChange={actions.keepDraft}
-                  onMention={actions.mention}
                   onSend={actions.send}
                   onStop={actions.stop}
                 />

@@ -1,7 +1,6 @@
 /** The English messages of the composer. */
 export const composer = {
-  "composer.placeholder": "Ask, or type / for commands and @ for units of the workspace",
-  "composer.mentions": "Workspace units",
+  "composer.placeholder": "Ask, or type / for commands",
   "composer.placeholder.running": "Steer the turn, or queue the next prompt",
   "composer.send": "Send",
   "composer.cancel": "Stop",

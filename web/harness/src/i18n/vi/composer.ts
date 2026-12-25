@@ -2,8 +2,7 @@ import type { composer as en } from "../en/composer";
 
 /** The Vietnamese messages of the composer. */
 export const composer = {
-  "composer.placeholder": "Hỏi agent, hoặc gõ / để dùng lệnh và @ để chọn thành phần của không gian",
-  "composer.mentions": "Thành phần của không gian",
+  "composer.placeholder": "Hỏi agent, hoặc gõ / để dùng lệnh",
   "composer.placeholder.running": "Chỉnh hướng lượt đang chạy, hoặc xếp hàng lời nhắn tiếp theo",
   "composer.send": "Gửi",
   "composer.cancel": "Dừng",

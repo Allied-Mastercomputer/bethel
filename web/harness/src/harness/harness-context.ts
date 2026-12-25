@@ -4,7 +4,7 @@ import type { PlainMessageKey } from "../i18n/messages";
 import type { PaletteAction } from "../lib/palette-action";
 import type { SessionRowMenuItem } from "../sessions/row-menu";
 import type { WorkspaceGroup } from "@allied/ui/web/workspace-menu";
-import type { ProjectRow, WorkRef } from "../wire";
+import type { ProjectRow } from "../wire";
 
 /** One entry of the main navigation. */
 export interface NavItem {
@@ -98,8 +98,8 @@ export interface Workspace {
 }
 
 /**
- * What the app gives the harness: its navigation, brand and header items, its workspaces, what the composer's `@`
- * offers, the extra palette actions, the session rows' menu and the messages of its error codes.
+ * What the app gives the harness: its navigation, brand and header items, its workspaces, the
+ * extra palette actions, the session rows' menu and the messages of its error codes.
  */
 export interface HarnessConfig {
   /** The main navigation: the places of the open workspace, and the footer entries of the app; a hook. */
@@ -124,8 +124,6 @@ export interface HarnessConfig {
   readonly sessionWords?: { readonly list: PlainMessageKey; readonly start: PlainMessageKey };
   /** How a conversation starts in a workspace (or in none); a hook. */
   readonly useSessionStart?: (workspace: string | null) => SessionStart;
-  /** The units of a workspace (or of every one) whose name holds `query`, for `@` in the composer; a hook. */
-  readonly useMentions?: (workspace: string | null, query: string | null) => readonly WorkRef[];
   /** What the palette's field says one can look for. */
   readonly palettePlaceholder?: PlainMessageKey;
   /** What the palette finds in the open workspace (its chapters, its pages); hooks, called in order on every render. */
