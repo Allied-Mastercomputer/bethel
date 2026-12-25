@@ -1,16 +1,16 @@
 import { Composer } from "@allied/ui/composer";
 import { ErrorText } from "@allied/ui/error-text";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@allied/ui/select";
 import { StartScreen, StartScreenMark } from "@allied/ui/workspace-shell";
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";
 import { PageCrumbs } from "../../frame/page-crumbs";
+import { useWorkspaceCrumb } from "../../frame/use-workspace-crumb";
 import { useHarness, type SessionStart } from "../../harness/harness-context";
 import { useI18n } from "../../i18n/i18n-context";
 import { drafts } from "../model/draft-store";
 import { firstTitle } from "../model/first-title";
-import { NO_WORKSPACE, startWorkspace } from "../model/new-session";
+import { startWorkspace } from "../model/new-session";
 import { useOpenSession, usePrompt } from "../queries";
 
 const plainStart = (): SessionStart => ({});
@@ -18,17 +18,17 @@ const noSwitch = () => null;
 
 /**
  * The start of a conversation: the question, the composer and what one may ask. The first message opens the session,
- * in the workspace the address names (`?workspace=`), the open one, or the one the reader picks, and names it.
+ * in the workspace the address names (`?workspace=`) or the open one, and names it.
  */
 export function NewSessionPage() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const message = useApiErrorMessage();
-  const { sessionWords, useSessionStart = plainStart, useWorkspaces, useWorkspaceSwitch = noSwitch } = useHarness();
-  const workspaces = useWorkspaces();
-  const [search, setSearch] = useSearchParams();
+  const { sessionWords, useSessionStart = plainStart, useWorkspaceSwitch = noSwitch } = useHarness();
+  const [search] = useSearchParams();
   const workspace = startWorkspace(search.get("workspace"), useWorkspaceSwitch()?.id);
   const start = useSessionStart(workspace);
+  const workspaceCrumb = useWorkspaceCrumb();
   const open = useOpenSession();
   const prompt = usePrompt();
   const [text, setText] = useState("");
@@ -48,7 +48,7 @@ export function NewSessionPage() {
 
   return (
     <>
-      <PageCrumbs crumbs={[{ label: t(sessionWords?.start ?? "sessions.new") }]} />
+      <PageCrumbs crumbs={[...workspaceCrumb, { label: t(sessionWords?.start ?? "sessions.new") }]} />
       <StartScreen
         title={start.title ?? t("sessions.start.title")}
         description={start.description ?? t("sessions.start.description")}
@@ -74,28 +74,6 @@ export function NewSessionPage() {
           placeholder={start.placeholder ?? t("sessions.start.placeholder")}
           sendLabel={t("sessions.start.send")}
           stopLabel={t("sessions.start.sending")}
-          tools={
-            workspaces.length > 0 && (
-              <Select
-                value={workspace ?? NO_WORKSPACE}
-                onValueChange={(picked) => {
-                  setSearch({ workspace: picked }, { replace: true });
-                }}
-              >
-                <SelectTrigger size="sm" aria-label={t("sessions.start.where")}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_WORKSPACE}>{t("sessions.noWorkspace")}</SelectItem>
-                  {workspaces.map(({ id, name }) => (
-                    <SelectItem key={id} value={id}>
-                      {name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )
-          }
         />
         {open.isError && <ErrorText>{message(open.error)}</ErrorText>}
       </StartScreen>

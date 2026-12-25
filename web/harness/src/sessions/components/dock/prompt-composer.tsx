@@ -1,10 +1,8 @@
 import { Badge } from "@allied/ui/badge";
 import { Composer } from "@allied/ui/composer";
 import { ErrorText } from "@allied/ui/error-text";
-import { IconButton } from "@allied/ui/icon-button";
-import { Segmented } from "@allied/ui/segmented";
-import { AtSignIcon, ImageIcon, PaperclipIcon, XIcon, type LucideIcon } from "lucide-react";
-import { useRef, useState, type ReactNode } from "react";
+import { AtSignIcon, ImageIcon, XIcon, type LucideIcon } from "lucide-react";
+import { useState } from "react";
 import type { Attachment, Delivery, SlashCommand, WorkRef } from "../../../wire";
 import { useI18n } from "../../../i18n/i18n-context";
 import { readImage, unitAttachment, type PickedImage } from "../../model/attachments";
@@ -16,8 +14,6 @@ export interface Outgoing {
   readonly when: Delivery;
   readonly attachments: Attachment[];
 }
-
-const deliveries = ["steer", "queue"] as const satisfies readonly Delivery[];
 
 const sameUnit = (a: WorkRef) => (b: WorkRef) => a.kind === b.kind && a.key === b.key;
 
@@ -45,14 +41,13 @@ function AttachedChip({
 
 /**
  * The composer of a conversation: `/` at the start offers the agent's commands, `@` the units of the workspace, and
- * images can be picked or pasted. While the agent works, a prompt steers it now or waits its turn.
+ * images can be pasted. While the agent works, a prompt steers it now.
  */
 export function PromptComposer({
   initialText,
   running,
   commands,
   units,
-  settings,
   onTextChange,
   onMention,
   onSend,
@@ -63,20 +58,16 @@ export function PromptComposer({
   readonly commands: readonly SlashCommand[];
   /** The units that match the mention being written. */
   readonly units: readonly WorkRef[];
-  /** The controls of the agent's settings, in the composer's bottom row. */
-  readonly settings?: ReactNode;
   readonly onTextChange: (text: string) => void;
   readonly onMention: (query: string | null) => void;
   readonly onSend: (outgoing: Outgoing) => void;
   readonly onStop: () => void;
 }) {
   const { t } = useI18n();
-  const picker = useRef<HTMLInputElement>(null);
   const [text, setText] = useState(initialText);
   const [trigger, setTrigger] = useState<Trigger | null>(null);
   const [mentioned, setMentioned] = useState<readonly WorkRef[]>([]);
   const [images, setImages] = useState<readonly PickedImage[]>([]);
-  const [when, setWhen] = useState<Delivery>("steer");
   const [problem, setProblem] = useState<string | null>(null);
 
   const matching = trigger?.kind === "command" ? commands.filter(({ name }) => name.startsWith(trigger.query)) : [];
@@ -120,7 +111,7 @@ export function PromptComposer({
   const send = () => {
     onSend({
       text: text.trim(),
-      when,
+      when: "steer",
       attachments: [
         ...mentioned.map(unitAttachment),
         ...images.map(({ mediaType, data }): Attachment => ({ type: "image", media_type: mediaType, data })),
@@ -186,34 +177,6 @@ export function PromptComposer({
             </>
           )
         }
-        tools={
-          <>
-            <IconButton size="icon-sm" label={t("composer.attach")} onClick={() => picker.current?.click()}>
-              <PaperclipIcon aria-hidden />
-            </IconButton>
-            {running ? (
-              <Segmented
-                label={t("composer.when")}
-                value={when}
-                options={deliveries.map((value) => ({ value, label: t(`composer.when.${value}`) }))}
-                onValueChange={setWhen}
-              />
-            ) : (
-              settings
-            )}
-          </>
-        }
-      />
-      <input
-        ref={picker}
-        type="file"
-        accept="image/*"
-        multiple
-        hidden
-        onChange={(event) => {
-          void attach([...(event.target.files ?? [])]);
-          event.target.value = "";
-        }}
       />
       {problem !== null && <ErrorText role="alert">{problem}</ErrorText>}
     </div>

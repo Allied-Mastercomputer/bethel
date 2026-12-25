@@ -135,7 +135,6 @@
     "./sessions/components/dock/prompt-composer": "./src/sessions/components/dock/prompt-composer.tsx",
     "./sessions/components/dock/prompt-queue": "./src/sessions/components/dock/prompt-queue.tsx",
     "./sessions/components/dock/question-request": "./src/sessions/components/dock/question-request.tsx",
-    "./sessions/components/dock/session-settings": "./src/sessions/components/dock/session-settings.tsx",
     "./sessions/components/recent-sessions": "./src/sessions/components/recent-sessions.tsx",
     "./sessions/components/session-dot": "./src/sessions/components/session-dot.tsx",
     "./sessions/components/session-menu": "./src/sessions/components/session-menu.tsx",

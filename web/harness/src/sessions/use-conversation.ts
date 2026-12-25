@@ -6,7 +6,6 @@ import { useI18n } from "../i18n/i18n-context";
 import { useDebounced } from "../lib/use-debounced";
 import { panelTab } from "../panel/panel-types";
 import { usePanel } from "../panel/use-panel";
-import type { SessionSettings } from "../wire";
 import type { QueueActions } from "./components/dock/prompt-queue";
 import type { Outgoing } from "./components/dock/prompt-composer";
 import type { RequestActions } from "./components/dock/open-request";
@@ -20,8 +19,6 @@ import {
   useAnswer,
   useApprove,
   useCancelTurn,
-  useChoices,
-  useConfigure,
   useForkSession,
   usePrompt,
   useQueueEdit,
@@ -32,7 +29,6 @@ import {
   useRevert,
   useSessionStream,
   useSlashCommands,
-  useUsage,
 } from "./queries";
 import { useAcknowledge } from "./use-acknowledge";
 
@@ -55,8 +51,6 @@ export function useConversation(id: string) {
   const [mention, setMention] = useState<string | null>(null);
   const units = useMentions(workspace, useDebounced(mention, 150));
   const commands = useSlashCommands(id);
-  const choices = useChoices(id);
-  const usage = useUsage(id, events.filter((event) => event.type === "usage").length);
 
   const prompt = usePrompt();
   const [echoes, setEchoes] = useState<readonly Echo[]>([]);
@@ -128,7 +122,6 @@ export function useConversation(id: string) {
   };
 
   const cancel = useCancelTurn();
-  const configure = useConfigure();
   return {
     error: stream.error,
     session,
@@ -136,12 +129,9 @@ export function useConversation(id: string) {
     workspace,
     running,
     title: transcript?.info?.title ?? t("session.title"),
-    usage: usage.data ?? null,
     pending: transcript === null ? [] : pendingRequests(transcript.turns),
     putOff,
     echoes: { shown: liveEchoes(echoes, events), drop },
-    settings: configure.data ?? session?.row.settings,
-    choices: choices.data,
     commands: commands.data ?? [],
     units: mention === null ? [] : units,
     draft: drafts.load(id),
@@ -151,7 +141,6 @@ export function useConversation(id: string) {
       queue,
       send,
       stop: () => void cancel.run({ session: id }),
-      configure: (settings: SessionSettings) => void configure.run({ session: id, settings }),
       mention: setMention,
       keepDraft: (text: string) => {
         drafts.save(id, text);

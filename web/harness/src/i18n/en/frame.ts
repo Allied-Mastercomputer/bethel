@@ -25,7 +25,6 @@ export const frame = {
   "panel.resize": "Resize the side panel",
   "panel.kind.diff": "Change {seq}",
   "panel.diff.gone": "This change is no longer in the session.",
-  "panel.openBeside": "Open beside",
   "panel.label": "Side panel",
   "panel.tabs": "Open items",
   "panel.closeTab": "Close {title}",

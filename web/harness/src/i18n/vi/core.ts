@@ -19,7 +19,6 @@ export const core = {
   "apiError.protocolMismatch": "Ứng dụng và máy chủ dùng hai phiên bản giao thức khác nhau.",
   "apiError.internal": "Máy chủ gặp lỗi.",
   "apiError.sessionNotFound": "Phiên này không tồn tại.",
-  "sessions.empty": "Chưa có phiên nào.",
   "apiError.sessionBusy": "Phiên đang chạy một lượt; hãy chờ lượt kết thúc hoặc huỷ nó.",
   "apiError.queueNotFound": "Lời nhắn này đã đến agent rồi.",
   "apiError.runnerNotFound": "Không có runner nào tên này.",

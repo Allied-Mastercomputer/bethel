@@ -30,8 +30,6 @@ export const keys = {
     lists: () => ["session", "list"] as const,
     list: (filter: Filter<SessionListParams> = {}) => ["session", "list", filter] as const,
     history: (session: string) => ["session", "history", session] as const,
-    choices: (session: string) => ["session", "choices", session] as const,
     commands: (session: string) => ["session", "commands", session] as const,
-    usage: (session: string) => ["session", "usage", session] as const,
   },
 };

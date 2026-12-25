@@ -1,5 +1,5 @@
 import type { SessionListParams } from "../wire";
-import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useApi } from "../api/api-context";
 import { keys } from "../api/keys";
 import { useCommand } from "../api/use-command";
@@ -128,34 +128,6 @@ export function useCancelTurn() {
       action: t("composer.cancel.action"),
     }),
   });
-}
-
-/** The models, efforts and modes a session may pick. */
-export function useChoices(session: string) {
-  const { client } = useApi();
-  return useQuery({
-    queryKey: keys.session.choices(session),
-    queryFn: () => client.harness.session.choices({ session }),
-    staleTime: Number.POSITIVE_INFINITY,
-  });
-}
-
-/**
- * A session's tokens, cost and context, per turn and in total. `turns` counts the usage events seen so far, so a
- * new one refetches while the last answer stays on screen.
- */
-export function useUsage(session: string, turns: number) {
-  const { client } = useApi();
-  return useQuery({
-    queryKey: [...keys.session.usage(session), turns],
-    queryFn: () => client.harness.session.usage({ session }),
-    placeholderData: keepPreviousData,
-  });
-}
-
-/** Sets the model, effort and mode of a session's next turns. */
-export function useConfigure() {
-  return useCommand("harness/session/configure", { invalidates: refreshLists });
 }
 
 /** Changes a queued prompt. */

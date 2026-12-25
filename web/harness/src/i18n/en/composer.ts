@@ -9,13 +9,9 @@ export const composer = {
   "composer.cancel.description":
     "What the agent has not finished is lost; changes it already made stay.",
   "composer.cancel.action": "Stop",
-  "composer.attach": "Attach images",
   "composer.remove": "Remove {name}",
   "composer.image.tooLarge": "Images up to 5 MB can be attached.",
   "composer.image.notImage": "Only images can be attached.",
-  "composer.when": "While the agent works",
-  "composer.when.steer": "Steer",
-  "composer.when.queue": "Queue",
   "composer.commands": "Commands",
   "composer.queue": "Queued",
   "composer.queue.sendNow": "Send now as a steer",

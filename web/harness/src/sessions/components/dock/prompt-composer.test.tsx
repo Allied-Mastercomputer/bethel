@@ -60,11 +60,10 @@ describe("PromptComposer", () => {
     );
   });
 
-  it("lets a prompt wait its turn while the agent works", async () => {
+  it("steers the agent while it works", async () => {
     const { user, field, onSend } = composer({ running: true });
-    await user.click(screen.getByRole("radio", { name: "Queue" }));
     await user.type(field, "next{Enter}");
-    expect(onSend).toHaveBeenCalledWith(expect.objectContaining({ when: "queue" }));
+    expect(onSend).toHaveBeenCalledWith(expect.objectContaining({ when: "steer" }));
   });
 
   it("stops the agent while nothing is written", async () => {

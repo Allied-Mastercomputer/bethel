@@ -1,6 +1,6 @@
 import { TopBar, TopShell } from "@allied/ui/app-shell";
 import { IconButton } from "@allied/ui/icon-button";
-import { SearchIcon, SettingsIcon } from "lucide-react";
+import { SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import { Outlet, useNavigate } from "react-router";
 import { useHarness } from "../harness/harness-context";
@@ -11,7 +11,7 @@ import { ConnectionBadge } from "./connection-badge";
 
 const noStatus = () => null;
 
-/** The frame of the pages before a workspace: the app's brand, what it is doing, the search and the settings. */
+/** The frame of the pages before a workspace: the app's brand, what it is doing and the settings. */
 export function TopFrame() {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -26,15 +26,6 @@ export function TopFrame() {
           <TopBar brand={brand}>
             <ConnectionBadge />
             {status}
-            <IconButton
-              size="icon-sm"
-              label={t("palette.open")}
-              onClick={() => {
-                setSearching(true);
-              }}
-            >
-              <SearchIcon aria-hidden />
-            </IconButton>
             <IconButton size="icon-sm" label={t("settings.title")} onClick={() => void navigate("/settings")}>
               <SettingsIcon aria-hidden />
             </IconButton>

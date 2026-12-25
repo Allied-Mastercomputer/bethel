@@ -4,29 +4,14 @@ import { useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";
 import { PageCrumbs } from "../../frame/page-crumbs";
 import { useWorkspaceCrumb } from "../../frame/use-workspace-crumb";
-import { useI18n } from "../../i18n/i18n-context";
-import { formatCost } from "../../lib/format";
 import { useRequiredParams } from "../../lib/use-required-params";
-import type { SessionUsage } from "../../wire";
 import { SentPrompts } from "../components/conversation/sent-prompts";
 import { Transcript } from "../components/conversation/transcript";
 import { OpenRequest } from "../components/dock/open-request";
 import { PromptComposer } from "../components/dock/prompt-composer";
 import { PromptQueue } from "../components/dock/prompt-queue";
-import { SessionSettings } from "../components/dock/session-settings";
 import { useSessionsLabel } from "../use-sessions-label";
 import { useConversation } from "../use-conversation";
-
-/** What the conversation has used: the share of the model's context, and its cost. */
-function UsageLine({ usage }: { readonly usage: SessionUsage }) {
-  const { t, language } = useI18n();
-  const { context, total } = usage;
-  const parts = [
-    context === null ? null : t("usage.percent", { percent: Math.round((context.used / context.limit) * 100) }),
-    total.cost_micros === null ? null : formatCost(total.cost_micros, language),
-  ].filter((part) => part !== null);
-  return <p className="text-label-12 text-text-tertiary tabular-nums">{parts.join(t("list.separator"))}</p>;
-}
 
 /** One conversation: its turns, and under them the composer or what the agent waits for. */
 export function SessionPage() {
@@ -36,7 +21,7 @@ export function SessionPage() {
   const [search] = useSearchParams();
   const list = useSessionsLabel();
   const conversation = useConversation(id);
-  const { session, transcript, title, settings, choices, usage, echoes, actions } = conversation;
+  const { session, transcript, title, echoes, actions } = conversation;
   const focus = Number(search.get("seq") ?? Number.NaN);
 
   return (
@@ -80,17 +65,12 @@ export function SessionPage() {
                   running={conversation.running}
                   commands={conversation.commands}
                   units={conversation.units}
-                  settings={
-                    settings &&
-                    choices && <SessionSettings settings={settings} choices={choices} onChange={actions.configure} />
-                  }
                   onTextChange={actions.keepDraft}
                   onMention={actions.mention}
                   onSend={actions.send}
                   onStop={actions.stop}
                 />
               </OpenRequest>
-              {usage !== null && <UsageLine usage={usage} />}
             </div>
           </div>
         </>

@@ -17,7 +17,6 @@ export const core = {
   "apiError.protocolMismatch": "The app and the host speak different protocol versions.",
   "apiError.internal": "The host failed.",
   "apiError.sessionNotFound": "This session does not exist.",
-  "sessions.empty": "No sessions yet.",
   "apiError.sessionBusy": "The session is in a turn; wait for it to end or cancel it.",
   "apiError.queueNotFound": "This prompt has already reached the agent.",
   "apiError.runnerNotFound": "No runner has this name.",

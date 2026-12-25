@@ -27,7 +27,6 @@ export const frame = {
   "panel.resize": "Đổi cỡ bảng bên",
   "panel.kind.diff": "Thay đổi {seq}",
   "panel.diff.gone": "Thay đổi này không còn trong phiên.",
-  "panel.openBeside": "Mở bên cạnh",
   "panel.label": "Bảng bên",
   "panel.tabs": "Mục đang mở",
   "panel.closeTab": "Đóng {title}",
