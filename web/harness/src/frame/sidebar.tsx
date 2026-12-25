@@ -69,7 +69,15 @@ export function Sidebar({
   const { t } = useI18n();
   const navigate = useNavigate();
   const rail = mode === "rail";
-  const { useNav, brand, useWorkspaceSwitch = noSwitch, useSidebarStatus = noStatus } = useHarness();
+  const {
+    useNav,
+    brand,
+    sessionWords,
+    sidebarActions,
+    useWorkspaceSwitch = noSwitch,
+    useSidebarStatus = noStatus,
+  } = useHarness();
+  const startLabel = t(sessionWords?.start ?? "sidebar.newSession");
   const nav = useNav();
   const workspace = useWorkspaceSwitch();
   const status = useSidebarStatus();
@@ -98,11 +106,12 @@ export function Sidebar({
         {onToggle && <SidebarToggle rail={rail} onToggle={onToggle} />}
       </div>
       {rail ? (
-        <IconButton label={t("sidebar.newSession")} variant="outline" className="self-center" onClick={newSession}>
+        <IconButton label={startLabel} variant="outline" className="self-center" onClick={newSession}>
           <PlusIcon aria-hidden />
         </IconButton>
       ) : (
-        <SidebarPrimary label={t("sidebar.newSession")} onClick={newSession}>
+        <SidebarPrimary label={startLabel} onClick={newSession}>
+          {sidebarActions}
           {onOpenPalette && (
             <IconButton label={t("palette.open")} variant="secondary" size="icon-sm" onClick={follow(onOpenPalette)}>
               <SearchIcon aria-hidden />

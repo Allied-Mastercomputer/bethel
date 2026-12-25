@@ -4,13 +4,16 @@ import { useAppearance } from "../../appearance/appearance-context";
 import { ThemePicker } from "../../appearance/theme-picker";
 import { useI18n } from "../../i18n/i18n-context";
 import { languages } from "../../i18n/messages";
+import { prefSchema } from "../../prefs/prefs-schema";
+import { usePref } from "../../prefs/use-pref";
 import { SettingsCard } from "../settings-card";
 import { SettingsPage } from "../settings-page";
 
-/** How the app looks on this device: its theme, light or dark, its density and its language. */
+/** How the app looks on this device: its theme, light or dark, its density, its text and its language. */
 export function AppearancePage() {
   const { t, language, setLanguage } = useI18n();
   const { appearance, schema, update } = useAppearance();
+  const [prose, setProse] = usePref("proseSize");
   return (
     <SettingsPage title={t("settings.appearance")} description={t("settings.appearance.description")}>
       <SettingsCard title={t("appearance.theme")} description={t("settings.theme.description")}>
@@ -45,6 +48,14 @@ export function AppearancePage() {
             onValueChange={(density) => {
               update({ density });
             }}
+          />
+        </SettingsRow>
+        <SettingsRow label={t("settings.prose.size")} description={t("settings.prose.description")}>
+          <Segmented
+            label={t("settings.prose.size")}
+            value={prose}
+            options={prefSchema.proseSize.choices.map((size) => ({ value: size, label: t(`settings.prose.${size}`) }))}
+            onValueChange={setProse}
           />
         </SettingsRow>
         <SettingsRow label={t("appearance.language")}>

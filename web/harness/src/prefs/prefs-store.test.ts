@@ -14,30 +14,21 @@ function memory(initial: Record<string, string> = {}) {
 
 describe("prefs", () => {
   it("reads the defaults from an empty store", () => {
-    expect(readPrefs({})).toEqual({
-      workDetails: "standard",
-      collapseTiming: "completion",
-      foldedReplies: "all",
-      proseSize: "normal",
-    });
+    expect(readPrefs({})).toEqual({ proseSize: "normal" });
   });
 
   it("reads an invalid value as its default without rewriting it", () => {
     const storage = memory({
-      "harness.prefs": JSON.stringify({ workDetails: "loud", foldedReplies: "final" }),
+      "harness.prefs": JSON.stringify({ proseSize: "huge" }),
     });
     const store = createPrefsStore(storage);
-    expect(store.get("workDetails")).toBe("standard");
-    expect(store.get("foldedReplies")).toBe("final");
-    expect(JSON.parse(storage.data.get("harness.prefs") ?? "")).toEqual({
-      workDetails: "loud",
-      foldedReplies: "final",
-    });
+    expect(store.get("proseSize")).toBe("normal");
+    expect(JSON.parse(storage.data.get("harness.prefs") ?? "")).toEqual({ proseSize: "huge" });
   });
 
   it("reads broken JSON as the defaults", () => {
     const store = createPrefsStore(memory({ "harness.prefs": "{" }));
-    expect(store.get("collapseTiming")).toBe("completion");
+    expect(store.get("proseSize")).toBe("normal");
   });
 
   it("writes a set value and tells the subscribers", () => {
@@ -47,10 +38,10 @@ describe("prefs", () => {
     const stop = store.subscribe(() => {
       calls += 1;
     });
-    store.set("workDetails", "verbose");
+    store.set("proseSize", "large");
     stop();
-    expect(store.get("workDetails")).toBe("verbose");
+    expect(store.get("proseSize")).toBe("large");
     expect(calls).toBe(1);
-    expect(JSON.parse(storage.data.get("harness.prefs") ?? "")).toEqual({ workDetails: "verbose" });
+    expect(JSON.parse(storage.data.get("harness.prefs") ?? "")).toEqual({ proseSize: "large" });
   });
 });

@@ -24,7 +24,7 @@ export function NewSessionPage() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const message = useApiErrorMessage();
-  const { useSessionStart = plainStart, useWorkspaces, useWorkspaceSwitch = noSwitch } = useHarness();
+  const { sessionWords, useSessionStart = plainStart, useWorkspaces, useWorkspaceSwitch = noSwitch } = useHarness();
   const workspaces = useWorkspaces();
   const [search, setSearch] = useSearchParams();
   const workspace = startWorkspace(search.get("workspace"), useWorkspaceSwitch()?.id);
@@ -48,7 +48,7 @@ export function NewSessionPage() {
 
   return (
     <>
-      <PageCrumbs crumbs={[{ label: t("sessions.title"), to: "/sessions" }, { label: t("sessions.new") }]} />
+      <PageCrumbs crumbs={[{ label: t(sessionWords?.start ?? "sessions.new") }]} />
       <StartScreen
         title={start.title ?? t("sessions.start.title")}
         description={start.description ?? t("sessions.start.description")}
@@ -86,7 +86,7 @@ export function NewSessionPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={NO_WORKSPACE}>{t("tree.library")}</SelectItem>
+                  <SelectItem value={NO_WORKSPACE}>{t("sessions.noWorkspace")}</SelectItem>
                   {workspaces.map(({ id, name }) => (
                     <SelectItem key={id} value={id}>
                       {name}

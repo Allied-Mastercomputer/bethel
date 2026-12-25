@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Outlet, useNavigate } from "react-router";
-import { SessionTree } from "../sessions/index";
+import { RecentSessions } from "../sessions/index";
 import { useI18n } from "../i18n/i18n-context";
 import { useHotkey } from "../lib/keybindings";
 import { RightPanel } from "../panel/right-panel";
 import { usePanel } from "../panel/use-panel";
 import { Sheet, SheetContent, SheetTitle } from "@allied/ui/sheet";
-import { useHarness } from "../harness/harness-context";
 import { CommandPalette } from "./command-palette";
 import {
   createLayoutStore,
@@ -18,6 +17,7 @@ import {
 } from "./layout-store";
 import { useRouteSidebar } from "./frame-sidebar";
 import { readFrameSizes } from "./frame-sizes";
+import { ActionSlotContext } from "./page-actions";
 import { CrumbSlotContext } from "./page-crumbs";
 import { ResizeHandle } from "./resize-handle";
 import { ReturnPathContext, useTrackedReturnPath } from "./return-path";
@@ -49,6 +49,7 @@ function FrameBody() {
   const navigate = useNavigate();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [crumbSlot, setCrumbSlot] = useState<HTMLElement | null>(null);
+  const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const returnPath = useTrackedReturnPath(useRouteSidebar() === undefined);
   const mode = sidebarMode(layout);
   const narrow = layout.viewport === "narrow";
@@ -114,20 +115,23 @@ function FrameBody() {
           </aside>
         )}
         <div className="frame-surface bg-surface-ground">
-          <div data-scroller="" className="frame-main flex min-w-0 flex-col">
+          <div className="frame-main flex min-w-0 flex-col">
             <ShellHeader
               sidebarMode={mode}
               panelOpen={panelOpen}
               crumbSlot={setCrumbSlot}
+              actionSlot={setActionSlot}
               onOpenNavigation={() => {
                 store.setDrawer(true);
               }}
               onOpenPalette={openPalette}
               onTogglePanel={panel.toggle}
             />
-            <main className="flex flex-1 flex-col">
+            <main data-scroller="" className="flex min-h-0 flex-1 flex-col overflow-y-auto">
               <CrumbSlotContext value={crumbSlot}>
-                <Outlet />
+                <ActionSlotContext value={actionSlot}>
+                  <Outlet />
+                </ActionSlotContext>
               </CrumbSlotContext>
             </main>
           </div>
@@ -193,7 +197,6 @@ function FrameSidebar({
   readonly onToggle?: () => void;
   readonly onOpenPalette: () => void;
 }) {
-  const { sessionRowMenu } = useHarness();
   const RouteSidebar = useRouteSidebar();
   if (RouteSidebar !== undefined) {
     return <RouteSidebar mode={mode} onNavigate={onNavigate} onToggle={onToggle} />;
@@ -204,7 +207,7 @@ function FrameSidebar({
       onNavigate={onNavigate}
       onToggle={onToggle}
       onOpenPalette={onOpenPalette}
-      tree={<SessionTree menu={sessionRowMenu} {...(onNavigate ? { onNavigate } : {})} />}
+      tree={<RecentSessions onNavigate={onNavigate} />}
     />
   );
 }

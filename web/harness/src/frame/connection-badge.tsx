@@ -1,22 +1,25 @@
-import type { MuxStatus } from "../wire";
+import { Badge } from "@allied/ui/badge";
 import { useConnectionStatus } from "../api/api-context";
 import { useI18n } from "../i18n/i18n-context";
-import { Badge } from "@allied/ui/badge";
+import type { MuxStatus } from "../wire";
 
 const variants = {
   connecting: "waiting",
-  open: "success",
   reconnecting: "warning",
   closed: "danger",
-} as const satisfies Record<MuxStatus, string>;
+} as const satisfies Record<Exclude<MuxStatus, "open">, string>;
 
-/** The state of the connection to the host. */
+/** The connection to the host, said only while it is not there. */
 export function ConnectionBadge() {
   const { t } = useI18n();
   const status = useConnectionStatus();
   return (
-    <Badge variant={variants[status]} role="status">
-      {t(`connection.${status}`)}
-    </Badge>
+    <span role="status" className="contents">
+      {status !== "open" && (
+        <Badge size="sm" variant={variants[status]}>
+          {t(`connection.${status}`)}
+        </Badge>
+      )}
+    </span>
   );
 }

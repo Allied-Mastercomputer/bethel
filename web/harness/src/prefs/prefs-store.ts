@@ -29,9 +29,6 @@ export function readPrefs(raw: Readonly<Record<string, unknown>>): Prefs {
     return choices.includes(value) ? (value as PrefValue<N>) : spec.default;
   };
   return {
-    workDetails: pick("workDetails"),
-    collapseTiming: pick("collapseTiming"),
-    foldedReplies: pick("foldedReplies"),
     proseSize: pick("proseSize"),
   };
 }

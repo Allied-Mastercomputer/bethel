@@ -21,7 +21,7 @@
 /*
  * The app frame: the sidebar stands on the frame, and one floating surface beside it holds the main column and the
  * right panel. The layout store sets data-sidebar, data-panel and the width properties; CSS decides the column sizes
- * from the component tokens. The main column scrolls, never the page. The centre keeps its minimum: the panel shrinks
+ * from the component tokens. What a page holds scrolls under the header, never the window. The centre keeps its minimum: the panel shrinks
  * to its own minimum before that.
  */
 @layer components {
@@ -58,7 +58,6 @@
   .frame-main {
     grid-column: 1;
     min-height: 0;
-    overflow-y: auto;
   }
 
   .frame-panel {

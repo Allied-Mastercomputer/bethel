@@ -1,57 +1,49 @@
-import type { SessionRow } from "../../wire";
+import { Button } from "@allied/ui/button";
+import { EmptyState } from "@allied/ui/empty-state";
+import { Entity, EntityList } from "@allied/ui/entity";
+import { ErrorCard } from "@allied/ui/error-card";
+import { Input } from "@allied/ui/input";
+import { Page, PageHeader } from "@allied/ui/page";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@allied/ui/select";
+import { Skeleton } from "@allied/ui/skeleton";
 import { PlusIcon } from "lucide-react";
-import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";
 import { PageCrumbs } from "../../frame/page-crumbs";
 import { useHarness } from "../../harness/harness-context";
 import { useI18n } from "../../i18n/i18n-context";
-import { Button } from "@allied/ui/button";
-import { Page, PageHeader } from "@allied/ui/page";
-import { Skeleton } from "@allied/ui/skeleton";
-import { EVERY_BOOK, SessionFilters } from "../components/session-filters";
-import { SessionGroups } from "../components/session-groups";
-import { TitleDialog } from "../components/title-dialog";
-import { groupSessions } from "../model/groups";
-import {
-  useDeleteSession,
-  useForkSession,
-  usePinSession,
-  useRenameSession,
-  useSessions,
-  type SessionFilter,
-} from "../queries";
+import { formatAgo, formatCost } from "../../lib/format";
+import type { SessionRow } from "../../wire";
+import { SessionDot } from "../components/session-dot";
+import { SessionMenu } from "../components/session-menu";
+import { newSessionPath } from "../model/new-session";
+import { inOrder } from "../model/session-rows";
+import { useSessions } from "../queries";
+import { useSessionsLabel } from "../use-sessions-label";
 
-/** Which title dialog is open, and for what. */
-type Asking =
-  | { readonly kind: "rename"; readonly row: SessionRow }
-  | { readonly kind: "fork"; readonly row: SessionRow };
+/** The choice that means every workspace. */
+const EVERY = "*";
 
-/** The agent sessions: search, groups by workspace, and each session's actions. */
+/** The conversations of this machine, found by their words and by the workspace they are about. */
 export function SessionsPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const message = useApiErrorMessage();
-  const navigate = useNavigate();
+  const { sessionWords, useWorkspaces } = useHarness();
+  const workspaces = useWorkspaces();
+  const title = useSessionsLabel();
   const [search, setSearch] = useSearchParams();
   const query = search.get("q") ?? "";
-  const book = search.get("book") ?? EVERY_BOOK;
-  const filter: SessionFilter = {
+  const workspace = search.get("workspace");
+  const sessions = useSessions({
     ...(query === "" ? {} : { query }),
-    ...(book === EVERY_BOOK ? {} : { workspace: book }),
-  };
-  const sessions = useSessions(filter);
-  const bookList = useHarness().useWorkspaces();
-  const rename = useRenameSession();
-  const pin = usePinSession();
-  const fork = useForkSession();
-  const remove = useDeleteSession();
-  const [asking, setAsking] = useState<Asking | null>(null);
-
-  const setParam = (name: string, value: string, empty: string) => {
+    ...(workspace === null ? {} : { workspace }),
+  });
+  const rows = inOrder(sessions.data?.pages.flatMap((page) => page.items) ?? []);
+  const set = (name: string, value: string | null) => {
     setSearch(
       (current) => {
         const next = new URLSearchParams(current);
-        if (value === empty) {
+        if (value === null || value === "") {
           next.delete(name);
         } else {
           next.set(name, value);
@@ -61,64 +53,89 @@ export function SessionsPage() {
       { replace: true },
     );
   };
-  const close = () => {
-    setAsking(null);
-  };
-  const rows = sessions.data?.pages.flatMap((page) => page.items) ?? [];
+  const facts = (row: SessionRow) =>
+    [
+      workspaces.find(({ id }) => id === row.workspace)?.name ?? row.workspace,
+      row.waiting && t(`sessions.waiting.${row.waiting}`),
+      formatAgo(row.updated, language),
+      row.usage.cost_micros && formatCost(row.usage.cost_micros, language),
+    ]
+      .filter((fact) => typeof fact === "string")
+      .join(t("list.separator"));
 
   return (
-    <Page width="chat">
-      <PageCrumbs crumbs={[{ label: t("sessions.title") }]} />
-      <PageHeader title={t("sessions.title")} description={t("sessions.description")}>
-        <div className="pt-inset">
-          <Button asChild>
-            <Link to={book === EVERY_BOOK ? "/sessions/new" : `/sessions/new?workspace=${encodeURIComponent(book)}`}>
-              <PlusIcon aria-hidden />
-              {t("sessions.new")}
-            </Link>
-          </Button>
-        </div>
+    <Page width="narrow">
+      <PageCrumbs crumbs={[{ label: title }]} />
+      <PageHeader title={title} description={t("sessions.description")}>
+        <Button asChild>
+          <Link to={newSessionPath(workspace)}>
+            <PlusIcon aria-hidden />
+            {t(sessionWords?.start ?? "sessions.new")}
+          </Link>
+        </Button>
       </PageHeader>
-      <SessionFilters
-        query={query}
-        book={book}
-        books={bookList}
-        onQuery={(value) => {
-          setParam("q", value, "");
-        }}
-        onBook={(value) => {
-          setParam("book", value, EVERY_BOOK);
-        }}
-      />
-      {sessions.isPending && <Skeleton className="h-placeholder-height" />}
-      {sessions.isError && (
-        <p role="alert" className="text-body text-status-danger-fg">
-          {message(sessions.error)}
-        </p>
-      )}
-      {sessions.isSuccess && (
-        <SessionGroups
-          groups={groupSessions(rows)}
-          books={bookList}
-          actions={{
-            onRename: (row) => {
-              setAsking({ kind: "rename", row });
-            },
-            onPin: (row) => {
-              void pin.run({ session: row.info.id, pinned: !row.pinned });
-            },
-            onFork: (row) => {
-              setAsking({ kind: "fork", row });
-            },
-            onDelete: (row) => {
-              void remove.run({ session: row.info.id });
-            },
+      <div className="flex flex-wrap gap-row-gap">
+        <Input
+          type="search"
+          aria-label={t("sessions.search")}
+          placeholder={t("sessions.search")}
+          value={query}
+          className="min-w-field-narrow flex-1"
+          onChange={(event) => {
+            set("q", event.target.value);
           }}
         />
+        {workspaces.length > 1 && (
+          <Select
+            value={workspace ?? EVERY}
+            onValueChange={(picked) => {
+              set("workspace", picked === EVERY ? null : picked);
+            }}
+          >
+            <SelectTrigger aria-label={t("sessions.workspace")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={EVERY}>{t("sessions.everyWorkspace")}</SelectItem>
+              {workspaces.map(({ id, name }) => (
+                <SelectItem key={id} value={id}>
+                  {name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      </div>
+      {sessions.isPending && <Skeleton className="h-placeholder-height" />}
+      {sessions.isError && <ErrorCard title={message(sessions.error)} />}
+      {sessions.isSuccess && rows.length === 0 && (
+        <EmptyState title={t("sessions.empty")} hint={t("sessions.empty.hint")} />
+      )}
+      {rows.length > 0 && (
+        <EntityList>
+          {rows.map((row) => (
+            <Entity
+              key={row.info.id}
+              title={
+                <Link to={`/sessions/${row.info.id}`} className="hover:underline">
+                  {row.info.title.trim() || t("sessions.untitled")}
+                </Link>
+              }
+              description={facts(row)}
+              trailing={
+                <>
+                  <SessionDot row={row} />
+                  <SessionMenu row={row} />
+                </>
+              }
+            />
+          ))}
+        </EntityList>
       )}
       {sessions.hasNextPage && (
         <Button
-          variant="outline"
+          variant="secondary"
+          className="self-center"
           disabled={sessions.isFetchingNextPage}
           onClick={() => {
             void sessions.fetchNextPage();
@@ -126,34 +143,6 @@ export function SessionsPage() {
         >
           {t("list.more")}
         </Button>
-      )}
-      {asking?.kind === "rename" && (
-        <TitleDialog
-          heading={t("sessions.rename.title")}
-          description={t("sessions.rename.description")}
-          action={t("sessions.rename.action")}
-          initial={asking.row.info.title}
-          onClose={close}
-          onSubmit={(title) => {
-            close();
-            void rename.run({ session: asking.row.info.id, title });
-          }}
-        />
-      )}
-      {asking?.kind === "fork" && (
-        <TitleDialog
-          heading={t("sessions.fork.title")}
-          description={t("sessions.fork.description")}
-          action={t("sessions.fork.action")}
-          initial={t("sessions.fork.initial", { title: asking.row.info.title })}
-          onClose={close}
-          onSubmit={(title) => {
-            close();
-            void fork
-              .run({ session: asking.row.info.id, title })
-              .then((row) => row && navigate(`/sessions/${row.info.id}`));
-          }}
-        />
       )}
     </Page>
   );

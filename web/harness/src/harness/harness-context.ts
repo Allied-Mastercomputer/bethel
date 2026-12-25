@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { createContext, useContext, type ReactNode } from "react";
 import type { PlainMessageKey } from "../i18n/messages";
 import type { PaletteAction } from "../lib/palette-action";
-import type { SessionRowMenuItem } from "../sessions/components/session-tree/row-menu-items";
+import type { SessionRowMenuItem } from "../sessions/row-menu";
 import type { WorkspaceGroup } from "@allied/ui/workspace-menu";
 import type { ProjectRow, WorkRef } from "../wire";
 
@@ -104,8 +104,10 @@ export interface HarnessConfig {
   readonly useNav: () => Navigation;
   /** The app's wordmark, at the top of the sidebar and in the narrow header. */
   readonly brand: ReactNode;
-  /** Controls the header shows before the panel toggle (notifications, display settings). */
+  /** Controls the header shows before the panel toggle (notifications). */
   readonly headerItems?: ReactNode;
+  /** Icon actions beside the sidebar's main one (a quick note). */
+  readonly sidebarActions?: ReactNode;
   /** The open workspace for the sidebar's top row (the brand shows when absent or null); a hook. */
   readonly useWorkspaceSwitch?: () => WorkspaceSwitchInfo | null;
   /** The card at the foot of the sidebar, above the footer entries (none when absent or null); a hook. */
@@ -116,6 +118,8 @@ export interface HarnessConfig {
   readonly newProjectPath?: string;
   /** The workspaces sessions can work in, in the order the lists show them; a hook. */
   readonly useWorkspaces: () => readonly Workspace[];
+  /** What the app calls its conversations: the list of them, and starting one. */
+  readonly sessionWords?: { readonly list: PlainMessageKey; readonly start: PlainMessageKey };
   /** How a conversation starts in a workspace (or in none); a hook. */
   readonly useSessionStart?: (workspace: string | null) => SessionStart;
   /** The units of a workspace (or of every one) whose name holds `query`, for `@` in the composer; a hook. */

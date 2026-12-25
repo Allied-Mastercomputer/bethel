@@ -1,28 +1,32 @@
-import { MenuIcon, PanelRightIcon, SearchIcon } from "lucide-react";
 import { ShellHeader as HeaderRow } from "@allied/ui/app-shell";
 import { IconButton } from "@allied/ui/icon-button";
+import { MenuIcon, PanelRightIcon, SearchIcon } from "lucide-react";
 import { useHarness } from "../harness/harness-context";
 import { useI18n } from "../i18n/i18n-context";
 import { formatBinding, keybindings } from "../lib/keybindings";
 import { ConnectionBadge } from "./connection-badge";
 import type { SidebarMode } from "./layout-store";
 
+type Slot = (element: HTMLElement | null) => void;
+
 /**
- * The bar above the main column: the drawer button below 768 px, the open page's breadcrumbs (the page puts them in
- * `crumbSlot`), the connection state, the palette, the app's header items and the side panel's toggle.
+ * The bar above the page: where it sits (`crumbSlot`) and what it offers (`actionSlot`), both filled by the page, then
+ * the app's own items and the side panel's toggle. The navigation and the search show here only while the sidebar
+ * does not hold them, and the connection only while it is not there.
  */
 export function ShellHeader({
   sidebarMode,
   panelOpen,
   crumbSlot,
+  actionSlot,
   onOpenNavigation,
   onOpenPalette,
   onTogglePanel,
 }: {
   readonly sidebarMode: SidebarMode;
   readonly panelOpen: boolean;
-  /** Takes the element the breadcrumbs go in. */
-  readonly crumbSlot: (element: HTMLElement | null) => void;
+  readonly crumbSlot: Slot;
+  readonly actionSlot: Slot;
   readonly onOpenNavigation: () => void;
   readonly onOpenPalette: () => void;
   readonly onTogglePanel: () => void;
@@ -30,20 +34,24 @@ export function ShellHeader({
   const { t } = useI18n();
   const { headerItems } = useHarness();
   return (
-    <HeaderRow className="sticky top-0 z-40 bg-surface-ground">
+    <HeaderRow>
       {sidebarMode === "drawer" && (
-        <IconButton label={t("nav.open")} onClick={onOpenNavigation}>
+        <IconButton size="icon-sm" label={t("nav.open")} onClick={onOpenNavigation}>
           <MenuIcon aria-hidden />
         </IconButton>
       )}
       <div ref={crumbSlot} className="min-w-0 flex-1 overflow-hidden" />
       <div className="flex shrink-0 items-center gap-inline-gap">
         <ConnectionBadge />
-        <IconButton label={t("palette.open")} onClick={onOpenPalette}>
-          <SearchIcon aria-hidden />
-        </IconButton>
+        <div ref={actionSlot} className="flex items-center gap-inline-gap empty:hidden" />
         {headerItems}
+        {sidebarMode !== "expanded" && (
+          <IconButton size="icon-sm" label={t("palette.open")} onClick={onOpenPalette}>
+            <SearchIcon aria-hidden />
+          </IconButton>
+        )}
         <IconButton
+          size="icon-sm"
           label={`${t("panel.toggle")} (${formatBinding(keybindings.togglePanel)})`}
           aria-pressed={panelOpen}
           data-panel-toggle=""
