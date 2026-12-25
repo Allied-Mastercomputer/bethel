@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { PageCrumbs } from "../frame/page-crumbs";
 import { useI18n } from "../i18n/i18n-context";
 
-/** The column of a settings page, with its title, a line on it, and its place in the header. */
+/** The column of a settings page, with its title and a line on it. */
 export function SettingsPage({
   title,
   description,
@@ -15,8 +15,8 @@ export function SettingsPage({
 }) {
   const { t } = useI18n();
   return (
-    <Page width="chat">
-      <PageCrumbs crumbs={[{ label: t("settings.title"), to: "/settings" }, { label: title }]} />
+    <Page width="narrow">
+      <PageCrumbs crumbs={[{ label: t("settings.title") }]} />
       <PageHeader title={title} description={description} />
       {children}
     </Page>

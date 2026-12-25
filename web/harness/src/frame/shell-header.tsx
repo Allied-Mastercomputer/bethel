@@ -1,7 +1,6 @@
 import { ShellHeader as HeaderRow } from "@allied/ui/app-shell";
 import { IconButton } from "@allied/ui/icon-button";
 import { MenuIcon, PanelRightIcon, SearchIcon } from "lucide-react";
-import { useHarness } from "../harness/harness-context";
 import { useI18n } from "../i18n/i18n-context";
 import { formatBinding, keybindings } from "../lib/keybindings";
 import { ConnectionBadge } from "./connection-badge";
@@ -11,7 +10,7 @@ type Slot = (element: HTMLElement | null) => void;
 
 /**
  * The bar above the page: where it sits (`crumbSlot`) and what it offers (`actionSlot`), both filled by the page, then
- * the app's own items and the side panel's toggle. The navigation and the search show here only while the sidebar
+ * the side panel's toggle. The navigation and the search show here only while the sidebar
  * does not hold them, and the connection only while it is not there.
  */
 export function ShellHeader({
@@ -32,7 +31,6 @@ export function ShellHeader({
   readonly onTogglePanel: () => void;
 }) {
   const { t } = useI18n();
-  const { headerItems } = useHarness();
   return (
     <HeaderRow>
       {sidebarMode === "drawer" && (
@@ -44,7 +42,6 @@ export function ShellHeader({
       <div className="flex shrink-0 items-center gap-inline-gap">
         <ConnectionBadge />
         <div ref={actionSlot} className="flex items-center gap-inline-gap empty:hidden" />
-        {headerItems}
         {sidebarMode !== "expanded" && (
           <IconButton size="icon-sm" label={t("palette.open")} onClick={onOpenPalette}>
             <SearchIcon aria-hidden />

@@ -3,6 +3,7 @@ import { Skeleton } from "@allied/ui/skeleton";
 import { useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";
 import { PageCrumbs } from "../../frame/page-crumbs";
+import { useWorkspaceCrumb } from "../../frame/use-workspace-crumb";
 import { useI18n } from "../../i18n/i18n-context";
 import { formatCost } from "../../lib/format";
 import { useRequiredParams } from "../../lib/use-required-params";
@@ -29,6 +30,7 @@ function UsageLine({ usage }: { readonly usage: SessionUsage }) {
 
 /** One conversation: its turns, and under them the composer or what the agent waits for. */
 export function SessionPage() {
+  const workspaceCrumb = useWorkspaceCrumb();
   const message = useApiErrorMessage();
   const { id } = useRequiredParams("id");
   const [search] = useSearchParams();
@@ -39,7 +41,7 @@ export function SessionPage() {
 
   return (
     <section aria-label={title} className="flex min-h-0 flex-1 flex-col">
-      <PageCrumbs crumbs={[{ label: list, to: "/sessions" }, { label: title }]} />
+      <PageCrumbs crumbs={[...workspaceCrumb, { label: list, to: "/sessions" }, { label: title }]} />
       <h1 className="sr-only">{title}</h1>
       {conversation.error && (
         <ErrorCard title={message(conversation.error)} className="m-card-padding" />

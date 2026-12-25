@@ -104,8 +104,8 @@ export interface HarnessConfig {
   readonly useNav: () => Navigation;
   /** The app's wordmark, at the top of the sidebar and in the narrow header. */
   readonly brand: ReactNode;
-  /** Controls the header shows before the panel toggle (notifications). */
-  readonly headerItems?: ReactNode;
+  /** What the app is doing now, in the header of the pages before a workspace; a hook. */
+  readonly useAppStatus?: () => ReactNode;
   /** Icon actions beside the sidebar's main one (a quick note). */
   readonly sidebarActions?: ReactNode;
   /** The open workspace for the sidebar's top row (the brand shows when absent or null); a hook. */

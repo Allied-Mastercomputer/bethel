@@ -41,4 +41,9 @@ export const frame = {
   "panel.fullscreen": "Toàn màn hình",
   "panel.exitFullscreen": "Thoát toàn màn hình",
   "panel.empty": "Chưa mở mục nào.",
+  "notFound.title": "Không có gì ở đây",
+  "notFound.hint": "Địa chỉ có thể đã cũ, hoặc nội dung không còn nữa.",
+  "notFound.home": "Về trang đầu",
+  "pageError.title": "Không hiển thị được trang này",
+  "pageError.reload": "Tải lại",
 } as const satisfies Record<keyof typeof en, string>;

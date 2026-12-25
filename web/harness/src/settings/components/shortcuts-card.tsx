@@ -1,0 +1,27 @@
+import { Kbd } from "@allied/ui/kbd";
+import { SettingsRow } from "@allied/ui/workspace-shell";
+import { useHarness } from "../../harness/harness-context";
+import { useI18n } from "../../i18n/i18n-context";
+import { bindingKeys, keybindings, type KeybindingName } from "../../lib/keybindings";
+import { SettingsCard } from "../settings-card";
+
+const names = Object.keys(keybindings) as readonly KeybindingName[];
+
+/** Every key that works anywhere in the app. */
+export function ShortcutsCard() {
+  const { t } = useI18n();
+  const { sessionWords } = useHarness();
+  return (
+    <SettingsCard title={t("settings.shortcuts.title")} description={t("settings.shortcuts.description")}>
+      {names.map((name) => (
+        <SettingsRow key={name} label={t(name === "newSession" ? (sessionWords?.start ?? "shortcut.newSession") : `shortcut.${name}`)}>
+          <span className="flex shrink-0 items-center gap-inline-gap">
+            {bindingKeys(keybindings[name]).map((key) => (
+              <Kbd key={key}>{key}</Kbd>
+            ))}
+          </span>
+        </SettingsRow>
+      ))}
+    </SettingsCard>
+  );
+}

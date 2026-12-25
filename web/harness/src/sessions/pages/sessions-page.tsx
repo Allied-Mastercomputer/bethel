@@ -10,6 +10,7 @@ import { PlusIcon } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";
 import { PageCrumbs } from "../../frame/page-crumbs";
+import { useWorkspaceCrumb } from "../../frame/use-workspace-crumb";
 import { useHarness } from "../../harness/harness-context";
 import { useI18n } from "../../i18n/i18n-context";
 import { formatAgo, formatCost } from "../../lib/format";
@@ -27,6 +28,7 @@ const EVERY = "*";
 /** The conversations of this machine, found by their words and by the workspace they are about. */
 export function SessionsPage() {
   const { t, language } = useI18n();
+  const workspaceCrumb = useWorkspaceCrumb();
   const message = useApiErrorMessage();
   const { sessionWords, useWorkspaces } = useHarness();
   const workspaces = useWorkspaces();
@@ -65,7 +67,7 @@ export function SessionsPage() {
 
   return (
     <Page width="narrow">
-      <PageCrumbs crumbs={[{ label: title }]} />
+      <PageCrumbs crumbs={[...workspaceCrumb, { label: title }]} />
       <PageHeader title={title} description={t("sessions.description")}>
         <Button asChild>
           <Link to={newSessionPath(workspace)}>

@@ -4,6 +4,15 @@ import { SettingsSidebar } from "./settings-sidebar";
 
 const handle: FrameRouteHandle = { sidebar: SettingsSidebar };
 
+/** An address of the app's own page, at one of its parts. */
+const appPart = (part: "appearance" | "shortcuts"): RouteObject => ({
+  path: part,
+  lazy: async () => {
+    const { AppPage } = await import("./pages/app-page");
+    return { element: <AppPage key={part} part={part} /> };
+  },
+});
+
 /**
  * The settings, under their own sidebar: the app's pages, then `pages`, whose paths are relative to `/settings` (the
  * harness's `modelsRoutes`, the app's own). `useSettingsGroups` lists them in the sidebar.
@@ -14,14 +23,8 @@ export const settingsRoutes = (pages: readonly RouteObject[] = []): RouteObject[
     handle,
     children: [
       { index: true, element: <Navigate to="/settings/appearance" replace /> },
-      {
-        path: "appearance",
-        lazy: async () => ({ Component: (await import("./pages/appearance-page")).AppearancePage }),
-      },
-      {
-        path: "shortcuts",
-        lazy: async () => ({ Component: (await import("./pages/shortcuts-page")).ShortcutsPage }),
-      },
+      appPart("appearance"),
+      appPart("shortcuts"),
       ...pages,
     ],
   },

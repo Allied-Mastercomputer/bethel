@@ -39,4 +39,9 @@ export const frame = {
   "panel.fullscreen": "Full screen",
   "panel.exitFullscreen": "Leave full screen",
   "panel.empty": "Nothing is open here.",
+  "notFound.title": "Nothing is here",
+  "notFound.hint": "The address may be old, or what it led to is gone.",
+  "notFound.home": "Go to the start",
+  "pageError.title": "This page could not be shown",
+  "pageError.reload": "Load it again",
 } as const;

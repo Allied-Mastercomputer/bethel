@@ -11,7 +11,6 @@ export interface Binding {
 export const keybindings = {
   palette: { key: "k", mod: true },
   newSession: { key: "o", mod: true, shift: true },
-  notifications: { key: "n", mod: true, shift: true },
   toggleSidebar: { key: "b", mod: true },
   togglePanel: { key: "j", mod: true },
   switchWorkspace: { key: "o", mod: true },
