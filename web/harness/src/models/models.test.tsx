@@ -6,7 +6,7 @@ import { ApiError } from "../wire";
 import { modelsSection } from "./routes";
 
 const page = (part: string, setting?: Setting) => {
-  const { sent, ...rest } = renderRoutes(settingsRoutes([modelsSection()]), `/settings/models/${part}`, setting);
+  const { sent, ...rest } = renderRoutes(settingsRoutes([modelsSection]), `/settings/models/${part}`, setting);
   return { ...rest, sent: (method: string) => sent(`harness/model/${method}`) };
 };
 

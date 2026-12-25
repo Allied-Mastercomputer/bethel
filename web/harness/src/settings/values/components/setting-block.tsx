@@ -3,10 +3,11 @@ import { SettingsRow } from "@allied/ui/web/workspace-shell";
 import { useState } from "react";
 import { useI18n } from "../../../i18n/i18n-context";
 import type { SettingRow } from "../../../wire";
+import { stackedRow } from "../../settings-card";
 import { fromText, toText } from "../model/value";
 import type { SettingsChange } from "../use-settings-change";
 import { DraftField } from "./draft-field";
-import { SettingAbout, SettingFrom, stacked } from "./setting-item";
+import { SettingAbout, SettingFrom } from "./setting-item";
 
 /** Settings that only make sense together: written side by side and saved in one change. */
 export function SettingBlock({
@@ -35,7 +36,7 @@ export function SettingBlock({
           key={setting.key}
           label={setting.title}
           description={<SettingAbout setting={setting} change={change} />}
-          className={stacked}
+          className={stackedRow}
         >
           <span className="w-popover-width max-w-full shrink-0">
             <DraftField

@@ -57,4 +57,6 @@ export const projects = {
   "projects.trust.close": "Về danh sách dự án",
   "projects.untrust": "Thôi tin cậy",
   "projects.untrust.note": "Có hiệu lực từ lượt chạy sau. Lượt đang chạy vẫn chạy tiếp như cũ.",
+  "projects.trust.review": "Xem lại",
+  "projects.trust.kept": "Máy này",
 } as const satisfies Record<keyof typeof en, string>;

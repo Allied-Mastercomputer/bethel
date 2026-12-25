@@ -55,4 +55,6 @@ export const projects = {
   "projects.trust.close": "Back to the projects",
   "projects.untrust": "Stop trusting",
   "projects.untrust.note": "Stopping counts from the next run. A run that has started goes on as it is.",
+  "projects.trust.review": "Review",
+  "projects.trust.kept": "This machine",
 } as const;

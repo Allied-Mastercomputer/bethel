@@ -17,3 +17,18 @@ export interface LazySettingsSection {
   readonly paths: readonly string[];
   readonly load: () => Promise<SettingsSection>;
 }
+
+/** One section made of several: all their cards, under `useHeading` or else the heading of the first. */
+export const joinSections = (
+  sections: readonly [LazySettingsSection, ...LazySettingsSection[]],
+  useHeading?: SettingsSection["useHeading"],
+): LazySettingsSection => ({
+  paths: sections.flatMap(({ paths }) => paths),
+  load: async () => {
+    const [first, ...others] = await Promise.all([sections[0].load(), ...sections.slice(1).map(({ load }) => load())]);
+    return {
+      useHeading: useHeading ?? first.useHeading,
+      parts: [first, ...others].flatMap(({ parts }) => parts),
+    };
+  },
+});

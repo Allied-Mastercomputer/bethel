@@ -1,6 +1,9 @@
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@allied/ui/card";
 import { useId, type ReactNode } from "react";
 
+/** A `SettingsRow` whose control goes under its name on a narrow page. */
+export const stackedRow = "max-md:flex-col max-md:items-stretch max-md:gap-row-gap";
+
 /** One group of settings on a page: its title, a line on what it is about, an action beside them, and its rows. */
 export function SettingsCard({
   title,

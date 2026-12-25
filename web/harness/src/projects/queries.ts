@@ -25,8 +25,8 @@ export function useTrustReview(project: string) {
   });
 }
 
-/** Trust decides which settings a project has, so what was read of the models is read again with it. */
-const everything = () => [keys.project.all(), keys.model.all()];
+/** Trust decides which settings a project has, so what was read of them and of the models is read again with it. */
+const everything = () => [keys.project.all(), keys.model.all(), keys.settings.all()];
 const lists = () => [keys.project.list()];
 
 /** The commands on projects. */
