@@ -49,7 +49,8 @@ export function readAppearance(storage, schema) {
 export function applyAppearance(root, appearance, systemDark) {
   const dark = appearance.mode === "dark" || (appearance.mode === "system" && systemDark);
   root.classList.toggle("dark", dark);
-  root.style.colorScheme = dark ? "dark" : "light";
+  // "only" keeps a browser that darkens light pages by itself from recolouring a light theme
+  root.style.colorScheme = dark ? "dark" : "only light";
   root.dataset.density = appearance.density;
   if (appearance.theme === "neutral") {
     delete root.dataset.theme;
