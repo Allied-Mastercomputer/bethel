@@ -9,7 +9,6 @@ export const palette = {
   "palette.actions": "Actions",
   "palette.theme": "Change the theme",
   "palette.settings": "Open settings",
-  "palette.enter": "Enter",
   "palette.hint.open": "open",
   "palette.hint.move": "move",
   "palette.hint.close": "close",

@@ -1,8 +1,16 @@
-import { CornerDownLeftIcon, LayersIcon, PaletteIcon, PlusIcon, SettingsIcon } from "lucide-react";
+import { LayersIcon, PaletteIcon, PlusIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { CommandDialog } from "@allied/ui/web/command-dialog";
-import { CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@allied/ui/web/command";
+import {
+  CommandEmpty,
+  CommandFooter,
+  CommandGroup,
+  CommandHint,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@allied/ui/web/command";
 import { Kbd } from "@allied/ui/web/kbd";
 import { useHarness, type WorkspaceSwitchInfo } from "../harness/harness-context";
 import { useI18n } from "../i18n/i18n-context";
@@ -136,23 +144,13 @@ function Palette({ onDone }: { readonly onDone: () => void }) {
           </CommandGroup>
         ))}
       </CommandList>
-      <div className="flex items-center gap-section-gap border-t border-line-subtle bg-surface-sunken px-panel-padding py-inset text-label-12 text-text-secondary">
-        <span className="flex items-center gap-inline-gap">
-          <Kbd>
-            <CornerDownLeftIcon aria-label={t("palette.enter")} className="size-icon-sm" />
-          </Kbd>
-          {t("palette.hint.open")}
-        </span>
-        <span className="flex items-center gap-inline-gap">
-          <Kbd>↑</Kbd>
-          <Kbd>↓</Kbd>
-          {t("palette.hint.move")}
-        </span>
-        <span className="ml-auto flex items-center gap-inline-gap">
-          <Kbd>Esc</Kbd>
+      <CommandFooter>
+        <CommandHint keys={["↵"]}>{t("palette.hint.open")}</CommandHint>
+        <CommandHint keys={["↑", "↓"]}>{t("palette.hint.move")}</CommandHint>
+        <CommandHint keys={["Esc"]} className="ml-auto">
           {t("palette.hint.close")}
-        </span>
-      </div>
+        </CommandHint>
+      </CommandFooter>
     </>
   );
 }

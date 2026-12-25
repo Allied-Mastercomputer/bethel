@@ -11,7 +11,6 @@ export const palette = {
   "palette.actions": "Thao tác",
   "palette.theme": "Đổi giao diện",
   "palette.settings": "Mở cài đặt",
-  "palette.enter": "Enter",
   "palette.hint.open": "mở",
   "palette.hint.move": "di chuyển",
   "palette.hint.close": "đóng",
