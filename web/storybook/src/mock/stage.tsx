@@ -11,7 +11,7 @@ import type { HarnessConfig } from "@allied/harness-web/harness/harness-context"
 import { harnessCatalogs } from "@allied/harness-web/i18n/catalogs";
 import { I18nProvider } from "@allied/harness-web/i18n/i18n-provider";
 import { PanelRegistryProvider } from "@allied/harness-web/panel/panel-registry";
-import { sessionRowMenu } from "@allied/harness-web/sessions/components/session-tree/row-menu-items";
+import { sessionRowMenu } from "@allied/harness-web/sessions/index";
 import { ToolPreviewProvider } from "@allied/harness-web/tool-previews/tool-preview";
 import { Toaster } from "@allied/ui/sonner";
 import { TooltipProvider } from "@allied/ui/tooltip";
@@ -35,7 +35,7 @@ const fixtures: Fixtures = {
 const config: HarnessConfig = {
   useNav: () => ({
     items: [
-      { to: "/sessions", label: "sessions.title", icon: MessagesSquare },
+      { to: "/sessions/new", label: "sessions.title", icon: MessagesSquare },
       { to: "/settings", label: "settings.title", icon: SettingsIcon, footer: true },
     ],
   }),
@@ -47,7 +47,7 @@ const config: HarnessConfig = {
     menu: useProjectMenu("5d3b0c6e9a4f4e1b8c2d7a9e0f1b2c3d"),
   }),
   useProjectSummary: () => (project) =>
-    project.name === "handbook" ? { facts: ["12 pages", "4 domains"], status: "Up to date", to: "/sessions" } : { to: "/sessions" },
+    project.name === "handbook" ? { facts: ["12 pages", "4 domains"], status: "Up to date", to: "/sessions/new" } : { to: "/sessions/new" },
   newProjectPath: "/projects/new",
   useSessionStart: () => ({
     title: "What do you want to know?",
