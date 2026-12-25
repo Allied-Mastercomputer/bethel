@@ -10,7 +10,7 @@ type Slot = (element: HTMLElement | null) => void;
 
 /**
  * The bar above the page: where it sits (`crumbSlot`) and what it offers (`actionSlot`), both filled by the page, then
- * the side panel's toggle. The navigation and the search show here only while the sidebar
+ * the side panel's toggle where the page has one. The navigation and the search show here only while the sidebar
  * does not hold them, and the connection only while it is not there.
  */
 export function ShellHeader({
@@ -23,7 +23,8 @@ export function ShellHeader({
   onTogglePanel,
 }: {
   readonly sidebarMode: SidebarMode;
-  readonly panelOpen: boolean;
+  /** Whether the side panel is open; absent on a page that has nothing to show in it. */
+  readonly panelOpen: boolean | undefined;
   readonly crumbSlot: Slot;
   readonly actionSlot: Slot;
   readonly onOpenNavigation: () => void;
@@ -47,15 +48,17 @@ export function ShellHeader({
             <SearchIcon aria-hidden />
           </IconButton>
         )}
-        <IconButton
-          size="icon-sm"
-          label={`${t("panel.toggle")} (${formatBinding(keybindings.togglePanel)})`}
-          aria-pressed={panelOpen}
-          data-panel-toggle=""
-          onClick={onTogglePanel}
-        >
-          <PanelRightIcon aria-hidden />
-        </IconButton>
+        {panelOpen !== undefined && (
+          <IconButton
+            size="icon-sm"
+            label={`${t("panel.toggle")} (${formatBinding(keybindings.togglePanel)})`}
+            aria-pressed={panelOpen}
+            data-panel-toggle=""
+            onClick={onTogglePanel}
+          >
+            <PanelRightIcon aria-hidden />
+          </IconButton>
+        )}
       </div>
     </HeaderRow>
   );

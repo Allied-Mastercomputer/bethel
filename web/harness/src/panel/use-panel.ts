@@ -20,11 +20,13 @@ const hidden = new Map<string, PanelState>();
 /** The right panel of the current page, and the ways to change it. */
 export interface PanelControls {
   readonly state: PanelState;
+  /** Whether the page has tabs to show or hide. */
+  readonly available: boolean;
   /** Opens or focuses `tab`; `replace` keeps the history entry (an automatic open, not the reader's). */
   readonly open: (tab: PanelTab, options?: { readonly replace?: boolean }) => void;
   readonly close: (id: string) => void;
   readonly focus: (id: string) => void;
-  /** Shows the panel (with the tabs it had when hidden) or hides it. */
+  /** Hides the panel, or shows the tabs it had when hidden; nothing on a page that has had none. */
   readonly toggle: () => void;
   readonly hide: () => void;
 }
@@ -47,6 +49,7 @@ export function usePanel(): PanelControls {
   return useMemo(
     () => ({
       state,
+      available: state.open || hidden.has(pathname),
       open: (tab, options) => {
         apply(openTab(state, tab), options?.replace !== true);
       },
@@ -60,8 +63,11 @@ export function usePanel(): PanelControls {
         if (state.open) {
           hidden.set(pathname, state);
           apply(closedPanel, false);
-        } else {
-          apply(hidden.get(pathname) ?? { open: true, tabs: [], active: 0 }, true);
+          return;
+        }
+        const tabs = hidden.get(pathname);
+        if (tabs !== undefined) {
+          apply(tabs, true);
           hidden.delete(pathname);
         }
       },

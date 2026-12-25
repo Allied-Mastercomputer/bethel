@@ -118,7 +118,7 @@ function FrameBody() {
           <div className="frame-main flex min-w-0 flex-col">
             <ShellHeader
               sidebarMode={mode}
-              panelOpen={panelOpen}
+              panelOpen={panel.available ? panelOpen : undefined}
               crumbSlot={setCrumbSlot}
               actionSlot={setActionSlot}
               onOpenNavigation={() => {
@@ -127,7 +127,7 @@ function FrameBody() {
               onOpenPalette={openPalette}
               onTogglePanel={panel.toggle}
             />
-            <main data-scroller="" className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            <main data-scroller="" className="relative flex min-h-0 flex-1 flex-col overflow-y-auto">
               <CrumbSlotContext.Provider value={crumbSlot}>
                 <ActionSlotContext.Provider value={actionSlot}>
                   <Outlet />

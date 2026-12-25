@@ -30,4 +30,5 @@ export const core = {
   "confirm.cancel": "Huỷ",
   "list.separator": " · ",
   "list.more": "Xem thêm",
+  "list.clearSearch": "Xoá ô tìm",
 } as const satisfies Record<keyof typeof en, string>;

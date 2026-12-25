@@ -42,7 +42,7 @@ export function RightPanel({
 
   return (
     <section aria-label={t("panel.label")} className="flex h-full min-w-0 flex-col bg-surface-ground">
-      <div className="flex h-header-height shrink-0 items-center gap-inline-gap border-b px-item-padding-x">
+      <div className="flex h-header-height shrink-0 items-center gap-inline-gap border-b border-line-subtle px-item-padding-x">
         <div
           ref={strip}
           role="toolbar"
@@ -69,7 +69,7 @@ export function RightPanel({
                   aria-pressed={selected}
                   tabIndex={selected ? 0 : -1}
                   onKeyDown={onKeyDown}
-                  className="flex h-control-sm min-w-0 items-center gap-row-gap pl-inset text-label outline-none focus-visible:ring-[3px] focus-visible:ring-line-focus/50 [&_svg]:size-icon [&_svg]:shrink-0"
+                  className="flex h-control-sm min-w-0 items-center gap-row-gap pl-inset text-label outline-none focus-visible:ring-3 focus-visible:ring-line-focus/50 [&_svg]:size-icon [&_svg]:shrink-0"
                   onClick={() => {
                     panel.focus(tabId(tab));
                   }}

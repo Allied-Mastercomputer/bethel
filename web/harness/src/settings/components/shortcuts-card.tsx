@@ -5,9 +5,9 @@ import { useI18n } from "../../i18n/i18n-context";
 import { bindingKeys, keybindings, type KeybindingName } from "../../lib/keybindings";
 import { SettingsCard } from "../settings-card";
 
-const names = Object.keys(keybindings) as readonly KeybindingName[];
+const names = ["palette", "switchWorkspace", "newSession", "settings"] as const satisfies readonly KeybindingName[];
 
-/** Every key that works anywhere in the app. */
+/** The keys that lead somewhere; a button with a key of its own names it in its tooltip. */
 export function ShortcutsCard() {
   const { t } = useI18n();
   const { sessionWords } = useHarness();

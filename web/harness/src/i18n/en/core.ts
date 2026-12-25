@@ -28,4 +28,5 @@ export const core = {
   "confirm.cancel": "Cancel",
   "list.separator": " · ",
   "list.more": "Show more",
+  "list.clearSearch": "Clear the search",
 } as const;
