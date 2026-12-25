@@ -1,10 +1,9 @@
 import { createContext, useContext } from "react";
 import type { Language, MessageKey, MessageVars } from "./messages";
 
-/** The current language, its translate function and the way to switch. */
+/** The current language and its translate function. */
 export interface I18nContextValue {
   readonly language: Language;
-  readonly setLanguage: (language: Language) => void;
   readonly t: <K extends MessageKey>(key: K, ...vars: MessageVars<K>) => string;
 }
 

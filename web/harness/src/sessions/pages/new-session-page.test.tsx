@@ -6,7 +6,7 @@ import { drafts } from "../model/draft-store";
 import { sessionsRoutes } from "../routes";
 
 const start = (setting?: Setting) =>
-  renderRoutes([sessionsRoutes[1] ?? {}, { path: "*", element: <p>The conversation</p> }], "/sessions/new?workspace=handbook", {
+  renderRoutes([...sessionsRoutes.filter(({ path }) => path === "sessions/new"), { path: "*", element: <p>The conversation</p> }], "/sessions/new?workspace=handbook", {
     ...setting,
     config: {
       useWorkspaces: () => [{ id: "handbook", name: "Handbook" }],

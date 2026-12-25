@@ -1,17 +1,14 @@
-import { useCallback, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useLayoutEffect, useMemo, type ReactNode } from "react";
 import { I18nContext, type I18nContextValue } from "./i18n-context";
-import { storageKey as keyOf } from "../lib/storage";
 import { format, languages, type Language, type Messages } from "./messages";
 
-function storedLanguage(storageKey: string): Language {
-  const stored = window.localStorage.getItem(storageKey);
-  return languages.find((language) => language === stored) ?? "en";
+/** The first language of the device the app has texts in; English when it has none of them. */
+function deviceLanguage(): Language {
+  const wanted = navigator.languages.map((tag) => tag.split("-")[0]);
+  return languages.find((language) => language === wanted.find((tag) => languages.some((known) => known === tag))) ?? "en";
 }
 
-/**
- * Holds the reader's language, keeps it in local storage (`<prefix>.language`) and on `<html lang>`; `catalogs` are
- * the app's message tables, the harness's own spread in.
- */
+/** The app's texts in the device's language, also named on `<html lang>`; `catalogs` are the app's message tables. */
 export function I18nProvider({
   catalogs,
   children,
@@ -19,20 +16,18 @@ export function I18nProvider({
   readonly catalogs: Readonly<Record<Language, Messages>>;
   readonly children: ReactNode;
 }) {
-  const storageKey = keyOf("language");
-  const [language, setLanguage] = useState(() => storedLanguage(storageKey));
+  const language = deviceLanguage();
 
   useLayoutEffect(() => {
     document.documentElement.lang = language;
-    window.localStorage.setItem(storageKey, language);
-  }, [language, storageKey]);
+  }, [language]);
 
   const t = useCallback<I18nContextValue["t"]>(
     (key, ...vars) => format(catalogs[language][key], vars[0]),
     [catalogs, language],
   );
 
-  const value = useMemo(() => ({ language, setLanguage, t }), [language, t]);
+  const value = useMemo(() => ({ language, t }), [language, t]);
 
   return <I18nContext value={value}>{children}</I18nContext>;
 }

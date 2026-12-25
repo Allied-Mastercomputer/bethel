@@ -7,7 +7,6 @@ export const core = {
   "nav.open": "Mở điều hướng",
   "overlay.close": "Đóng",
   "sessions.title": "Phiên",
-  "sessions.description": "Các phiên agent trên máy này.",
   "session.title": "Phiên",
   "connection.connecting": "Đang kết nối",
   "connection.open": "Đã kết nối",

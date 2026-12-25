@@ -5,7 +5,6 @@ export const core = {
   "nav.crumbs": "Where you are",
   "overlay.close": "Close",
   "sessions.title": "Sessions",
-  "sessions.description": "Agent sessions on this machine.",
   "session.title": "Session",
   "connection.connecting": "Connecting",
   "connection.open": "Connected",

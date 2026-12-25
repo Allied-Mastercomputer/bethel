@@ -41,7 +41,7 @@ export function SessionPage() {
 
   return (
     <section aria-label={title} className="flex min-h-0 flex-1 flex-col">
-      <PageCrumbs crumbs={[...workspaceCrumb, { label: list, to: "/sessions" }, { label: title }]} />
+      <PageCrumbs crumbs={[...workspaceCrumb, { label: list }, { label: title }]} />
       <h1 className="sr-only">{title}</h1>
       {conversation.error && (
         <ErrorCard title={message(conversation.error)} className="m-card-padding" />

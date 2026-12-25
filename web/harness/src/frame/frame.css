@@ -3,21 +3,6 @@
  *   @import "@allied/harness-web/frame/frame.css";
  */
 
-@layer base {
-  /* the prose size the reader picked: the body scales the token's prose size, set on the root */
-  :root {
-    --prose-base: var(--text-prose);
-  }
-
-  body[data-prose="large"] {
-    --text-prose: calc(var(--prose-base) * 1.125);
-  }
-
-  body[data-prose="larger"] {
-    --text-prose: calc(var(--prose-base) * 1.25);
-  }
-}
-
 /*
  * The app frame: the sidebar stands on the frame, and one floating surface beside it holds the main column and the
  * right panel. The layout store sets data-sidebar, data-panel and the width properties; CSS decides the column sizes

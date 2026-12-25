@@ -64,8 +64,8 @@ describe("the settings", () => {
 
   it("change the look", async () => {
     const { user, updateAppearance } = app("/settings/appearance");
-    await user.click(await screen.findByRole("radio", { name: "Steel" }));
-    expect(updateAppearance).toHaveBeenLastCalledWith({ theme: "steel" });
+    await user.click(await screen.findByRole("radio", { name: "Steel light" }));
+    expect(updateAppearance).toHaveBeenLastCalledWith({ theme: "steel", mode: "light" });
     await user.click(screen.getByRole("radio", { name: "Compact" }));
     expect(updateAppearance).toHaveBeenLastCalledWith({ density: "compact" });
   });

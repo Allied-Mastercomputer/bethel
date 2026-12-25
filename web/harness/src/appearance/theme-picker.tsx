@@ -1,12 +1,21 @@
 import { useId } from "react";
+import { useI18n } from "../i18n/i18n-context";
+import type { Mode } from "./settings";
 import { useThemeName } from "./theme-name";
 
+/** A theme in one of its two modes. */
+interface Look {
+  readonly theme: string;
+  readonly mode: "dark" | "light";
+}
+
 /** The app in miniature, painted in the theme's own colours: its sidebar, its page and a button on it. */
-function ThemePreview({ theme }: { readonly theme: string }) {
+function ThemePreview({ theme, mode }: Look) {
   return (
     <span
       aria-hidden
       data-theme={theme}
+      data-mode={mode}
       className="grid aspect-2/1 grid-cols-4 gap-inline-gap rounded-control-lg bg-surface-sunken p-inset shadow-small peer-checked:outline-2 peer-checked:outline-accent-default peer-focus-visible:outline-2 peer-focus-visible:outline-line-focus"
     >
       <span className="grid content-start gap-inline-gap pt-inset-tight">
@@ -22,7 +31,7 @@ function ThemePreview({ theme }: { readonly theme: string }) {
   );
 }
 
-/** The themes as small previews of the app, of which one is chosen. */
+/** Every theme, dark and light, as a small preview of the app; one is chosen. */
 export function ThemePicker({
   label,
   themes,
@@ -31,32 +40,38 @@ export function ThemePicker({
 }: {
   readonly label: string;
   readonly themes: readonly string[];
-  readonly value: string;
-  readonly onChange: (theme: string) => void;
+  readonly value: { readonly theme: string; readonly mode: Mode };
+  readonly onChange: (look: Look) => void;
 }) {
+  const { t } = useI18n();
   const name = useId();
   const themeName = useThemeName();
   return (
     <div role="radiogroup" aria-label={label} className="grid grid-cols-2 gap-stack-gap sm:grid-cols-4">
-      {themes.map((theme) => (
-        <label
-          key={theme}
-          className="flex min-w-0 cursor-pointer flex-col gap-inset text-label-13 text-text-primary"
-        >
-          <input
-            type="radio"
-            name={name}
-            value={theme}
-            checked={theme === value}
-            onChange={() => {
-              onChange(theme);
-            }}
-            className="peer sr-only"
-          />
-          <ThemePreview theme={theme} />
-          {themeName(theme)}
-        </label>
-      ))}
+      {themes
+        .flatMap((theme): readonly Look[] => [
+          { theme, mode: "dark" },
+          { theme, mode: "light" },
+        ])
+        .map(({ theme, mode }) => (
+          <label
+            key={`${theme} ${mode}`}
+            className="flex min-w-0 cursor-pointer flex-col gap-inset text-label-13 text-text-primary"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={`${theme} ${mode}`}
+              checked={theme === value.theme && mode === value.mode}
+              onChange={() => {
+                onChange({ theme, mode });
+              }}
+              className="peer sr-only"
+            />
+            <ThemePreview theme={theme} mode={mode} />
+            {t(`appearance.look.${mode}`, { theme: themeName(theme) })}
+          </label>
+        ))}
     </div>
   );
 }
