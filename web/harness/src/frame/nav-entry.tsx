@@ -7,6 +7,13 @@ import { useId } from "react";
 import { NavLink, useMatch } from "react-router";
 import { useI18n } from "../i18n/i18n-context";
 
+/** An address as the router compares it: each part decoded, but for a slash inside a part. */
+const asMatched = (to: string) =>
+  to
+    .split("/")
+    .map((part) => decodeURIComponent(part).replaceAll("/", "%2F"))
+    .join("/");
+
 /**
  * One link of a sidebar: its icon and label, and how many things wait behind it. On the rail only the icon shows,
  * with the label as its tooltip.
@@ -30,7 +37,7 @@ export function NavEntry({
 }) {
   const { t } = useI18n();
   const waiting = useId();
-  const active = useMatch({ path: to, end }) !== null;
+  const active = useMatch({ path: asMatched(to), end }) !== null;
   const describedBy = count > 0 ? waiting : undefined;
   const description = count > 0 && (
     <span id={waiting} hidden>
