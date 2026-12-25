@@ -1,14 +1,13 @@
 import type { LazySettingsSection } from "../settings/section";
-import { groupPaths } from "../settings/values/routes";
 
 /**
- * The model settings as a section of the settings page, for `settingsRoutes`, with the host's groups `more` after them
- * (which model does which work).
+ * The model settings as a section of the settings page, for `settingsRoutes`; the cards of `more` (which model does
+ * which work, where the host says it) follow under the same heading.
  */
-export const modelsSection = (more: readonly string[] = []): LazySettingsSection => ({
-  paths: ["models/layers", "models/runners", "models/profiles", ...groupPaths(more)],
+export const modelsSection = (more?: LazySettingsSection): LazySettingsSection => ({
+  paths: ["models/layers", "models/runners", "models/profiles", ...(more?.paths ?? [])],
   load: async () => {
-    const [{ section }, { groupParts }] = await Promise.all([import("./section"), import("../settings/values/section")]);
-    return { ...section, parts: [...section.parts, ...groupParts(more)] };
+    const [{ section }, added] = await Promise.all([import("./section"), more?.load()]);
+    return { ...section, parts: [...section.parts, ...(added?.parts ?? [])] };
   },
 });
