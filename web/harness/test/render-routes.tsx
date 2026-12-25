@@ -8,7 +8,7 @@ import { methodFixtures, streamFixtures } from "../fixtures/index";
 import { ApiProvider } from "../src/api/api-provider";
 import { fixtureConnection, type Fixtures } from "../src/api/fixture-connection";
 import { AppearanceContext } from "../src/appearance/appearance-context";
-import { appearanceSchema, type Appearance } from "../src/appearance/settings";
+import { appearanceSchema } from "../src/appearance/settings";
 import { ConfirmProvider } from "../src/confirm/confirm-provider";
 import { METHODS } from "../src/gen/methods.ts";
 import { HarnessContext, type HarnessConfig } from "../src/harness/harness-context";
@@ -41,8 +41,8 @@ export function renderRoutes(routes: RouteObject[], path: string, { refuse = {},
     return error === undefined ? send(method, args) : Promise.reject(error);
   }) as typeof send);
   const router = createMemoryRouter(routes, { initialEntries: [path] });
-  const appearance: Appearance = { mode: "dark", density: "comfortable", theme: "neutral" };
-  const schema = appearanceSchema({ storageKey: "look", themes: ["neutral", "github", "own"], defaults: appearance });
+  const schema = appearanceSchema({ storageKey: "look" });
+  const appearance = schema.defaults;
   const updateAppearance = vi.fn();
   render(
     <HarnessContext

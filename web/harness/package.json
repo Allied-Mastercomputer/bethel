@@ -18,20 +18,17 @@
     "./api/use-command": "./src/api/use-command.ts",
     "./api/use-follow": "./src/api/use-follow.ts",
     "./appearance/appearance-context": "./src/appearance/appearance-context.ts",
-    "./appearance/appearance-menu": "./src/appearance/appearance-menu.tsx",
     "./appearance/appearance-provider": "./src/appearance/appearance-provider.tsx",
     "./appearance/boot": {
       "types": "./src/appearance/boot.d.ts",
       "default": "./src/appearance/boot.js"
     },
     "./appearance/settings": "./src/appearance/settings.ts",
-    "./appearance/theme-name": "./src/appearance/theme-name.ts",
     "./appearance/theme-picker": "./src/appearance/theme-picker.tsx",
     "./confirm/confirm-context": "./src/confirm/confirm-context.ts",
     "./confirm/confirm-provider": "./src/confirm/confirm-provider.tsx",
     "./fixtures": "./fixtures/index.ts",
     "./frame/app-frame": "./src/frame/app-frame.tsx",
-    "./frame/choice-group": "./src/frame/choice-group.tsx",
     "./frame/command-palette": "./src/frame/command-palette.tsx",
     "./frame/connection-badge": "./src/frame/connection-badge.tsx",
     "./frame/frame-sidebar": "./src/frame/frame-sidebar.ts",
@@ -192,7 +189,9 @@
     "./settings/settings-sidebar": "./src/settings/settings-sidebar.tsx",
     "./slots/slot-list": "./src/slots/slot-list.ts",
     "./tool-previews/tool-preview": "./src/tool-previews/tool-preview.tsx",
-    "./wire": "./src/wire.ts"
+    "./wire": "./src/wire.ts",
+    "./appearance/themed-toaster": "./src/appearance/themed-toaster.tsx",
+    "./appearance/theme-name": "./src/appearance/theme-name.ts"
   },
   "files": [
     "src",

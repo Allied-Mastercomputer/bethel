@@ -1,11 +1,8 @@
 import { useHarness } from "../harness/harness-context";
 import { useI18n } from "../i18n/i18n-context";
+import { sharedThemes, type SharedTheme } from "./settings";
 
-/** The themes every app has: the base set and the shared ones; the harness names them. */
-const sharedThemes = ["neutral", "catppuccin", "github", "gruvbox", "nord", "rose-pine", "tokyo-night"] as const;
-
-const isShared = (theme: string): theme is (typeof sharedThemes)[number] =>
-  (sharedThemes as readonly string[]).includes(theme);
+const isShared = (theme: string): theme is SharedTheme => (sharedThemes as readonly string[]).includes(theme);
 
 const asWritten = () => (theme: string) => theme;
 

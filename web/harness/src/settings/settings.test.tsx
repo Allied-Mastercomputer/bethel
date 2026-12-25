@@ -62,12 +62,10 @@ describe("the settings", () => {
     expect(screen.getByRole("link", { name: "Sources" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("change the look, naming the app's own themes", async () => {
-    const { user, updateAppearance } = app("/settings/appearance", {
-      useThemeName: () => (theme) => (theme === "own" ? "Night ink" : theme),
-    });
-    await user.click(await screen.findByRole("radio", { name: "Night ink" }));
-    expect(updateAppearance).toHaveBeenLastCalledWith({ theme: "own" });
+  it("change the look", async () => {
+    const { user, updateAppearance } = app("/settings/appearance");
+    await user.click(await screen.findByRole("radio", { name: "Steel" }));
+    expect(updateAppearance).toHaveBeenLastCalledWith({ theme: "steel" });
     await user.click(screen.getByRole("radio", { name: "Compact" }));
     expect(updateAppearance).toHaveBeenLastCalledWith({ density: "compact" });
   });

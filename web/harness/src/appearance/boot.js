@@ -10,11 +10,17 @@ export const densities = ["comfortable", "compact"];
 /** The media query of the system's dark preference. */
 export const darkSchemeQuery = "(prefers-color-scheme: dark)";
 
+/** The themes of the token set, the default first; `neutral` is the base set without a theme layer. */
+export const sharedThemes = ["github", "steel", "neutral", "catppuccin", "gruvbox", "nord", "rose-pine", "tokyo-night"];
+
+/** The appearance an app opens in unless it names its own. */
+const sharedDefaults = { mode: "dark", density: "comfortable", theme: "github" };
+
 /**
- * An app's appearance schema: its storage key, its themes (its own first, then the shared ones; `neutral` is the
- * base set without a theme layer) and its defaults.
+ * An app's appearance schema: the key it is stored under, and the themes and defaults, which are the shared ones
+ * unless the app brings a theme of its own.
  */
-export function appearanceSchema({ storageKey, themes, defaults }) {
+export function appearanceSchema({ storageKey, themes = sharedThemes, defaults = sharedDefaults }) {
   return { storageKey, defaults, choices: { mode: modes, density: densities, theme: themes } };
 }
 

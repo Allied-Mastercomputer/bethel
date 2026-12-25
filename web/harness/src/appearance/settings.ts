@@ -8,8 +8,10 @@ export {
   densities,
   modes,
   readAppearance,
+  sharedThemes,
   type Appearance,
   type AppearanceSchema,
   type Density,
   type Mode,
+  type SharedTheme,
 } from "./boot.js";

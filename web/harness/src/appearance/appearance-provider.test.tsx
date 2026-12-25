@@ -5,11 +5,7 @@ import { useAppearance } from "./appearance-context";
 import { AppearanceProvider } from "./appearance-provider";
 import { appearanceSchema } from "./settings";
 
-const schema = appearanceSchema({
-  storageKey: "test.appearance",
-  themes: ["house", "neutral"],
-  defaults: { mode: "system", density: "comfortable", theme: "house" },
-});
+const schema = appearanceSchema({ storageKey: "test.appearance" });
 
 function wrapper({ children }: { readonly children: ReactNode }) {
   return <AppearanceProvider schema={schema}>{children}</AppearanceProvider>;
