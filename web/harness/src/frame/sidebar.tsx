@@ -2,8 +2,8 @@ import { PlusIcon, SearchIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { IconButton } from "@allied/ui/icon-button";
-import { Sidebar as SidebarColumn, SidebarFooter, SidebarSection } from "@allied/ui/sidebar";
-import { SidebarPrimary, SidebarStatus } from "@allied/ui/workspace-shell";
+import { Sidebar as SidebarColumn, SidebarFooter, SidebarSection } from "@allied/ui/web/sidebar";
+import { SidebarPrimary, SidebarStatus } from "@allied/ui/web/workspace-shell";
 import { useI18n } from "../i18n/i18n-context";
 import type { SidebarMode } from "./layout-store";
 import { NavEntry } from "./nav-entry";
@@ -23,11 +23,9 @@ const noStatus = (): SidebarStatusInfo | null => null;
 /** A navigation entry of the app, with its own count. */
 function AppEntry({
   item,
-  rail,
   onNavigate,
 }: {
   readonly item: NavItem;
-  readonly rail: boolean;
   readonly onNavigate: (() => void) | undefined;
 }) {
   const { t } = useI18n();
@@ -39,7 +37,6 @@ function AppEntry({
       label={t(item.label)}
       icon={item.icon}
       count={count}
-      rail={rail}
       onNavigate={onNavigate}
     />
   );
@@ -88,11 +85,11 @@ export function Sidebar({
   const entries = (footer: boolean) =>
     nav.items
       .filter((item) => (item.footer ?? false) === footer)
-      .map((item) => <AppEntry key={item.to} item={item} rail={rail} onNavigate={onNavigate} />);
+      .map((item) => <AppEntry key={item.to} item={item} onNavigate={onNavigate} />);
   const newSession = follow(() => void navigate("/sessions/new"));
 
   return (
-    <SidebarColumn aria-label={t("nav.label")} className="w-full">
+    <SidebarColumn rail={rail} aria-label={t("nav.label")} className="w-full">
       <div className="flex h-shell-header shrink-0 items-center justify-center gap-inline-gap">
         {!rail && (
           <div className="min-w-0 flex-1">
@@ -119,7 +116,7 @@ export function Sidebar({
           )}
         </SidebarPrimary>
       )}
-      <SidebarSection {...(rail || nav.title === undefined ? {} : { title: nav.title })}>{entries(false)}</SidebarSection>
+      <SidebarSection {...(nav.title === undefined ? {} : { title: nav.title })}>{entries(false)}</SidebarSection>
       <div className="min-h-0 flex-1 overflow-y-auto">{!rail && tree}</div>
       <SidebarFooter>
         {!rail && status && (

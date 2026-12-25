@@ -1,4 +1,4 @@
-import { TopBar, TopShell } from "@allied/ui/app-shell";
+import { TopBar, TopShell } from "@allied/ui/web/app-shell";
 import { IconButton } from "@allied/ui/icon-button";
 import { SettingsIcon } from "lucide-react";
 import { useState } from "react";

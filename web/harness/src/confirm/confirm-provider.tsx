@@ -9,7 +9,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@allied/ui/alert-dialog";
+} from "@allied/ui/web/alert-dialog";
 import { ConfirmContext, type ConfirmRequest } from "./confirm-context";
 
 interface Pending {

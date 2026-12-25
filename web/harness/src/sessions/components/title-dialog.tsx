@@ -8,7 +8,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@allied/ui/dialog";
+} from "@allied/ui/web/dialog";
 import { Input } from "@allied/ui/input";
 
 /** A dialog that asks for a session title: to open, rename or fork a session. */

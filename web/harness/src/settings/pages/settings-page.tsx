@@ -1,4 +1,4 @@
-import { Page } from "@allied/ui/page";
+import { Page } from "@allied/ui/web/page";
 import { useRef } from "react";
 import { PageCrumbs } from "../../frame/page-crumbs";
 import { useI18n } from "../../i18n/i18n-context";

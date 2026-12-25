@@ -1,4 +1,4 @@
-import type { RunnerFact } from "@allied/ui/settings-parts";
+import type { RunnerFact } from "@allied/ui/web/settings-parts";
 import type { RunnerKind, RunnerRow, RunnerSettingContent } from "../../wire";
 
 /** The words a runner's facts are told in. */

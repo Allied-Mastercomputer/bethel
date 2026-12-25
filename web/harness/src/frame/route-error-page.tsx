@@ -1,6 +1,6 @@
 import { Button } from "@allied/ui/button";
 import { ErrorCard } from "@allied/ui/error-card";
-import { Page } from "@allied/ui/page";
+import { Page } from "@allied/ui/web/page";
 import { isRouteErrorResponse, useRouteError } from "react-router";
 import { useI18n } from "../i18n/i18n-context";
 import { NotFoundPage } from "./not-found-page";

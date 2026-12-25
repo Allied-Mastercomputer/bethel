@@ -6,7 +6,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@allied/ui/dialog";
+} from "@allied/ui/web/dialog";
 import { ErrorText } from "@allied/ui/error-text";
 import { useState, type ComponentProps } from "react";
 import { useI18n } from "../i18n/i18n-context";

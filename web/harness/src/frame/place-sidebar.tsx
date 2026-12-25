@@ -1,6 +1,6 @@
 import { IconButton } from "@allied/ui/icon-button";
-import { Sidebar, SidebarSection } from "@allied/ui/sidebar";
-import { BackLink } from "@allied/ui/workspace-shell";
+import { Sidebar, SidebarSection } from "@allied/ui/web/sidebar";
+import { BackLink } from "@allied/ui/web/workspace-shell";
 import { ArrowLeftIcon } from "lucide-react";
 import { useNavigate } from "react-router";
 import { useHarness, type SettingsGroup, type WorkspaceSwitchInfo } from "../harness/harness-context";
@@ -32,7 +32,7 @@ export function PlaceSidebar({
     void navigate(returnPath);
   };
   return (
-    <Sidebar aria-label={label} className="w-full">
+    <Sidebar rail={rail} aria-label={label} className="w-full">
       <div className="flex h-shell-header shrink-0 items-center justify-between gap-inline-gap">
         {!rail && <BackLink label={back} onClick={leave} className="min-w-0 self-center" />}
         {onToggle && <SidebarToggle rail={rail} onToggle={onToggle} className={rail ? "mx-auto" : ""} />}
@@ -44,9 +44,9 @@ export function PlaceSidebar({
       )}
       <div className="flex min-h-0 flex-1 flex-col gap-section-gap overflow-y-auto">
         {groups.map((group) => (
-          <SidebarSection key={group.title} {...(rail ? {} : { title: group.title })}>
+          <SidebarSection key={group.title} title={group.title}>
             {group.pages.map((page) => (
-              <NavEntry key={page.to} {...page} rail={rail} onNavigate={onNavigate} />
+              <NavEntry key={page.to} {...page} onNavigate={onNavigate} />
             ))}
           </SidebarSection>
         ))}

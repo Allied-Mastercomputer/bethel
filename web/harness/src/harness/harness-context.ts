@@ -3,7 +3,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import type { PlainMessageKey } from "../i18n/messages";
 import type { PaletteAction } from "../lib/palette-action";
 import type { SessionRowMenuItem } from "../sessions/row-menu";
-import type { WorkspaceGroup } from "@allied/ui/workspace-menu";
+import type { WorkspaceGroup } from "@allied/ui/web/workspace-menu";
 import type { ProjectRow, WorkRef } from "../wire";
 
 /** One entry of the main navigation. */

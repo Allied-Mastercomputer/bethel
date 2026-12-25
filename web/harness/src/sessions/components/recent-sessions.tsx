@@ -1,5 +1,5 @@
 import { Button } from "@allied/ui/button";
-import { SidebarItem, SidebarSection } from "@allied/ui/sidebar";
+import { SidebarItem, SidebarSection } from "@allied/ui/web/sidebar";
 import { MessageSquareIcon, PinIcon } from "lucide-react";
 import { useState } from "react";
 import { Link, useMatch } from "react-router";

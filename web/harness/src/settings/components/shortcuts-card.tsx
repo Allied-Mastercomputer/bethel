@@ -1,5 +1,5 @@
-import { Kbd } from "@allied/ui/kbd";
-import { SettingsRow } from "@allied/ui/workspace-shell";
+import { Kbd } from "@allied/ui/web/kbd";
+import { SettingsRow } from "@allied/ui/web/workspace-shell";
 import { useHarness } from "../../harness/harness-context";
 import { useI18n } from "../../i18n/i18n-context";
 import { bindingKeys, keybindings, type KeybindingName } from "../../lib/keybindings";

@@ -3,7 +3,7 @@ import { useSessionActions } from "../sessions/index";
 import { useI18n } from "../i18n/i18n-context";
 import { formatBinding, useHotkey } from "../lib/keybindings";
 import type { PaletteAction } from "../lib/palette-action";
-import { CommandDialog } from "@allied/ui/command-dialog";
+import { CommandDialog } from "@allied/ui/web/command-dialog";
 import {
   CommandEmpty,
   CommandGroup,
@@ -11,7 +11,7 @@ import {
   CommandItem,
   CommandList,
   CommandShortcut,
-} from "@allied/ui/command";
+} from "@allied/ui/web/command";
 import { useHarness } from "../harness/harness-context";
 
 /** The command palette: the pages, the sessions' actions, then the app's, filtered as the reader types. */

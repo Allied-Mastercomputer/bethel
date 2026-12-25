@@ -1,6 +1,6 @@
 import { Composer } from "@allied/ui/composer";
 import { ErrorText } from "@allied/ui/error-text";
-import { StartScreen, StartScreenMark } from "@allied/ui/workspace-shell";
+import { StartScreen, StartScreenMark } from "@allied/ui/web/workspace-shell";
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useApiErrorMessage } from "../../api/api-error";

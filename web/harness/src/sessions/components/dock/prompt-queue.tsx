@@ -5,7 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@allied/ui/dropdown-menu";
+} from "@allied/ui/web/dropdown-menu";
 import { Entity, EntityList } from "@allied/ui/entity";
 import { IconButton } from "@allied/ui/icon-button";
 import { Input } from "@allied/ui/input";

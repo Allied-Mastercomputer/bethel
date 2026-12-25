@@ -6,7 +6,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@allied/ui/dialog";
+} from "@allied/ui/web/dialog";
 import { ErrorText } from "@allied/ui/error-text";
 import { Field } from "@allied/ui/field";
 import { Input } from "@allied/ui/input";

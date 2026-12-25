@@ -1,4 +1,4 @@
-import { SettingsLayers } from "@allied/ui/settings-parts";
+import { SettingsLayers } from "@allied/ui/web/settings-parts";
 import { useSearchParams } from "react-router";
 import { QueryView } from "../../api/query-view";
 import { useI18n } from "../../i18n/i18n-context";

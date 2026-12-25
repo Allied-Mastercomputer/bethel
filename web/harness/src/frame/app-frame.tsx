@@ -5,7 +5,7 @@ import { useI18n } from "../i18n/i18n-context";
 import { useHotkey } from "../lib/keybindings";
 import { RightPanel } from "../panel/right-panel";
 import { usePanel } from "../panel/use-panel";
-import { Sheet, SheetContent, SheetTitle } from "@allied/ui/sheet";
+import { Sheet, SheetContent, SheetTitle } from "@allied/ui/web/sheet";
 import { CommandPalette } from "./command-palette";
 import {
   createLayoutStore,

@@ -1,4 +1,4 @@
-import { ShellHeader as HeaderRow } from "@allied/ui/app-shell";
+import { ShellHeader as HeaderRow } from "@allied/ui/web/app-shell";
 import { IconButton } from "@allied/ui/icon-button";
 import { MenuIcon, PanelRightIcon, SearchIcon } from "lucide-react";
 import { useI18n } from "../i18n/i18n-context";

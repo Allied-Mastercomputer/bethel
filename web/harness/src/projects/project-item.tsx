@@ -5,9 +5,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@allied/ui/dropdown-menu";
+} from "@allied/ui/web/dropdown-menu";
 import { IconButton } from "@allied/ui/icon-button";
-import { ProjectRow as Row } from "@allied/ui/project-row";
+import { ProjectRow as Row } from "@allied/ui/web/project-row";
 import { FolderIcon, FolderXIcon, MoreHorizontalIcon } from "lucide-react";
 import { useNavigate } from "react-router";
 import type { ProjectSummary } from "../harness/harness-context";

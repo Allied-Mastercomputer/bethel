@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "@allied/ui/breadcrumbs";
+import { Breadcrumbs } from "@allied/ui/web/breadcrumbs";
 import { createContext, useContext, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { createPath, useNavigate, useResolvedPath, type To } from "react-router";

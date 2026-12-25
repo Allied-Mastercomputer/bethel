@@ -1,6 +1,6 @@
 import { Button } from "@allied/ui/button";
 import { EmptyState } from "@allied/ui/empty-state";
-import { Page } from "@allied/ui/page";
+import { Page } from "@allied/ui/web/page";
 import { Link } from "react-router";
 import { useI18n } from "../i18n/i18n-context";
 

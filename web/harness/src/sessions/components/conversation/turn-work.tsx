@@ -1,5 +1,5 @@
 import { Button } from "@allied/ui/button";
-import { ChangeSummary } from "@allied/ui/change-summary";
+import { ChangeSummary } from "@allied/ui/web/change-summary";
 import { Message } from "@allied/ui/message";
 import { Reasoning } from "@allied/ui/reasoning";
 import { ShowMore } from "@allied/ui/show-more";

@@ -1,8 +1,8 @@
 import { Button } from "@allied/ui/button";
 import { ErrorText } from "@allied/ui/error-text";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@allied/ui/select";
-import { ProfileTable, SettingsLayerBadge, type ProfileRoute } from "@allied/ui/settings-parts";
-import { SettingsRow } from "@allied/ui/workspace-shell";
+import { ProfileTable, SettingsLayerBadge, type ProfileRoute } from "@allied/ui/web/settings-parts";
+import { SettingsRow } from "@allied/ui/web/workspace-shell";
 import { useState } from "react";
 import { QueryView } from "../../api/query-view";
 import { useI18n } from "../../i18n/i18n-context";

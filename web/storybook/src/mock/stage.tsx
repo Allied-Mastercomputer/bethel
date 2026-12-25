@@ -13,7 +13,7 @@ import { I18nProvider } from "@allied/harness-web/i18n/i18n-provider";
 import { PanelRegistryProvider } from "@allied/harness-web/panel/panel-registry";
 import { sessionRowMenu } from "@allied/harness-web/sessions/index";
 import { ToolPreviewProvider } from "@allied/harness-web/tool-previews/tool-preview";
-import { Toaster } from "@allied/ui/sonner";
+import { Toaster } from "@allied/ui/web/sonner";
 import { TooltipProvider } from "@allied/ui/tooltip";
 import { MessagesSquare, SettingsIcon } from "lucide-react";
 import { fixtureConnection, type Fixtures } from "@allied/harness-web/api/fixture-connection";

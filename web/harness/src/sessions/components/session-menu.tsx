@@ -4,7 +4,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@allied/ui/dropdown-menu";
+} from "@allied/ui/web/dropdown-menu";
 import { IconButton } from "@allied/ui/icon-button";
 import { MoreHorizontalIcon } from "lucide-react";
 import { Fragment, useState } from "react";

@@ -1,7 +1,7 @@
 import { Button } from "@allied/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@allied/ui/popover";
-import { WorkspaceMenu } from "@allied/ui/workspace-menu";
-import { WorkspaceSwitch } from "@allied/ui/workspace-shell";
+import { Popover, PopoverContent, PopoverTrigger } from "@allied/ui/web/popover";
+import { WorkspaceMenu } from "@allied/ui/web/workspace-menu";
+import { WorkspaceSwitch } from "@allied/ui/web/workspace-shell";
 import { useState } from "react";
 import type { WorkspaceSwitchInfo } from "../harness/harness-context";
 import { useI18n } from "../i18n/i18n-context";

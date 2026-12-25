@@ -1,5 +1,5 @@
 import { Button } from "@allied/ui/button";
-import { Choicebox, ChoiceboxItem } from "@allied/ui/choicebox";
+import { Choicebox, ChoiceboxItem } from "@allied/ui/web/choicebox";
 import { RequestCard } from "@allied/ui/request-card";
 import { Textarea } from "@allied/ui/textarea";
 import { useState } from "react";

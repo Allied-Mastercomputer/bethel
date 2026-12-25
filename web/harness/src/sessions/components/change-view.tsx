@@ -1,4 +1,4 @@
-import { DiffView } from "@allied/ui/diff-view";
+import { DiffView } from "@allied/ui/web/diff-view";
 import { QueryView } from "../../api/query-view";
 import { useI18n } from "../../i18n/i18n-context";
 import { diffTexts } from "../model/turn-view";

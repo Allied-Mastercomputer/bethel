@@ -1,5 +1,5 @@
 import { Segmented } from "@allied/ui/segmented";
-import { SettingsRow } from "@allied/ui/workspace-shell";
+import { SettingsRow } from "@allied/ui/web/workspace-shell";
 import { useAppearance } from "../../appearance/appearance-context";
 import { ThemePicker } from "../../appearance/theme-picker";
 import { useI18n } from "../../i18n/i18n-context";

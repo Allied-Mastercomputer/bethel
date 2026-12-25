@@ -1,6 +1,6 @@
 import { Badge } from "@allied/ui/badge";
 import { IconButton } from "@allied/ui/icon-button";
-import { RunnerCard } from "@allied/ui/settings-parts";
+import { RunnerCard } from "@allied/ui/web/settings-parts";
 import { PencilIcon } from "lucide-react";
 import { useI18n } from "../../i18n/i18n-context";
 import type { RunnerKind, RunnerRow } from "../../wire";

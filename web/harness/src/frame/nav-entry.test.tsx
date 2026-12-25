@@ -10,7 +10,7 @@ describe("NavEntry", () => {
     ["/books/雨城/read", "/books/%E9%9B%A8%E5%9F%8E/read"],
     ["/books/lore%2Fcourt/read", "/books/lore%2Fcourt/read"],
   ])("marks %s as the open page at %s", (to, at) => {
-    renderRoutes([{ path: "*", element: <NavEntry to={to} label="Read" icon={HomeIcon} rail={false} /> }], at);
+    renderRoutes([{ path: "*", element: <NavEntry to={to} label="Read" icon={HomeIcon} /> }], at);
     expect(screen.getByRole("link", { name: "Read" })).toHaveAttribute("aria-current", "page");
   });
 });
