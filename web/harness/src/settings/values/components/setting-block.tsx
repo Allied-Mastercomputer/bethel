@@ -6,7 +6,7 @@ import type { SettingRow } from "../../../wire";
 import { fromText, toText } from "../model/value";
 import type { SettingsChange } from "../use-settings-change";
 import { DraftField } from "./draft-field";
-import { SettingAbout, SettingFrom } from "./setting-item";
+import { SettingAbout, SettingFrom, stacked } from "./setting-item";
 
 /** Settings that only make sense together: written side by side and saved in one change. */
 export function SettingBlock({
@@ -35,8 +35,9 @@ export function SettingBlock({
           key={setting.key}
           label={setting.title}
           description={<SettingAbout setting={setting} change={change} />}
+          className={stacked}
         >
-          <span className="w-popover-width shrink-0">
+          <span className="w-popover-width max-w-full shrink-0">
             <DraftField
               label={setting.title}
               shape={setting.shape}

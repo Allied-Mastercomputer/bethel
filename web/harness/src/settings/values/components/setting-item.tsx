@@ -10,13 +10,21 @@ import { toText } from "../model/value";
 import type { SettingsChange } from "../use-settings-change";
 import { SettingControl } from "./setting-control";
 
+/** A row whose control goes under its name on a narrow page. */
+export const stacked = "max-md:flex-col max-md:items-stretch max-md:gap-row-gap";
+
+/** A line of the host with its `code` drawn as such. */
+function Prose({ text }: { readonly text: string }) {
+  return text.split("`").map((part, index) => (index % 2 === 1 ? <code key={index} className="font-mono">{part}</code> : part));
+}
+
 /** What to know about a setting: what it does, when a change counts, and what is wrong with what its file holds. */
 export function SettingAbout({ setting, change }: { readonly setting: SettingRow; readonly change: SettingsChange }) {
   const { t } = useI18n();
   const skipped = setting.sources.find((source) => source.skipped);
   return (
     <>
-      {[setting.about, ...(setting.note === null ? [] : [setting.note])].join(" ")}
+      <Prose text={[setting.about, ...(setting.note === null ? [] : [setting.note])].join(" ")} />
       {setting.counts === "restart" && <> {t("settings.restart")}</>}
       {skipped !== undefined && (
         <span className="block">
@@ -64,8 +72,8 @@ export function SettingItem({ setting, change }: { readonly setting: SettingRow;
   const about = <SettingAbout setting={setting} change={change} />;
   const from = <SettingFrom settings={[setting]} change={change} />;
   const row = (control: ReactNode) => (
-    <SettingsRow label={title} description={about}>
-      <span className="flex shrink-0 items-center gap-row-gap">
+    <SettingsRow label={title} description={about} className={stacked}>
+      <span className="flex shrink-0 flex-wrap items-center gap-row-gap">
         {control}
         {from}
       </span>

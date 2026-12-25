@@ -45,7 +45,7 @@ export function DraftField({
       {shape.kind === "list" ? (
         <Textarea
           {...shared}
-          className="font-mono text-label-13-mono"
+          className="min-h-control-height font-mono text-label-13-mono"
           onChange={(event) => {
             onText(event.target.value);
           }}

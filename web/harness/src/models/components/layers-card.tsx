@@ -1,15 +1,14 @@
 import { SettingsLayers } from "@allied/ui/web/settings-parts";
-import { useSearchParams } from "react-router";
 import { QueryView } from "../../api/query-view";
 import { useI18n } from "../../i18n/i18n-context";
 import { SettingsCard } from "../../settings/settings-card";
+import { useSettingsWorkspace } from "../../settings/use-settings-workspace";
 import { useLayers } from "../queries";
 
 /** Where the model settings are kept: every layer, lowest first, with its file. */
 export function LayersCard() {
   const { t } = useI18n();
-  const [search] = useSearchParams();
-  const layers = useLayers(search.get("workspace") ?? undefined);
+  const layers = useLayers(useSettingsWorkspace());
   return (
     <SettingsCard title={t("models.layers")} description={t("models.layers.description")}>
       <QueryView query={layers}>
