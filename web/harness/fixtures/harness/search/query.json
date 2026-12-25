@@ -1,0 +1,157 @@
+{
+  "examples": [
+    {
+      "args": {
+        "query": "",
+        "workspace": "garden"
+      },
+      "name": "before-typing",
+      "result": {
+        "ok": {
+          "groups": [
+            {
+              "hits": [
+                {
+                  "place": "beds/south",
+                  "unit": {
+                    "key": "beds/south/tulips.md",
+                    "kind": "document",
+                    "label": "Tulips",
+                    "workspace": "garden"
+                  }
+                }
+              ],
+              "kind": "document",
+              "more": true
+            },
+            {
+              "hits": [
+                {
+                  "date": "2026-12-21",
+                  "unit": {
+                    "key": "12",
+                    "kind": "note",
+                    "label": "When do the tulips go in?",
+                    "workspace": "garden"
+                  }
+                }
+              ],
+              "kind": "note",
+              "more": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "query": "tulips",
+        "workspace": "garden"
+      },
+      "name": "by-name",
+      "result": {
+        "ok": {
+          "groups": [
+            {
+              "hits": [
+                {
+                  "place": "beds/south",
+                  "unit": {
+                    "key": "beds/south/tulips.md",
+                    "kind": "document",
+                    "label": "Tulips",
+                    "workspace": "garden"
+                  }
+                },
+                {
+                  "place": "store",
+                  "unit": {
+                    "key": "store/bulbs.md",
+                    "kind": "document",
+                    "label": "Bulbs of tulips",
+                    "workspace": "garden"
+                  }
+                }
+              ],
+              "kind": "document",
+              "more": false
+            },
+            {
+              "hits": [
+                {
+                  "date": "2026-12-21",
+                  "unit": {
+                    "key": "12",
+                    "kind": "note",
+                    "label": "When do the tulips go in?",
+                    "workspace": "garden"
+                  }
+                }
+              ],
+              "kind": "note",
+              "more": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "kinds": [
+          "document"
+        ],
+        "limit": 1,
+        "query": "bulbs",
+        "workspace": "garden"
+      },
+      "name": "one-kind",
+      "result": {
+        "ok": {
+          "groups": [
+            {
+              "hits": [
+                {
+                  "place": "store",
+                  "unit": {
+                    "key": "store/bulbs.md",
+                    "kind": "document",
+                    "label": "Bulbs of tulips",
+                    "workspace": "garden"
+                  }
+                }
+              ],
+              "kind": "document",
+              "more": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "query": "cactus",
+        "workspace": "garden"
+      },
+      "name": "nothing-found",
+      "result": {
+        "ok": {
+          "groups": []
+        }
+      }
+    },
+    {
+      "args": {
+        "query": "tulips",
+        "workspace": "orchard"
+      },
+      "name": "no-such-workspace",
+      "result": {
+        "error": {
+          "code": "request/invalid",
+          "message": "there is no workspace orchard"
+        }
+      }
+    }
+  ],
+  "method": "harness/search/query"
+}

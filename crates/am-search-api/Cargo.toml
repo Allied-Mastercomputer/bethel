@@ -1,0 +1,19 @@
+[package]
+name = "am-search-api"
+description = "The search contract of a harness API: what a workspace holds that a person looks for by name, by kind, its types and fixtures"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+am-remote = { path = "../am-remote", features = ["ts"] }
+am-session-api = { path = "../am-session-api" }
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+
+[lints]
+workspace = true

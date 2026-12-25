@@ -23,6 +23,7 @@ import type { ModelTestParams } from "./ModelTestParams.ts";
 import type { ModelUseProfileParams } from "./ModelUseProfileParams.ts";
 import type { Page } from "./Page.ts";
 import type { PageRequest } from "./PageRequest.ts";
+import type { PlainKind } from "./PlainKind.ts";
 import type { ProjectArchiveParams } from "./ProjectArchiveParams.ts";
 import type { ProjectForgetMissingParams } from "./ProjectForgetMissingParams.ts";
 import type { ProjectForgetParams } from "./ProjectForgetParams.ts";
@@ -51,6 +52,8 @@ import type { RunnerKind } from "./RunnerKind.ts";
 import type { RunnerModels } from "./RunnerModels.ts";
 import type { RunnerRow } from "./RunnerRow.ts";
 import type { RunnerTest } from "./RunnerTest.ts";
+import type { SearchFound } from "./SearchFound.ts";
+import type { SearchParams } from "./SearchParams.ts";
 import type { SessionAnswerParams } from "./SessionAnswerParams.ts";
 import type { SessionApproveParams } from "./SessionApproveParams.ts";
 import type { SessionCancelParams } from "./SessionCancelParams.ts";
@@ -142,6 +145,8 @@ export type Methods = {
   "harness/run/list": { params: RunListParams; result: Page<RunEntry<RunNothing>> };
   /** Makes a run go on from the step it was at; its model steps spend again. */
   "harness/run/resume": { params: RunResumeParams; result: RunHead };
+  /** Finds what a workspace holds by name, kind by kind. */
+  "harness/search/query": { params: SearchParams<PlainKind>; result: SearchFound<PlainKind> };
   /** Answers a question the agent asked. */
   "harness/session/answer": { params: SessionAnswerParams; result: Accepted };
   /** Allows or denies a tool call that waits for approval. */
@@ -221,6 +226,7 @@ export const METHODS = {
   "harness/run/get": { kind: "query" },
   "harness/run/list": { kind: "query" },
   "harness/run/resume": { kind: "command", risk: "spends" },
+  "harness/search/query": { kind: "query" },
   "harness/session/answer": { kind: "command", risk: "plain" },
   "harness/session/approve": { kind: "command", risk: "plain" },
   "harness/session/cancel": { kind: "command", risk: "destructive" },

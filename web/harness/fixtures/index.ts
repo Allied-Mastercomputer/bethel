@@ -31,6 +31,7 @@ import harnessRunFollow from "./harness/run/follow.json" with { type: "json" };
 import harnessRunGet from "./harness/run/get.json" with { type: "json" };
 import harnessRunList from "./harness/run/list.json" with { type: "json" };
 import harnessRunResume from "./harness/run/resume.json" with { type: "json" };
+import harnessSearchQuery from "./harness/search/query.json" with { type: "json" };
 import harnessSessionAnswer from "./harness/session/answer.json" with { type: "json" };
 import harnessSessionApprove from "./harness/session/approve.json" with { type: "json" };
 import harnessSessionCancel from "./harness/session/cancel.json" with { type: "json" };
@@ -96,6 +97,7 @@ export const methodFixtures = {
   "harness/run/get": harnessRunGet,
   "harness/run/list": harnessRunList,
   "harness/run/resume": harnessRunResume,
+  "harness/search/query": harnessSearchQuery,
   "harness/session/answer": harnessSessionAnswer,
   "harness/session/approve": harnessSessionApprove,
   "harness/session/cancel": harnessSessionCancel,
