@@ -59,18 +59,18 @@ The crates are taken by git tag:
 
 ```toml
 [dependencies]
-am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0", features = ["ts"] }
-am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-system-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-model-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-settings-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-project-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-run-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
-am-mcp-server = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.19.0" }
+am-tui-runtime = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-session-proto = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-remote = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0", features = ["ts"] }
+am-session-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-system-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-model-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-settings-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-project-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-run-api = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-remote-client = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-agent-view = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
+am-mcp-server = { git = "https://github.com/Allied-Mastercomputer/bethel", tag = "v0.20.0" }
 ```
 
 The web packages are TypeScript sources taken by tag and path (pnpm):

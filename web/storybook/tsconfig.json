@@ -22,6 +22,7 @@
         "./node_modules/react-router/dist/production/index.d.ts"
       ],
       "@allied/ui/*": [
+        "./node_modules/@allied/ui/src/shared/*",
         "./node_modules/@allied/ui/src/*"
       ],
       "@allied/tokens": [
