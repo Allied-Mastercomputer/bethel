@@ -3,6 +3,7 @@ import type { MethodFixture } from "../src/gen/MethodFixture.ts";
 import type { Methods, Streams } from "../src/gen/methods.ts";
 import type { StreamFixture } from "../src/gen/StreamFixture.ts";
 import harnessChangesFollow from "./harness/changes/follow.json" with { type: "json" };
+import harnessChangesNews from "./harness/changes/news.json" with { type: "json" };
 import harnessModelExplain from "./harness/model/explain.json" with { type: "json" };
 import harnessModelKinds from "./harness/model/kinds.json" with { type: "json" };
 import harnessModelLayers from "./harness/model/layers.json" with { type: "json" };
@@ -38,6 +39,7 @@ import harnessSessionArchive from "./harness/session/archive.json" with { type: 
 import harnessSessionCancel from "./harness/session/cancel.json" with { type: "json" };
 import harnessSessionChoices from "./harness/session/choices.json" with { type: "json" };
 import harnessSessionCommands from "./harness/session/commands.json" with { type: "json" };
+import harnessSessionCompact from "./harness/session/compact.json" with { type: "json" };
 import harnessSessionConfigure from "./harness/session/configure.json" with { type: "json" };
 import harnessSessionDelete from "./harness/session/delete.json" with { type: "json" };
 import harnessSessionFollow from "./harness/session/follow.json" with { type: "json" };
@@ -73,6 +75,7 @@ export type StreamFixtures = {
 
 /** The fixture of every unary method, by name. */
 export const methodFixtures = {
+  "harness/changes/news": harnessChangesNews,
   "harness/model/explain": harnessModelExplain,
   "harness/model/kinds": harnessModelKinds,
   "harness/model/layers": harnessModelLayers,
@@ -107,6 +110,7 @@ export const methodFixtures = {
   "harness/session/cancel": harnessSessionCancel,
   "harness/session/choices": harnessSessionChoices,
   "harness/session/commands": harnessSessionCommands,
+  "harness/session/compact": harnessSessionCompact,
   "harness/session/configure": harnessSessionConfigure,
   "harness/session/delete": harnessSessionDelete,
   "harness/session/fork": harnessSessionFork,

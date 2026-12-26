@@ -31,9 +31,10 @@ pub const SESSIONS: Group = Group {
 };
 
 pub use drive::{
-    Answer, ApprovalScope, Approve, Cancel, Prompt, QueueEdit, QueueMove, QueueRemove, QueueSend, Retry,
-    SessionAnswerParams, SessionApproveParams, SessionCancelParams, SessionPromptParams, SessionQueueEditParams,
-    SessionQueueMoveParams, SessionQueueRemoveParams, SessionQueueSendParams, SessionRetryParams,
+    Answer, ApprovalScope, Approve, Cancel, Compact, Prompt, QueueEdit, QueueMove, QueueRemove, QueueSend, Retry,
+    SessionAnswerParams, SessionApproveParams, SessionCancelParams, SessionCompactParams, SessionPromptParams,
+    SessionQueueEditParams, SessionQueueMoveParams, SessionQueueRemoveParams, SessionQueueSendParams,
+    SessionRetryParams,
 };
 pub use error::SessionErrorCode;
 pub use follow::{Follow, SessionFollowItem, SessionFollowParams, Stamped};
@@ -64,6 +65,7 @@ pub fn register<R: Register>(registry: R) -> R {
         .method::<Approve>()
         .method::<Cancel>()
         .method::<Retry>()
+        .method::<Compact>()
         .method::<QueueEdit>()
         .method::<QueueRemove>()
         .method::<QueueSend>()

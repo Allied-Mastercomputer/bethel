@@ -19,6 +19,7 @@ final class RunHead extends WireObject {
     this.ended,
     required this.id,
     this.note,
+    this.since,
     required this.started,
     required this.status,
     this.step,
@@ -37,6 +38,7 @@ final class RunHead extends WireObject {
       ended: fields.maybe('ended', Timestamp.fromJson),
       id: fields.read('id', RunId.fromJson),
       note: fields.maybe('note', readText),
+      since: fields.maybe('since', Timestamp.fromJson),
       started: fields.read('started', Timestamp.fromJson),
       status: fields.read('status', RunStatus.fromJson),
       step: fields.maybe('step', readText),
@@ -68,6 +70,9 @@ final class RunHead extends WireObject {
   /// What the run came to, or why it failed, in a line; none while there is nothing to say.
   final String? note;
 
+  /// When it came to where it is: since when it waits, or when it ended. None when that was not recorded.
+  final Timestamp? since;
+
   /// When it started.
   final Timestamp started;
 
@@ -93,6 +98,7 @@ final class RunHead extends WireObject {
     'ended': ?ended,
     'id': id,
     'note': ?note,
+    'since': ?since,
     'started': started,
     'status': status,
     'step': ?step,

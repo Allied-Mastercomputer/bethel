@@ -16,6 +16,7 @@
           "ended": "2026-12-24T09:05:00Z",
           "id": "run-7",
           "note": "stopped by you at the check of note 2",
+          "since": "2026-12-24T09:02:05Z",
           "started": "2026-12-24T08:51:00Z",
           "status": "stopped",
           "step": null,

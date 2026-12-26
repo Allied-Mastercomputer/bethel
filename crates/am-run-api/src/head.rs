@@ -79,6 +79,8 @@ pub struct RunHead {
     pub status: RunStatus,
     /// When it started.
     pub started: Timestamp,
+    /// When it came to where it is: since when it waits, or when it ended. None when that was not recorded.
+    pub since: Option<Timestamp>,
     /// When it ended; none while it is not over, and for a lost run.
     pub ended: Option<Timestamp>,
     pub tokens: Tokens,

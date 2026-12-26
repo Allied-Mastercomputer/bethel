@@ -25,6 +25,8 @@ import type { ModelSetRouteParams } from "./ModelSetRouteParams.ts";
 import type { ModelSetRunnerParams } from "./ModelSetRunnerParams.ts";
 import type { ModelTestParams } from "./ModelTestParams.ts";
 import type { ModelUseProfileParams } from "./ModelUseProfileParams.ts";
+import type { News } from "./News.ts";
+import type { NewsParams } from "./NewsParams.ts";
 import type { Page } from "./Page.ts";
 import type { PageRequest } from "./PageRequest.ts";
 import type { PlainKind } from "./PlainKind.ts";
@@ -66,6 +68,7 @@ import type { SessionCancelParams } from "./SessionCancelParams.ts";
 import type { SessionChoices } from "./SessionChoices.ts";
 import type { SessionChoicesParams } from "./SessionChoicesParams.ts";
 import type { SessionCommandsParams } from "./SessionCommandsParams.ts";
+import type { SessionCompactParams } from "./SessionCompactParams.ts";
 import type { SessionConfigureParams } from "./SessionConfigureParams.ts";
 import type { SessionDeleteParams } from "./SessionDeleteParams.ts";
 import type { SessionEntry } from "./SessionEntry.ts";
@@ -97,6 +100,8 @@ import type { SlashCommand } from "./SlashCommand.ts";
 
 /** The unary methods by name: their params and result. */
 export type Methods = {
+  /** Tells a client that was away what waits for the person now, and what happened since it last asked. */
+  "harness/changes/news": { params: NewsParams; result: News<ChangeNothing> };
   /** Tells where each alias runs in the end, on which model and effort, and which setting decided it. */
   "harness/model/explain": { params: ModelExplainParams; result: ModelExplain };
   /** Lists the kinds of runner this harness can make, with the settings each takes. */
@@ -165,6 +170,8 @@ export type Methods = {
   "harness/session/choices": { params: SessionChoicesParams; result: SessionChoices };
   /** Lists the slash commands the composer offers in a session. */
   "harness/session/commands": { params: SessionCommandsParams; result: Array<SlashCommand> };
+  /** Compacts the conversation of an idle session: the model writes a summary that stands for the earlier part from then on, and the history stays as it is. */
+  "harness/session/compact": { params: SessionCompactParams; result: Accepted };
   /** Sets what the next turns of a session run with. */
   "harness/session/configure": { params: SessionConfigureParams; result: SessionSettings };
   /** Removes a session and its history. */
@@ -209,6 +216,7 @@ export type Methods = {
 
 /** What each unary method does: a query, or a command with its risk. */
 export const METHODS = {
+  "harness/changes/news": { kind: "query" },
   "harness/model/explain": { kind: "query" },
   "harness/model/kinds": { kind: "query" },
   "harness/model/layers": { kind: "query" },
@@ -243,6 +251,7 @@ export const METHODS = {
   "harness/session/cancel": { kind: "command", risk: "destructive" },
   "harness/session/choices": { kind: "query" },
   "harness/session/commands": { kind: "query" },
+  "harness/session/compact": { kind: "command", risk: "spends" },
   "harness/session/configure": { kind: "command", risk: "plain" },
   "harness/session/delete": { kind: "command", risk: "destructive" },
   "harness/session/fork": { kind: "command", risk: "plain" },

@@ -28,6 +28,8 @@ import 'types/model_set_route_params.dart';
 import 'types/model_set_runner_params.dart';
 import 'types/model_test_params.dart';
 import 'types/model_use_profile_params.dart';
+import 'types/news_for_change_nothing.dart';
+import 'types/news_params.dart';
 import 'types/page_for_project_row.dart';
 import 'types/page_for_run_entry_for_run_nothing.dart';
 import 'types/page_for_session_entry.dart';
@@ -68,6 +70,7 @@ import 'types/session_cancel_params.dart';
 import 'types/session_choices.dart';
 import 'types/session_choices_params.dart';
 import 'types/session_commands_params.dart';
+import 'types/session_compact_params.dart';
 import 'types/session_configure_params.dart';
 import 'types/session_delete_params.dart';
 import 'types/session_follow_item.dart';
@@ -109,6 +112,12 @@ final class HarnessChangesApi {
   /// Every item carries a `mark`. A client keeps the last one: when the stream was lost and `ready` brings the same mark, it missed nothing; with another mark it reads again all that it shows. A client passes over a change of a type it does not know.
   Stream<ChangeItemForChangeNothing> follow([ChangesFollowParams params = const ChangesFollowParams()]) =>
       _remote.follow('harness/changes/follow', params, ChangeItemForChangeNothing.fromJson);
+
+  /// Tells a client that was away what waits for the person now, and what happened since it last asked.
+  ///
+  /// It reads the runs and the sessions as they are kept, so it knows of the time the host was off too. While a client is there, `harness/changes/follow` tells it what changes. An unknown workspace, or a `since` that is no moment of the host's, is refused with `request/invalid`.
+  Future<NewsForChangeNothing> news([NewsParams params = const NewsParams()]) =>
+      _remote.call('harness/changes/news', params, NewsForChangeNothing.fromJson);
 }
 
 /// Where model work runs: the runners this harness can use, and the profiles that send each kind of work to a runner, a model and a thinking effort. Every change is written into one of the harness's own settings files; other harnesses on the machine keep theirs.
@@ -425,6 +434,14 @@ final class HarnessSessionApi {
   /// Lists the slash commands the composer offers in a session.
   Future<List<SlashCommand>> commands(SessionCommandsParams params) =>
       _remote.call('harness/session/commands', params, listOf(SlashCommand.fromJson));
+
+  /// Compacts the conversation of an idle session: the model writes a summary that stands for the earlier part from then on, and the history stays as it is. It answers at once; the stream tells the rest: a `compacted` event, or a notice when there was nothing to compact, then the state `idle`.
+  ///
+  /// Errors:
+  /// - `session/not-found`: no session has the id
+  /// - `session/busy`: the session runs a turn, another process drives it, or it has ended
+  Future<Accepted> compact(SessionCompactParams params) =>
+      _remote.call('harness/session/compact', params, Accepted.fromJson);
 
   /// Sets what the next turns of a session run with. The settings replace the current ones whole: a field left at none goes back to the default. A model the session may not pick is refused with `request/invalid`.
   ///

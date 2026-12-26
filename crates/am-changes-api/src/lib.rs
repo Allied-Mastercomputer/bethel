@@ -1,11 +1,13 @@
 //! The changes contract of a harness API: `harness/changes/follow`, one stream that tells a client what changed on the host,
-//! so that it reads again only what it shows of that. The changes every harness has are here: runs, sessions, settings and
+//! so that it reads again only what it shows of that, and `harness/changes/news`, which tells one that was away what waits
+//! and what happened. The changes every harness has are here: runs, sessions, settings and
 //! projects. What only one harness knows of (its documents, its queue) comes through the same stream in a type of its own
 //! it names with [`ChangeParts`]. A harness adds the group to its method table with [`register`]. Every type derives its
 //! TypeScript binding, so [`register`] fills a `Catalog` and the TypeScript `Bindings` alike.
 
 mod examples;
 mod item;
+mod news;
 mod parts;
 
 use am_remote::{ts::Register, ErrorDoc, Group, NoUplink, Owner, Place, Stream};
@@ -27,6 +29,7 @@ pub const CHANGES: Group = Group {
 };
 
 pub use item::{ChangeItem, ChangeMark, HostChange, Item};
+pub use news::{News, NewsItem, NewsParams, NewsWhat, ReadNews};
 pub use parts::{ChangeNothing, ChangeParts, PlainChanges};
 
 /// Follows what changes on the host, so that a client reads again only that.
@@ -63,7 +66,7 @@ impl<P: ChangeParts> Stream for FollowChanges<P> {
     type Uplink = NoUplink;
 }
 
-/// Adds the stream to `registry`, with the parts `P` of the harness.
+/// Adds the stream and the news to `registry`, with the parts `P` of the harness.
 pub fn register<P: ChangeParts, R: Register>(registry: R) -> R {
-    registry.stream::<FollowChanges<P>>()
+    registry.method::<ReadNews<P>>().stream::<FollowChanges<P>>()
 }

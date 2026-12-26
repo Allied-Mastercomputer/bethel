@@ -140,6 +140,28 @@ impl Method for Retry {
     type Result = Accepted;
 }
 
+/// Compacts the conversation of an idle session: the model writes a summary that stands for the earlier part from then on,
+/// and the history stays as it is. It answers at once; the stream tells the rest: a `compacted` event, or a notice when
+/// there was nothing to compact, then the state `idle`.
+#[derive(JsonSchema)]
+pub struct Compact;
+
+/// The arguments of `harness/session/compact`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
+pub struct SessionCompactParams {
+    pub request_id: RequestId,
+    pub session: SessionId,
+}
+
+impl Method for Compact {
+    const NAME: &'static str = "harness/session/compact";
+    const KIND: Kind = Kind::Command { risk: Risk::Spends };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, BUSY_OR_ELSEWHERE];
+    type Params = SessionCompactParams;
+    type Result = Accepted;
+}
+
 /// Changes the text of a queued prompt that has not reached the agent yet.
 #[derive(JsonSchema)]
 pub struct QueueEdit;

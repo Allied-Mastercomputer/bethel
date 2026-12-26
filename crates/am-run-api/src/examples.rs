@@ -32,6 +32,7 @@ fn head(run: &str, title: &str, status: RunStatus) -> RunHead {
         title: text(title),
         status,
         started: at("08:51:00"),
+        since: Some(at("09:02:05")),
         ended: None,
         tokens: Tokens { input: 21_400, output: 5_200, cache_read: 88_000, cache_write: 9_100 },
         cost_micros: Some(710_000),

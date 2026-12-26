@@ -1,0 +1,30 @@
+{
+  "examples": [
+    {
+      "args": {
+        "request_id": "r-compact",
+        "session": "s1"
+      },
+      "name": "started",
+      "result": {
+        "ok": {
+          "request_id": "r-compact"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-compact",
+        "session": "s2"
+      },
+      "name": "busy",
+      "result": {
+        "error": {
+          "code": "session/busy",
+          "message": "session s2 is in a turn"
+        }
+      }
+    }
+  ],
+  "method": "harness/session/compact"
+}

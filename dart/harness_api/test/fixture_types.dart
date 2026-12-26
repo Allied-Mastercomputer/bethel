@@ -7,6 +7,7 @@ import 'package:allied_remote/codec.dart';
 /// What reads the params and the result (or the item) of each method and stream.
 final Map<String, (FromJson<Object?>, FromJson<Object?>)> fixtureTypes = {
   'harness/changes/follow': (ChangesFollowParams.fromJson, ChangeItemForChangeNothing.fromJson),
+  'harness/changes/news': (NewsParams.fromJson, NewsForChangeNothing.fromJson),
   'harness/model/explain': (ModelExplainParams.fromJson, ModelExplain.fromJson),
   'harness/model/kinds': (ModelKindsParams.fromJson, listOf(RunnerKind.fromJson)),
   'harness/model/layers': (ModelLayersParams.fromJson, listOf(ModelLayer.fromJson)),
@@ -42,6 +43,7 @@ final Map<String, (FromJson<Object?>, FromJson<Object?>)> fixtureTypes = {
   'harness/session/cancel': (SessionCancelParams.fromJson, Accepted.fromJson),
   'harness/session/choices': (SessionChoicesParams.fromJson, SessionChoices.fromJson),
   'harness/session/commands': (SessionCommandsParams.fromJson, listOf(SlashCommand.fromJson)),
+  'harness/session/compact': (SessionCompactParams.fromJson, Accepted.fromJson),
   'harness/session/configure': (SessionConfigureParams.fromJson, SessionSettings.fromJson),
   'harness/session/delete': (SessionDeleteParams.fromJson, Accepted.fromJson),
   'harness/session/follow': (SessionFollowParams.fromJson, SessionFollowItem.fromJson),

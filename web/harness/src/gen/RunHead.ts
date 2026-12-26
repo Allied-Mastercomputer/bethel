@@ -22,6 +22,10 @@ title: string, status: RunStatus,
  */
 started: Timestamp, 
 /**
+ * When it came to where it is: since when it waits, or when it ended. None when that was not recorded.
+ */
+since: Timestamp | null, 
+/**
  * When it ended; none while it is not over, and for a lost run.
  */
 ended: Timestamp | null, tokens: Tokens, 

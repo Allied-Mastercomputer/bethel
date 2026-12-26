@@ -23,11 +23,23 @@ enum NotesChange {
     },
 }
 
+/// A note came out.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+struct NotesNews {
+    /// Its number.
+    published: u32,
+}
+
 impl ChangeParts for Notes {
     type Own = NotesChange;
+    type News = NotesNews;
 
     fn own() -> Option<NotesChange> {
         Some(NotesChange::Note { n: 2 })
+    }
+
+    fn news() -> Option<NotesNews> {
+        Some(NotesNews { published: 2 })
     }
 }
 
@@ -36,9 +48,9 @@ fn catalogs() -> [Catalog; 2] {
 }
 
 #[test]
-fn the_group_is_one_documented_stream() {
+fn the_group_is_one_documented_stream_and_its_news() {
     for catalog in catalogs() {
-        assert_eq!((catalog.methods().count(), catalog.streams().count()), (0, 1));
+        assert_eq!((catalog.methods().count(), catalog.streams().count()), (1, 1));
         assert_eq!(catalog.undocumented(), Vec::<String>::new());
         assert_eq!(catalog.repeated_examples().unwrap(), Vec::<String>::new());
     }
@@ -59,4 +71,5 @@ fn the_changes_of_a_harness_have_their_types_in_the_bindings() {
     let files = register::<Notes, _>(Bindings::new()).files(&Config::new()).unwrap();
     let methods = &files[std::path::Path::new("methods.ts")];
     assert!(methods.contains("ChangeItem<NotesChange>"), "{methods}");
+    assert!(methods.contains("News<NotesNews>"), "{methods}");
 }

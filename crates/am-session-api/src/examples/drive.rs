@@ -1,11 +1,11 @@
 //! The fixtures of driving a session.
 
-use super::{accepted, drafting, not_found, queued, request, sample, unknown_session};
+use super::{accepted, busy, drafting, not_found, queued, request, sample, unknown_session};
 use crate::{
-    Answer, ApprovalScope, Approve, Attachment, Cancel, Delivery, Prompt, QueueEdit, QueueId, QueueMove, QueueRemove,
-    QueueSend, Retry, SessionAnswerParams, SessionApproveParams, SessionCancelParams, SessionErrorCode,
-    SessionPromptParams, SessionQueueEditParams, SessionQueueMoveParams, SessionQueueRemoveParams,
-    SessionQueueSendParams, SessionRetryParams, WorkRef,
+    Answer, ApprovalScope, Approve, Attachment, Cancel, Compact, Delivery, Prompt, QueueEdit, QueueId, QueueMove,
+    QueueRemove, QueueSend, Retry, SessionAnswerParams, SessionApproveParams, SessionCancelParams,
+    SessionCompactParams, SessionErrorCode, SessionPromptParams, SessionQueueEditParams, SessionQueueMoveParams,
+    SessionQueueRemoveParams, SessionQueueSendParams, SessionRetryParams, WorkRef,
 };
 use am_remote::{Accepted, Example, Examples};
 use am_session_proto::{CallId, QuestionId, SessionId};
@@ -82,6 +82,16 @@ impl Examples for Retry {
         vec![
             Example::ok("retried", params(SessionId("s1".into())), accepted("r-retry")),
             Example::error("unknown-session", params(unknown_session()), not_found()),
+        ]
+    }
+}
+
+impl Examples for Compact {
+    fn examples() -> Vec<Example<SessionCompactParams, Accepted>> {
+        let params = |session| SessionCompactParams { request_id: request("r-compact"), session };
+        vec![
+            Example::ok("started", params(SessionId("s1".into())), accepted("r-compact")),
+            Example::error("busy", params(drafting().id), busy()),
         ]
     }
 }
