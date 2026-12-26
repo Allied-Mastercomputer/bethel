@@ -14,6 +14,7 @@ class ChatListScreen extends StatelessWidget {
     required this.onOpen,
     required this.onNew,
     this.detail,
+    this.actions = const [],
     this.banner,
     this.bottom,
     super.key,
@@ -30,6 +31,9 @@ class ChatListScreen extends StatelessWidget {
 
   /// The line under the title, such as the work the chats are about.
   final String? detail;
+
+  /// The app's own buttons beside the one for a new chat.
+  final List<Widget> actions;
 
   /// What lasts, under the top bar: the connection is lost.
   final Widget? banner;
@@ -49,6 +53,7 @@ class ChatListScreen extends StatelessWidget {
           detail: detail,
           large: true,
           actions: [
+            ...actions,
             Button.icon(
               icon: const Icon(LucideIcons.plus),
               label: texts.newChat,

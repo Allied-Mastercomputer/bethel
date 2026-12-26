@@ -4,18 +4,38 @@ import 'package:allied_harness/src/chats/domain/conversation.dart';
 import 'package:allied_harness_api/allied_harness_api.dart';
 import 'package:allied_remote/allied_remote.dart';
 
-/// The chats of the host behind [_sessions].
+/// The chats of a host over its API.
 class ChatRepositoryRemote implements ChatRepository {
-  /// The chats over the session methods of the API.
-  new(this._sessions);
+  /// The chats of the host behind [remote].
+  new(Remote remote)
+    : _sessions = HarnessSessionApi(remote),
+      _changes = HarnessChangesApi(remote);
 
   final HarnessSessionApi _sessions;
+  final HarnessChangesApi _changes;
 
   static RequestId _once() => RequestId(newRequestId());
 
   @override
   Future<PageForSessionRow> list({String? query, Cursor? cursor}) =>
       _sessions.list(SessionListParams(query: query, cursor: cursor));
+
+  @override
+  Stream<void> get changes {
+    ChangeMark? last;
+    return _changes.follow().where((item) {
+      final before = last;
+      last = item.mark;
+      return switch (item.change) {
+        // the first item, and again after each reconnect
+        HostChangeForChangeNothingReady() =>
+          before != null && before != item.mark,
+        HostChangeForChangeNothingSession() ||
+        HostChangeForChangeNothingSessionGone() => true,
+        _ => false,
+      };
+    });
+  }
 
   @override
   Future<SessionRow> open(String title) =>

@@ -1,11 +1,18 @@
 import 'package:allied_harness/src/chats/domain/conversation.dart';
 import 'package:allied_harness_api/allied_harness_api.dart';
+import 'package:allied_remote/allied_remote.dart';
+
+/// Makes the chats of the host a client is connected to.
+typedef ChatsConnector = ChatRepository Function(Remote client);
 
 /// The chats of the host. Each call throws an `ApiException` when it fails.
 abstract interface class ChatRepository {
   /// The chats, the pinned first and then the latest changed: those whose title
   /// fits [query], a page from [cursor].
   Future<PageForSessionRow> list({String? query, Cursor? cursor});
+
+  /// Tells that a chat of the list changed, whoever changed it.
+  Stream<void> get changes;
 
   /// Opens an idle chat called [title].
   Future<SessionRow> open(String title);

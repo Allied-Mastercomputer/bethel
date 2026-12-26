@@ -17,9 +17,15 @@ class ChatListViewModel extends ChangeNotifier {
     this.typing = const Duration(milliseconds: 300),
   }) {
     unawaited(load());
+    // a host that does not tell of changes still has a list
+    _changes = _chats.changes.listen(
+      (_) => unawaited(load()),
+      onError: (Object _) {},
+    );
   }
 
   final ChatRepository _chats;
+  late final StreamSubscription<void> _changes;
 
   /// The clock.
   final DateTime Function() now;
@@ -81,30 +87,34 @@ class ChatListViewModel extends ChangeNotifier {
   void search(String text) {
     _query = text.trim();
     _typed?.cancel();
-    _typed = Timer(typing, () => unawaited(load()));
+    _typed = Timer(typing, () => unawaited(_read(shown: 0)));
     _tell();
   }
 
-  /// Reads the first page.
-  Future<void> load() => _read(null);
+  /// Reads the list again, as far as it is shown.
+  Future<void> load() => _read(shown: _rows.length);
 
-  /// Reads the next page.
-  Future<void> more() async {
-    if (_next case final next?) await _read(next);
-  }
+  /// Reads one page more.
+  Future<void> more() => _read(shown: _rows.length + 1);
 
-  Future<void> _read(Cursor? cursor) async {
+  Future<void> _read({required int shown}) async {
     final run = ++_run;
     _loading = true;
     _tell();
     try {
-      final page = await _chats.list(
-        query: _query.isEmpty ? null : _query,
-        cursor: cursor,
-      );
-      if (run != _run) return;
-      _rows = [if (cursor != null) ..._rows, ...page.items];
-      _next = page.next;
+      final rows = <SessionRow>[];
+      Cursor? next;
+      do {
+        final page = await _chats.list(
+          query: _query.isEmpty ? null : _query,
+          cursor: next,
+        );
+        if (run != _run) return;
+        rows.addAll(page.items);
+        next = page.next;
+      } while (next != null && rows.length < shown);
+      _rows = rows;
+      _next = next;
       _failed = false;
     } on ApiException {
       if (run != _run) return;
@@ -112,17 +122,6 @@ class ChatListViewModel extends ChangeNotifier {
     }
     _loading = false;
     _tell();
-  }
-
-  /// Opens a new chat called [title]; null when it did not work.
-  Future<SessionRow?> open(String title) async {
-    try {
-      return await _chats.open(title);
-    } on ApiException {
-      _refused = true;
-      _tell();
-      return null;
-    }
   }
 
   /// Pins [row], or lets it go.
@@ -156,6 +155,7 @@ class ChatListViewModel extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _typed?.cancel();
+    unawaited(_changes.cancel());
     super.dispose();
   }
 }

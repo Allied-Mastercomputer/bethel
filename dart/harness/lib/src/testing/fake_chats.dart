@@ -46,6 +46,9 @@ class FakeChats implements ChatRepository {
   /// What a followed chat tells.
   final StreamController<Conversation> talk = StreamController.broadcast();
 
+  /// Tells that the list changed.
+  final StreamController<void> changed = StreamController.broadcast();
+
   /// What a chat may run with.
   SessionChoices choice = const SessionChoices(
     efforts: Effort.values,
@@ -72,6 +75,9 @@ class FakeChats implements ChatRepository {
       next: later.isEmpty ? null : const Cursor('next'),
     );
   }
+
+  @override
+  Stream<void> get changes => changed.stream;
 
   @override
   Future<SessionRow> open(String title) async {

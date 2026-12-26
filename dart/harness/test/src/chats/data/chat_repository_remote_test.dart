@@ -29,11 +29,27 @@ void main() {
   setUp(() async {
     server = await ApiServer.start();
     final client = server.client();
-    chats = ChatRepositoryRemote(HarnessApi(client).session);
+    chats = ChatRepositoryRemote(client);
     addTearDown(() async {
       await client.close();
       await server.close();
     });
+  });
+
+  test('only what touches a chat counts as a change', () async {
+    server.streams['harness/changes/follow'] = [
+      for (final (mark, change) in [
+        ('1', {'type': 'ready'}),
+        ('2', {'type': 'settings'}),
+        ('3', {'type': 'session_gone', 'session': 's2'}),
+      ])
+        {'mark': mark, 'change': change},
+    ];
+    var told = 0;
+    final listening = chats.changes.listen((_) => told++);
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await listening.cancel();
+    expect(told, 1);
   });
 
   test('a running chat is followed to where it waits', () async {

@@ -71,6 +71,15 @@ void main() {
     expect(list.hasMore, isFalse);
   });
 
+  test('a change on the host is read by itself', () async {
+    final list = await listed();
+    chats
+      ..rows = [fakeChat('a')]
+      ..changed.add(null);
+    await pumpEventQueue();
+    expect(ids(list.sections.today), ['a']);
+  });
+
   test('chats that were read stay when the host goes away', () async {
     chats.rows = [fakeChat('a')];
     final list = await listed();

@@ -1,6 +1,8 @@
 /// The screens and the connection every harness phone app shares.
 library;
 
+export 'package:allied_harness_api/allied_harness_api.dart' show SessionId;
+
 export 'src/chats/data/chat_drafts.dart';
 export 'src/chats/data/chat_repository.dart';
 export 'src/chats/data/chat_repository_remote.dart';
