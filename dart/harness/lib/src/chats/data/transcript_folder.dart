@@ -22,8 +22,12 @@ class TranscriptFolder {
   int _seq = 0;
 
   /// The chat after the events so far.
-  Transcript get transcript =>
-      Transcript(info: _info, state: _state, turns: List.unmodifiable(_turns));
+  Transcript get transcript => Transcript(
+    info: _info,
+    state: _state,
+    turns: List.unmodifiable(_turns),
+    length: _seq,
+  );
 
   /// Takes the next [event], recorded [at].
   void add(SessionEvent event, {Timestamp? at}) {

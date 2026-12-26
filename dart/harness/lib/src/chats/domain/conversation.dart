@@ -6,7 +6,11 @@ import 'package:meta/meta.dart';
 @immutable
 final class Conversation {
   /// The chat of [row].
-  const new({required this.row, required this.transcript, required this.queue});
+  const new({
+    required this.row,
+    required this.transcript,
+    this.queue = const [],
+  });
 
   /// The chat, as the list has it.
   final SessionRow row;
