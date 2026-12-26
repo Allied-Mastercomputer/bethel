@@ -49,6 +49,25 @@ describe("fold", () => {
     ]);
   });
 
+  it("shows a retry from the moment the agent runs again", () => {
+    const failed: SessionEvent[] = [
+      { type: "prompt", text: "go on" },
+      { type: "turn_end", outcome: { outcome: "failed", reason: "offline" } },
+      { type: "state", state: "running" },
+    ];
+    expect(fold(failed).turns).toMatchObject([
+      { prompt: "go on", end: { outcome: "failed" } },
+      { seq: 3, prompt: null, parts: [], end: null },
+    ]);
+    const done = fold([...failed, { type: "text", text: "a" }, { type: "turn_end", outcome: { outcome: "done" } }]);
+    expect(done.turns).toHaveLength(2);
+    // a new prompt after a failed turn is no retry
+    expect(fold([...failed, { type: "prompt", text: "again" }]).turns.map(({ prompt }) => prompt)).toEqual([
+      "go on",
+      "again",
+    ]);
+  });
+
   it("starts a new turn after an ended one and keeps what came before any prompt", () => {
     const { turns, state } = fold([
       { type: "notice", level: "info", text: "hello" },

@@ -130,21 +130,22 @@ export function fold(
   let info = initial;
   let state: SessionState = initial?.state ?? "idle";
   const turns: MutableTurn[] = [];
-  const current = (seq: number): MutableTurn => {
-    let turn = turns.at(-1);
-    if (turn?.end !== null) {
-      turn = {
-        seq: turn === undefined ? 0 : seq,
-        prompt: null,
-        parts: [],
-        usage: null,
-        end: null,
-        startedAt: times[seq - 1] ?? null,
-        endedAt: null,
-      };
-      turns.push(turn);
-    }
+  const begin = (seq: number, prompt: string | null): MutableTurn => {
+    const turn: MutableTurn = {
+      seq: turns.length === 0 && prompt === null ? 0 : seq,
+      prompt,
+      parts: [],
+      usage: null,
+      end: null,
+      startedAt: times[seq - 1] ?? null,
+      endedAt: null,
+    };
+    turns.push(turn);
     return turn;
+  };
+  const current = (seq: number): MutableTurn => {
+    const turn = turns.at(-1);
+    return turn === undefined || turn.end !== null ? begin(seq, null) : turn;
   };
 
   events.forEach((event, index) => {
@@ -154,20 +155,24 @@ export function fold(
         info = event.info;
         state = event.info.state;
         return;
-      case "state":
+      case "state": {
         state = event.state;
+        const end = turns.at(-1)?.end?.outcome;
+        // a retry goes on from a turn that failed or was stopped, with no prompt of its own
+        if (state === "running" && (end === "failed" || end === "cancelled")) {
+          begin(seq, null);
+        }
         return;
-      case "prompt":
-        turns.push({
-          seq,
-          prompt: event.text,
-          parts: [],
-          usage: null,
-          end: null,
-          startedAt: times[seq - 1] ?? null,
-          endedAt: null,
-        });
+      }
+      case "prompt": {
+        const turn = turns.at(-1);
+        // the agent runs for this prompt, not for a retry
+        if (turn?.end === null && turn.prompt === null && turn.parts.length === 0) {
+          turns.pop();
+        }
+        begin(seq, event.text);
         return;
+      }
       case "text":
       case "thinking": {
         const { parts } = current(seq);
