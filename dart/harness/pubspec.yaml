@@ -1,0 +1,23 @@
+name: allied_harness
+description: The screens and the connection every harness phone app shares.
+version: 0.0.0
+repository: https://github.com/Allied-Mastercomputer/bethel
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  allied_remote:
+    path: ../remote
+  dartssh2: ^4.5.0
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.1.0
