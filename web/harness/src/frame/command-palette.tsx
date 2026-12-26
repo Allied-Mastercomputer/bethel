@@ -92,7 +92,7 @@ function Palette({ onDone }: { readonly onDone: () => void }) {
   });
   const actions: readonly PaletteAction[] = [
     ...useSessionActions(workspace?.id),
-    ...paletteActions.flatMap((useActions) => useActions()),
+    ...paletteActions.flatMap((useActions) => useActions(query)),
     ...useWorkspaceActions(workspace),
     {
       ...act("session:new", PlusIcon, t(sessionWords?.start ?? "sessions.new"), "/sessions/new"),

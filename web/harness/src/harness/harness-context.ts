@@ -126,8 +126,11 @@ export interface HarnessConfig {
   readonly useSessionStart?: (workspace: string | null) => SessionStart;
   /** What the palette's field says one can look for. */
   readonly palettePlaceholder?: PlainMessageKey;
-  /** What the palette finds in the open workspace (its chapters, its pages); hooks, called in order on every render. */
-  readonly paletteActions?: readonly (() => readonly PaletteAction[])[];
+  /**
+   * What the palette finds in the open workspace (its chapters, its pages) for what is typed; hooks, called in order on
+   * every render.
+   */
+  readonly paletteActions?: readonly ((typed: string) => readonly PaletteAction[])[];
   /** The menu of a session row: the harness's own items (`sessionRowMenu`) with the app's, in slot order. */
   readonly sessionRowMenu: readonly SessionRowMenuItem[];
   /** The layer that keeps what a person sets for a workspace, such as the project's file; the first one when absent. */

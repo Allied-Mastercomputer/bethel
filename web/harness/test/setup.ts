@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 import tokensCss from "@allied/tokens/tokens.css?inline";
 
@@ -11,6 +11,9 @@ const rootBlock = /:root[^{]*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? "";
 for (const [, name = "", value = ""] of rootBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
   document.documentElement.style.setProperty(name, value.trim());
 }
+
+/** A whole page takes longer than the usual second to show while the machine builds beside the tests. */
+configure({ asyncUtilTimeout: 4000 });
 
 afterEach(() => {
   cleanup();

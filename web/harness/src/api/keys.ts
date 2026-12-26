@@ -27,7 +27,12 @@ export const keys = {
   project: {
     all: () => ["project"] as const,
     list: () => ["project", "list"] as const,
+    reviews: () => ["project", "review"] as const,
     review: (project: string) => ["project", "review", project] as const,
+  },
+  search: {
+    all: () => ["search"] as const,
+    query: (workspace: string, query: string, kinds: readonly string[]) => ["search", workspace, query, kinds] as const,
   },
   session: {
     all: () => ["session"] as const,

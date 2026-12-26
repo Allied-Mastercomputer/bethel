@@ -10,7 +10,7 @@ export interface PaletteAction {
   readonly label: string;
   /** Where it leads or when it was, at the end of its row. */
   readonly meta?: string | undefined;
-  /** More words the filter matches. */
+  /** More words the filter matches; what the host found gives the words typed, since its label may not hold them. */
   readonly keywords?: readonly string[];
   readonly binding?: Binding;
   /** Shows only once the reader types: one of a long list, a chapter or a page. */

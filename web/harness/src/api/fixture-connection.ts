@@ -7,6 +7,9 @@ export interface MethodExamples {
   readonly examples: readonly { readonly args: unknown; readonly result: unknown }[];
 }
 
+/** A method answered from what it is asked, where no example can be: what a search finds depends on what is typed. */
+export type MethodAnswer = (args: unknown) => unknown;
+
 /** A stream's fixture: its scripts, each the items a follow receives in order. */
 export interface StreamScripts {
   readonly scripts: readonly { readonly items: readonly { readonly seq: number; readonly value: unknown }[] }[];
@@ -15,7 +18,7 @@ export interface StreamScripts {
 /** What a fixture connection answers from: the API's method kinds and its generated method and stream fixtures. */
 export interface Fixtures {
   readonly kinds: MethodKinds;
-  readonly methods: Readonly<Record<string, MethodExamples | undefined>>;
+  readonly methods: Readonly<Record<string, MethodExamples | MethodAnswer | undefined>>;
   readonly streams: Readonly<Record<string, StreamScripts | undefined>>;
 }
 
@@ -61,8 +64,10 @@ export function fixtureConnection(fixtures: Fixtures, state: MuxStatus = "open")
     const url = input instanceof Request ? input.url : input.toString();
     const method = url.replace(/^.*?\/fixtures\//, "");
     const call = JSON.parse(typeof init?.body === "string" ? init.body : "{}") as { rpc_id: string; args: unknown };
-    const example = bestExample(fixtures.methods[method]?.examples ?? [], call.args);
-    const result = example?.result ?? { error: { code: "method/unknown", message: `no method named ${method}` } };
+    const fixture = fixtures.methods[method];
+    const answer =
+      typeof fixture === "function" ? { ok: fixture(call.args) } : bestExample(fixture?.examples ?? [], call.args)?.result;
+    const result = answer ?? { error: { code: "method/unknown", message: `no method named ${method}` } };
     return Promise.resolve(
       new Response(JSON.stringify({ rpc_id: call.rpc_id, result }), { headers: { "content-type": "application/json" } }),
     );
