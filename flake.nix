@@ -17,7 +17,7 @@
     };
     # the shared web setup's nix side (lib.web: a web package's pnpm store and check), at the tag the web packages use
     roselle = {
-      url = "github:Allied-Mastercomputer/roselle/v0.14.1";
+      url = "github:Allied-Mastercomputer/roselle/v0.14.2";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.rust-overlay.follows = "rust-overlay";
       inputs.advisory-db.follows = "advisory-db";
