@@ -151,6 +151,10 @@ impl AgentView {
                     self.model = model;
                 }
             }
+            SessionEvent::CompactFailed { error, .. } => {
+                let text = format!("The earlier conversation could not be shortened: {error}");
+                t.push(Entry::Notice { level: Level::Warn, text });
+            }
             SessionEvent::Compacted { before, .. } => {
                 let held = before.map_or_else(String::new, |n| format!(" (it held {n} tokens)"));
                 let text = format!("The earlier conversation was shortened to fit the model's context{held}.");

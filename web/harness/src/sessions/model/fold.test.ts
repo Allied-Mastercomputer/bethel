@@ -93,7 +93,7 @@ describe("followed", () => {
     const transcript = fold(session?.events ?? [], session?.row.info);
     expect(transcript.state).toBe("waiting");
     const kinds = transcript.turns.flatMap((turn) => turn.parts.map((part) => part.kind));
-    expect(kinds).toEqual(["thinking", "tool", "notice", "notice", "text", "diff", "question", "approval"]);
+    expect(kinds).toEqual(["thinking", "tool", "notice", "notice", "notice", "notice", "notice", "text", "diff", "question", "approval"]);
   });
 
   it("starts over at a later snapshot", () => {

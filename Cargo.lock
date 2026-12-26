@@ -25,7 +25,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "am-agent-view"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-session-proto",
  "am-tokens",
@@ -36,7 +36,7 @@ dependencies = [
 
 [[package]]
 name = "am-changes-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-project-api",
  "am-remote",
@@ -51,7 +51,7 @@ dependencies = [
 
 [[package]]
 name = "am-harness-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-changes-api",
  "am-model-api",
@@ -67,7 +67,7 @@ dependencies = [
 
 [[package]]
 name = "am-mcp-server"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "regex",
  "serde_json",
@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "am-model-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -98,7 +98,7 @@ dependencies = [
 
 [[package]]
 name = "am-project-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-remote",
  "schemars",
@@ -109,7 +109,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "schemars",
  "serde",
@@ -120,7 +120,7 @@ dependencies = [
 
 [[package]]
 name = "am-remote-client"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -134,7 +134,7 @@ dependencies = [
 
 [[package]]
 name = "am-run-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -147,7 +147,7 @@ dependencies = [
 
 [[package]]
 name = "am-search-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -159,7 +159,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-remote",
  "am-session-proto",
@@ -172,7 +172,7 @@ dependencies = [
 
 [[package]]
 name = "am-session-proto"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "schemars",
  "serde",
@@ -183,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "am-settings-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -195,7 +195,7 @@ dependencies = [
 
 [[package]]
 name = "am-system-api"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-remote",
  "am-session-api",
@@ -225,7 +225,7 @@ dependencies = [
 
 [[package]]
 name = "am-tui-runtime"
-version = "0.31.0"
+version = "0.32.0"
 dependencies = [
  "am-tokens",
  "am-tui-kit",

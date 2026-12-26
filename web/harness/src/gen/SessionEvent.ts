@@ -91,7 +91,15 @@ model: string | null, tokens: Tokens,
 /**
  * The cost in millionths of the account's currency; none when the host has no price for the model.
  */
-cost_micros: number | null, } | { "type": "compacted", reason: CompactReason, 
+cost_micros: number | null, } | { "type": "compacting", reason: CompactReason, } | { "type": "compact_failed", 
+/**
+ * Why it was to be shortened.
+ */
+reason: CompactReason, 
+/**
+ * What went wrong, in a line for the person to read.
+ */
+error: string, } | { "type": "compacted", reason: CompactReason, 
 /**
  * The tokens the context held before, when known.
  */

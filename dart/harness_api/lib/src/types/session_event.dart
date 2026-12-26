@@ -35,6 +35,8 @@ sealed class SessionEvent extends WireObject {
       'question' => SessionEventQuestion.fromJson(json),
       'answered' => SessionEventAnswered.fromJson(json),
       'usage' => SessionEventUsage.fromJson(json),
+      'compacting' => SessionEventCompacting.fromJson(json),
+      'compact_failed' => SessionEventCompactFailed.fromJson(json),
       'compacted' => SessionEventCompacted.fromJson(json),
       'notice' => SessionEventNotice.fromJson(json),
       'turn_end' => SessionEventTurnEnd.fromJson(json),
@@ -462,6 +464,58 @@ final class SessionEventUsage extends SessionEvent {
     'cost_micros': ?costMicros,
     'model': ?model,
     'tokens': tokens,
+  };
+}
+
+/// The host begins to shorten the earlier conversation, which is a model call of its own. `compacted` or
+/// `compact_failed` follows; neither does when it is stopped, and then the turn's end or the state `idle` ends it.
+final class SessionEventCompacting extends SessionEvent {
+  const SessionEventCompacting({
+    required this.reason,
+  });
+
+  factory SessionEventCompacting.fromJson(Object? json) {
+    final fields = readFields(json);
+    return SessionEventCompacting(
+      reason: fields.read('reason', CompactReason.fromJson),
+    );
+  }
+
+  final CompactReason reason;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'compacting',
+    'reason': reason,
+  };
+}
+
+/// The earlier conversation was not shortened: the model goes on with all of it. It can be asked for again.
+final class SessionEventCompactFailed extends SessionEvent {
+  const SessionEventCompactFailed({
+    required this.error,
+    required this.reason,
+  });
+
+  factory SessionEventCompactFailed.fromJson(Object? json) {
+    final fields = readFields(json);
+    return SessionEventCompactFailed(
+      error: fields.read('error', readText),
+      reason: fields.read('reason', CompactReason.fromJson),
+    );
+  }
+
+  /// What went wrong, in a line for the person to read.
+  final String error;
+
+  /// Why it was to be shortened.
+  final CompactReason reason;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'compact_failed',
+    'error': error,
+    'reason': reason,
   };
 }
 

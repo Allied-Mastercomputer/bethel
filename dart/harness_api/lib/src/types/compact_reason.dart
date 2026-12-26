@@ -3,7 +3,7 @@
 
 import 'package:allied_remote/codec.dart';
 
-/// Why a conversation was compacted.
+/// Why a conversation is compacted.
 enum CompactReason implements WireWord {
   /// The person asked for it.
   manual('manual'),

@@ -135,6 +135,9 @@ fn drafting_turn() -> Vec<SessionEvent> {
         },
         SessionEvent::ToolDone { call: CallId(1), outcome: ToolOutcome::Ok, text: String::new() },
         SessionEvent::Notice { level: Level::Info, text: "The model was busy; retried after 2 s.".into() },
+        SessionEvent::Compacting { reason: CompactReason::Manual },
+        SessionEvent::CompactFailed { reason: CompactReason::Manual, error: "the model did not answer in time".into() },
+        SessionEvent::Compacting { reason: CompactReason::Auto },
         SessionEvent::Compacted {
             reason: CompactReason::Auto,
             before: Some(188_000),

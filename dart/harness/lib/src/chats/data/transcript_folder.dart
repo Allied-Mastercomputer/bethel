@@ -77,6 +77,10 @@ class TranscriptFolder {
       case SessionEventUsage():
         _turn(time);
         _turns.last = _turns.last.costing(event);
+      case SessionEventCompacting():
+        break;
+      case SessionEventCompactFailed(:final error):
+        _append(time, NoticePart(_seq, level: Level.warn, text: error));
       case SessionEventCompacted(:final reason, :final summary):
         _append(time, CompactedPart(_seq, reason: reason, summary: summary));
       case SessionEventNotice(:final level, :final text):

@@ -141,8 +141,8 @@ impl Method for Retry {
 }
 
 /// Compacts the conversation of an idle session: the model writes a summary that stands for the earlier part from then on,
-/// and the history stays as it is. It answers at once; the stream tells the rest: a `compacted` event, or a notice when
-/// there was nothing to compact, then the state `idle`.
+/// and the history stays as it is. It answers at once; the stream tells the rest: `compacting`, then `compacted` or
+/// `compact_failed`, or a notice when there was nothing to compact, and in the end the state `idle`.
 #[derive(JsonSchema)]
 pub struct Compact;
 

@@ -136,10 +136,8 @@
           "value": {
             "at": "2026-12-09T19:00:49+07:00",
             "event": {
-              "before": 188000,
-              "reason": "auto",
-              "summary": "Section 12 is being tightened: its two opening paragraphs repeat the section before it.",
-              "type": "compacted"
+              "reason": "manual",
+              "type": "compacting"
             },
             "type": "event"
           }
@@ -149,8 +147,9 @@
           "value": {
             "at": "2026-12-09T19:00:56+07:00",
             "event": {
-              "text": "I dropped the two repeated paragraphs; the section now starts from the first command:",
-              "type": "text"
+              "error": "the model did not answer in time",
+              "reason": "manual",
+              "type": "compact_failed"
             },
             "type": "event"
           }
@@ -159,6 +158,41 @@
           "seq": 10,
           "value": {
             "at": "2026-12-09T19:01:03+07:00",
+            "event": {
+              "reason": "auto",
+              "type": "compacting"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 11,
+          "value": {
+            "at": "2026-12-09T19:01:10+07:00",
+            "event": {
+              "before": 188000,
+              "reason": "auto",
+              "summary": "Section 12 is being tightened: its two opening paragraphs repeat the section before it.",
+              "type": "compacted"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 12,
+          "value": {
+            "at": "2026-12-09T19:01:17+07:00",
+            "event": {
+              "text": "I dropped the two repeated paragraphs; the section now starts from the first command:",
+              "type": "text"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 13,
+          "value": {
+            "at": "2026-12-09T19:01:24+07:00",
             "event": {
               "call": 2,
               "lines": [
@@ -188,9 +222,9 @@
           }
         },
         {
-          "seq": 11,
+          "seq": 14,
           "value": {
-            "at": "2026-12-09T19:01:10+07:00",
+            "at": "2026-12-09T19:01:31+07:00",
             "event": {
               "id": 4,
               "options": [
@@ -204,9 +238,9 @@
           }
         },
         {
-          "seq": 12,
+          "seq": 15,
           "value": {
-            "at": "2026-12-09T19:01:17+07:00",
+            "at": "2026-12-09T19:01:38+07:00",
             "event": {
               "id": 4,
               "text": "Leave it out",
@@ -216,9 +250,9 @@
           }
         },
         {
-          "seq": 13,
+          "seq": 16,
           "value": {
-            "at": "2026-12-09T19:01:24+07:00",
+            "at": "2026-12-09T19:01:45+07:00",
             "event": {
               "always": false,
               "call": 2,
@@ -231,9 +265,9 @@
           }
         },
         {
-          "seq": 14,
+          "seq": 17,
           "value": {
-            "at": "2026-12-09T19:01:31+07:00",
+            "at": "2026-12-09T19:01:52+07:00",
             "event": {
               "state": "waiting",
               "type": "state"
@@ -242,9 +276,9 @@
           }
         },
         {
-          "seq": 15,
+          "seq": 18,
           "value": {
-            "at": "2026-12-09T19:01:38+07:00",
+            "at": "2026-12-09T19:01:59+07:00",
             "event": {
               "cost_micros": 21000,
               "model": "fast",

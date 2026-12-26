@@ -67,6 +67,7 @@ void main() {
         ThinkingPart,
         ToolPart,
         NoticePart,
+        NoticePart,
         CompactedPart,
         TextPart,
         DiffPart,

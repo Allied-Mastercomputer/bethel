@@ -73,23 +73,48 @@
             {
               "at": "2026-12-09T19:00:49+07:00",
               "event": {
-                "before": 188000,
-                "reason": "auto",
-                "summary": "Section 12 is being tightened: its two opening paragraphs repeat the section before it.",
-                "type": "compacted"
+                "reason": "manual",
+                "type": "compacting"
               },
               "seq": 8
             },
             {
               "at": "2026-12-09T19:00:56+07:00",
               "event": {
-                "text": "I dropped the two repeated paragraphs; the section now starts from the first command:",
-                "type": "text"
+                "error": "the model did not answer in time",
+                "reason": "manual",
+                "type": "compact_failed"
               },
               "seq": 9
             },
             {
               "at": "2026-12-09T19:01:03+07:00",
+              "event": {
+                "reason": "auto",
+                "type": "compacting"
+              },
+              "seq": 10
+            },
+            {
+              "at": "2026-12-09T19:01:10+07:00",
+              "event": {
+                "before": 188000,
+                "reason": "auto",
+                "summary": "Section 12 is being tightened: its two opening paragraphs repeat the section before it.",
+                "type": "compacted"
+              },
+              "seq": 11
+            },
+            {
+              "at": "2026-12-09T19:01:17+07:00",
+              "event": {
+                "text": "I dropped the two repeated paragraphs; the section now starts from the first command:",
+                "type": "text"
+              },
+              "seq": 12
+            },
+            {
+              "at": "2026-12-09T19:01:24+07:00",
               "event": {
                 "call": 2,
                 "lines": [
@@ -115,10 +140,10 @@
                 "path": "guide/12-local-setup.md",
                 "type": "diff"
               },
-              "seq": 10
+              "seq": 13
             },
             {
-              "at": "2026-12-09T19:01:10+07:00",
+              "at": "2026-12-09T19:01:31+07:00",
               "event": {
                 "id": 4,
                 "options": [
@@ -128,19 +153,19 @@
                 "text": "Should this section name the support channel?",
                 "type": "question"
               },
-              "seq": 11
+              "seq": 14
             },
             {
-              "at": "2026-12-09T19:01:17+07:00",
+              "at": "2026-12-09T19:01:38+07:00",
               "event": {
                 "id": 4,
                 "text": "Leave it out",
                 "type": "answered"
               },
-              "seq": 12
+              "seq": 15
             },
             {
-              "at": "2026-12-09T19:01:24+07:00",
+              "at": "2026-12-09T19:01:45+07:00",
               "event": {
                 "always": false,
                 "call": 2,
@@ -149,18 +174,18 @@
                 "reason": "writes a section",
                 "type": "approval"
               },
-              "seq": 13
+              "seq": 16
             },
             {
-              "at": "2026-12-09T19:01:31+07:00",
+              "at": "2026-12-09T19:01:52+07:00",
               "event": {
                 "state": "waiting",
                 "type": "state"
               },
-              "seq": 14
+              "seq": 17
             },
             {
-              "at": "2026-12-09T19:01:38+07:00",
+              "at": "2026-12-09T19:01:59+07:00",
               "event": {
                 "cost_micros": 21000,
                 "model": "fast",
@@ -172,7 +197,7 @@
                 },
                 "type": "usage"
               },
-              "seq": 15
+              "seq": 18
             }
           ]
         }

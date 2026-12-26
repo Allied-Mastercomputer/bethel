@@ -126,6 +126,16 @@ pub enum SessionEvent {
         /// The cost in millionths of the account's currency; none when the host has no price for the model.
         cost_micros: Option<u64>,
     },
+    /// The host begins to shorten the earlier conversation, which is a model call of its own. `compacted` or
+    /// `compact_failed` follows; neither does when it is stopped, and then the turn's end or the state `idle` ends it.
+    Compacting { reason: CompactReason },
+    /// The earlier conversation was not shortened: the model goes on with all of it. It can be asked for again.
+    CompactFailed {
+        /// Why it was to be shortened.
+        reason: CompactReason,
+        /// What went wrong, in a line for the person to read.
+        error: String,
+    },
     /// The earlier conversation was shortened to fit the model's context: from here on the model works from a summary
     /// of it. The events before stay in the history.
     Compacted {
@@ -145,7 +155,7 @@ pub enum SessionEvent {
     TurnEnd { outcome: TurnOutcome },
 }
 
-/// Why a conversation was compacted.
+/// Why a conversation is compacted.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
