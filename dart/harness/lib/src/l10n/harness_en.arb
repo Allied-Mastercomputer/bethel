@@ -166,5 +166,52 @@
   },
   "slowDetail": "Try again, or start it on the PC to see why.",
   "retry": "Try again",
-  "switchComputer": "Switch PC"
+  "switchComputer": "Switch PC",
+  "chatsTitle": "Chats",
+  "newChat": "New chat",
+  "searchChats": "Search chats",
+  "clear": "Clear",
+  "filters": "Filters",
+  "filterRunning": "Running",
+  "filterWaiting": "Waiting",
+  "filterPinned": "Pinned",
+  "waitingForYou": "Waiting for you",
+  "today": "Today",
+  "earlier": "Earlier",
+  "chatNeedsApproval": "Needs your OK",
+  "chatAsks": "Asks you something",
+  "chatRuns": "Running",
+  "chatAnswered": "New answer",
+  "pin": "Pin",
+  "unpin": "Unpin",
+  "delete": "Delete",
+  "deleteTitle": "Delete this chat?",
+  "deleteDetail": "Everything said in it goes, on the PC too. This cannot be undone.",
+  "deleteKeep": "Keep it",
+  "noChats": "No chats yet",
+  "noChatsHint": "Start one, and it shows here on every device.",
+  "noMatch": "No chat fits",
+  "noMatchHint": "Change the search or the filters.",
+  "chatsFailed": "The chats cannot be read",
+  "chatsFailedHint": "Check the connection to the PC.",
+  "actionFailed": "That did not work. Try again.",
+  "showMore": "Show more",
+  "loading": "Loading",
+  "justNow": "just now",
+  "minutesAgo": "{number} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{number} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  }
 }

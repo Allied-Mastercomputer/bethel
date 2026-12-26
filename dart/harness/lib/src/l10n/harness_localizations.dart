@@ -385,6 +385,204 @@ abstract class HarnessLocalizations {
   /// In en, this message translates to:
   /// **'Switch PC'**
   String get switchComputer;
+
+  /// No description provided for @chatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get chatsTitle;
+
+  /// No description provided for @newChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get newChat;
+
+  /// No description provided for @searchChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chats'**
+  String get searchChats;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @filterRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get filterRunning;
+
+  /// No description provided for @filterWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get filterWaiting;
+
+  /// No description provided for @filterPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get filterPinned;
+
+  /// No description provided for @waitingForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get waitingForYou;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get earlier;
+
+  /// No description provided for @chatNeedsApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs your OK'**
+  String get chatNeedsApproval;
+
+  /// No description provided for @chatAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks you something'**
+  String get chatAsks;
+
+  /// No description provided for @chatRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get chatRuns;
+
+  /// No description provided for @chatAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'New answer'**
+  String get chatAnswered;
+
+  /// No description provided for @pin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get pin;
+
+  /// No description provided for @unpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get unpin;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this chat?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything said in it goes, on the PC too. This cannot be undone.'**
+  String get deleteDetail;
+
+  /// No description provided for @deleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get deleteKeep;
+
+  /// No description provided for @noChats.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet'**
+  String get noChats;
+
+  /// No description provided for @noChatsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start one, and it shows here on every device.'**
+  String get noChatsHint;
+
+  /// No description provided for @noMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No chat fits'**
+  String get noMatch;
+
+  /// No description provided for @noMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the search or the filters.'**
+  String get noMatchHint;
+
+  /// No description provided for @chatsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The chats cannot be read'**
+  String get chatsFailed;
+
+  /// No description provided for @chatsFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the connection to the PC.'**
+  String get chatsFailedHint;
+
+  /// No description provided for @actionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again.'**
+  String get actionFailed;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} min ago'**
+  String minutesAgo(int number);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} h ago'**
+  String hoursAgo(int number);
 }
 
 class _HarnessLocalizationsDelegate

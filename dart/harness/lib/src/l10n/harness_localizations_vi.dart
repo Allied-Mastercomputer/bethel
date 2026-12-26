@@ -190,4 +190,109 @@ class HarnessLocalizationsVi extends HarnessLocalizations {
 
   @override
   String get switchComputer => 'Đổi PC';
+
+  @override
+  String get chatsTitle => 'Trò chuyện';
+
+  @override
+  String get newChat => 'Cuộc mới';
+
+  @override
+  String get searchChats => 'Tìm cuộc trò chuyện';
+
+  @override
+  String get clear => 'Xóa chữ';
+
+  @override
+  String get filters => 'Bộ lọc';
+
+  @override
+  String get filterRunning => 'Đang chạy';
+
+  @override
+  String get filterWaiting => 'Đang chờ';
+
+  @override
+  String get filterPinned => 'Đã ghim';
+
+  @override
+  String get waitingForYou => 'Đang chờ bạn';
+
+  @override
+  String get today => 'Hôm nay';
+
+  @override
+  String get earlier => 'Trước đó';
+
+  @override
+  String get chatNeedsApproval => 'Cần bạn đồng ý';
+
+  @override
+  String get chatAsks => 'Có câu hỏi cho bạn';
+
+  @override
+  String get chatRuns => 'Đang chạy';
+
+  @override
+  String get chatAnswered => 'Có trả lời mới';
+
+  @override
+  String get pin => 'Ghim';
+
+  @override
+  String get unpin => 'Bỏ ghim';
+
+  @override
+  String get delete => 'Xóa';
+
+  @override
+  String get deleteTitle => 'Xóa cuộc trò chuyện này?';
+
+  @override
+  String get deleteDetail =>
+      'Mọi nội dung trong đó sẽ mất, cả trên PC. Không lấy lại được.';
+
+  @override
+  String get deleteKeep => 'Giữ lại';
+
+  @override
+  String get noChats => 'Chưa có cuộc trò chuyện nào';
+
+  @override
+  String get noChatsHint =>
+      'Bắt đầu một cuộc, nó sẽ hiện ở đây trên mọi thiết bị.';
+
+  @override
+  String get noMatch => 'Không có cuộc nào phù hợp';
+
+  @override
+  String get noMatchHint => 'Hãy đổi từ tìm kiếm hoặc bộ lọc.';
+
+  @override
+  String get chatsFailed => 'Không đọc được danh sách trò chuyện';
+
+  @override
+  String get chatsFailedHint => 'Hãy kiểm tra kết nối với PC.';
+
+  @override
+  String get actionFailed => 'Chưa làm được. Hãy thử lại.';
+
+  @override
+  String get showMore => 'Xem thêm';
+
+  @override
+  String get loading => 'Đang tải';
+
+  @override
+  String get justNow => 'vừa xong';
+
+  @override
+  String minutesAgo(int number) {
+    return '$number phút trước';
+  }
+
+  @override
+  String hoursAgo(int number) {
+    return '$number giờ trước';
+  }
 }

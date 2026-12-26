@@ -1,6 +1,17 @@
 /// The screens and the connection every harness phone app shares.
 library;
 
+export 'src/chats/data/chat_repository.dart';
+export 'src/chats/data/chat_repository_remote.dart';
+export 'src/chats/domain/chat_filter.dart';
+export 'src/chats/domain/chat_sections.dart';
+export 'src/chats/domain/chat_status.dart';
+export 'src/chats/domain/conversation.dart';
+export 'src/chats/domain/part.dart';
+export 'src/chats/domain/transcript.dart';
+export 'src/chats/domain/turn.dart';
+export 'src/chats/view_models/chat_list_view_model.dart';
+export 'src/chats/widgets/chat_list_screen.dart';
 export 'src/connection/data/computer_repository.dart';
 export 'src/connection/data/computer_repository_secure.dart';
 export 'src/connection/data/host_connection.dart';

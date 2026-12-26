@@ -190,4 +190,108 @@ class HarnessLocalizationsEn extends HarnessLocalizations {
 
   @override
   String get switchComputer => 'Switch PC';
+
+  @override
+  String get chatsTitle => 'Chats';
+
+  @override
+  String get newChat => 'New chat';
+
+  @override
+  String get searchChats => 'Search chats';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get filterRunning => 'Running';
+
+  @override
+  String get filterWaiting => 'Waiting';
+
+  @override
+  String get filterPinned => 'Pinned';
+
+  @override
+  String get waitingForYou => 'Waiting for you';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get earlier => 'Earlier';
+
+  @override
+  String get chatNeedsApproval => 'Needs your OK';
+
+  @override
+  String get chatAsks => 'Asks you something';
+
+  @override
+  String get chatRuns => 'Running';
+
+  @override
+  String get chatAnswered => 'New answer';
+
+  @override
+  String get pin => 'Pin';
+
+  @override
+  String get unpin => 'Unpin';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteTitle => 'Delete this chat?';
+
+  @override
+  String get deleteDetail =>
+      'Everything said in it goes, on the PC too. This cannot be undone.';
+
+  @override
+  String get deleteKeep => 'Keep it';
+
+  @override
+  String get noChats => 'No chats yet';
+
+  @override
+  String get noChatsHint => 'Start one, and it shows here on every device.';
+
+  @override
+  String get noMatch => 'No chat fits';
+
+  @override
+  String get noMatchHint => 'Change the search or the filters.';
+
+  @override
+  String get chatsFailed => 'The chats cannot be read';
+
+  @override
+  String get chatsFailedHint => 'Check the connection to the PC.';
+
+  @override
+  String get actionFailed => 'That did not work. Try again.';
+
+  @override
+  String get showMore => 'Show more';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get justNow => 'just now';
+
+  @override
+  String minutesAgo(int number) {
+    return '$number min ago';
+  }
+
+  @override
+  String hoursAgo(int number) {
+    return '$number h ago';
+  }
 }
