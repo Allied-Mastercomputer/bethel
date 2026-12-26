@@ -91,6 +91,9 @@ class _Session implements SshSession {
   bool get isOpen => !_client.isClosed;
 
   @override
+  Future<void> get done => _client.done.then((_) {}, onError: (_) {});
+
+  @override
   Future<SshOutput> run(String command) async {
     try {
       final result = await _client.runWithResult(command);

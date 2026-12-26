@@ -1,0 +1,170 @@
+{
+  "@@locale": "en",
+  "addTitle": "Connect to your PC",
+  "addIntro": "The phone reaches your PC over your home network through SSH; nothing goes over the internet.",
+  "address": "PC address",
+  "user": "User",
+  "signInWith": "Sign in with",
+  "key": "Key",
+  "password": "Password",
+  "privateKey": "Private key",
+  "chooseKey": "Choose the key file",
+  "passphrase": "Passphrase of the key",
+  "hostOnPc": "{harness} on the PC",
+  "@hostOnPc": {
+    "placeholders": {
+      "harness": {
+        "type": "String"
+      }
+    }
+  },
+  "startForMe": "Start it for me",
+  "alreadyRunning": "Already running",
+  "startHint": "Runs {command} over SSH when needed.",
+  "@startHint": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "connect": "Test and connect",
+  "connecting": "Connecting…",
+  "trustTitle": "Trust this PC?",
+  "trustDetail": "The phone meets {address} for the first time. Check that this fingerprint is the one your PC shows.",
+  "@trustDetail": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "trustHow": "On the PC: {command}. If it does not match, do not connect.",
+  "@trustHow": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "trustConfirm": "Trust and connect",
+  "cancel": "Cancel",
+  "back": "Back",
+  "reconnecting": "Reconnecting to {computer}",
+  "@reconnecting": {
+    "placeholders": {
+      "computer": {
+        "type": "String"
+      }
+    }
+  },
+  "tryNumber": "Try {number}",
+  "@tryNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "unreachableBadge": "PC not reached",
+  "unreachableTitle": "{computer} does not answer",
+  "@unreachableTitle": {
+    "placeholders": {
+      "computer": {
+        "type": "String"
+      }
+    }
+  },
+  "unreachableDetail": "It may be asleep or on another network. The phone tries again when you come back.",
+  "stoppedBadge": "PC reached, {harness} stopped",
+  "@stoppedBadge": {
+    "placeholders": {
+      "harness": {
+        "type": "String"
+      }
+    }
+  },
+  "stoppedTitle": "{harness} is not running",
+  "@stoppedTitle": {
+    "placeholders": {
+      "harness": {
+        "type": "String"
+      }
+    }
+  },
+  "stoppedDetail": "SSH works, but {command} is not running. Your work is safe on the PC.",
+  "@stoppedDetail": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "start": "Start {harness} on the PC",
+  "@start": {
+    "placeholders": {
+      "harness": {
+        "type": "String"
+      }
+    }
+  },
+  "refusedBadge": "Not signed in",
+  "refusedTitle": "The PC did not let the phone in",
+  "refusedDetail": "Check the user, and the key or password.",
+  "keyBadge": "Key not read",
+  "keyTitle": "This key cannot be opened",
+  "keyDetail": "Choose the private key file, not the .pub one, and check its passphrase.",
+  "changedBadge": "Not connected",
+  "changedTitle": "{computer} shows another key",
+  "@changedTitle": {
+    "placeholders": {
+      "computer": {
+        "type": "String"
+      }
+    }
+  },
+  "changedDetail": "It was set up anew, or another machine answers in its place. Remove it and add it again only when you know why.",
+  "missingBadge": "{harness} not found",
+  "@missingBadge": {
+    "placeholders": {
+      "harness": {
+        "type": "String"
+      }
+    }
+  },
+  "missingTitle": "The PC has no {program}",
+  "@missingTitle": {
+    "placeholders": {
+      "program": {
+        "type": "String"
+      }
+    }
+  },
+  "missingDetail": "Install {harness} for this user on the PC.",
+  "@missingDetail": {
+    "placeholders": {
+      "harness": {
+        "type": "String"
+      }
+    }
+  },
+  "slowBadge": "{harness} did not start",
+  "@slowBadge": {
+    "placeholders": {
+      "harness": {
+        "type": "String"
+      }
+    }
+  },
+  "slowTitle": "{harness} did not come up in time",
+  "@slowTitle": {
+    "placeholders": {
+      "harness": {
+        "type": "String"
+      }
+    }
+  },
+  "slowDetail": "Try again, or start it on the PC to see why.",
+  "retry": "Try again",
+  "switchComputer": "Switch PC"
+}

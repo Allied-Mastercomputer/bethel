@@ -178,7 +178,9 @@ SetEnv XDG_STATE_HOME=$path/state SHELL=/bin/sh
         request.response.write(
           jsonEncode({
             'rpc_id': (jsonDecode(asked) as Map)['rpc_id'],
-            'result': {'ok': token},
+            'result': {
+              'ok': {'app': 'demo', 'version': token, 'protocol': 1},
+            },
           }),
         );
       }

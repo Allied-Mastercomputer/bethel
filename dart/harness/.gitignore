@@ -2,4 +2,3 @@
 build/
 pubspec.lock
 pubspec_overrides.yaml
-lib/src/l10n/harness_localizations*.dart

@@ -20,6 +20,9 @@ abstract interface class SshSession {
   /// Whether the session still stands.
   bool get isOpen;
 
+  /// Completes when the session is gone, for whatever reason.
+  Future<void> get done;
+
   /// Ends the session and its forwarded ports.
   Future<void> close();
 }

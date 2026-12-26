@@ -1,0 +1,424 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'harness_localizations_en.dart';
+import 'harness_localizations_vi.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of HarnessLocalizations
+/// returned by `HarnessLocalizations.of(context)`.
+///
+/// Applications need to include `HarnessLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/harness_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: HarnessLocalizations.localizationsDelegates,
+///   supportedLocales: HarnessLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the HarnessLocalizations.supportedLocales
+/// property.
+abstract class HarnessLocalizations {
+  HarnessLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static HarnessLocalizations of(BuildContext context) {
+    return Localizations.of<HarnessLocalizations>(
+      context,
+      HarnessLocalizations,
+    )!;
+  }
+
+  static const LocalizationsDelegate<HarnessLocalizations> delegate =
+      _HarnessLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('vi'),
+  ];
+
+  /// No description provided for @addTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your PC'**
+  String get addTitle;
+
+  /// No description provided for @addIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone reaches your PC over your home network through SSH; nothing goes over the internet.'**
+  String get addIntro;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'PC address'**
+  String get address;
+
+  /// No description provided for @user.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get user;
+
+  /// No description provided for @signInWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with'**
+  String get signInWith;
+
+  /// No description provided for @key.
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get key;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @privateKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Private key'**
+  String get privateKey;
+
+  /// No description provided for @chooseKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the key file'**
+  String get chooseKey;
+
+  /// No description provided for @passphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase of the key'**
+  String get passphrase;
+
+  /// No description provided for @hostOnPc.
+  ///
+  /// In en, this message translates to:
+  /// **'{harness} on the PC'**
+  String hostOnPc(String harness);
+
+  /// No description provided for @startForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Start it for me'**
+  String get startForMe;
+
+  /// No description provided for @alreadyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Already running'**
+  String get alreadyRunning;
+
+  /// No description provided for @startHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs {command} over SSH when needed.'**
+  String startHint(String command);
+
+  /// No description provided for @connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Test and connect'**
+  String get connect;
+
+  /// No description provided for @connecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get connecting;
+
+  /// No description provided for @trustTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust this PC?'**
+  String get trustTitle;
+
+  /// No description provided for @trustDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone meets {address} for the first time. Check that this fingerprint is the one your PC shows.'**
+  String trustDetail(String address);
+
+  /// No description provided for @trustHow.
+  ///
+  /// In en, this message translates to:
+  /// **'On the PC: {command}. If it does not match, do not connect.'**
+  String trustHow(String command);
+
+  /// No description provided for @trustConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust and connect'**
+  String get trustConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @reconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting to {computer}'**
+  String reconnecting(String computer);
+
+  /// No description provided for @tryNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Try {number}'**
+  String tryNumber(int number);
+
+  /// No description provided for @unreachableBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PC not reached'**
+  String get unreachableBadge;
+
+  /// No description provided for @unreachableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{computer} does not answer'**
+  String unreachableTitle(String computer);
+
+  /// No description provided for @unreachableDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'It may be asleep or on another network. The phone tries again when you come back.'**
+  String get unreachableDetail;
+
+  /// No description provided for @stoppedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PC reached, {harness} stopped'**
+  String stoppedBadge(String harness);
+
+  /// No description provided for @stoppedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{harness} is not running'**
+  String stoppedTitle(String harness);
+
+  /// No description provided for @stoppedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH works, but {command} is not running. Your work is safe on the PC.'**
+  String stoppedDetail(String command);
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {harness} on the PC'**
+  String start(String harness);
+
+  /// No description provided for @refusedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in'**
+  String get refusedBadge;
+
+  /// No description provided for @refusedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC did not let the phone in'**
+  String get refusedTitle;
+
+  /// No description provided for @refusedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the user, and the key or password.'**
+  String get refusedDetail;
+
+  /// No description provided for @keyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Key not read'**
+  String get keyBadge;
+
+  /// No description provided for @keyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This key cannot be opened'**
+  String get keyTitle;
+
+  /// No description provided for @keyDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the private key file, not the .pub one, and check its passphrase.'**
+  String get keyDetail;
+
+  /// No description provided for @changedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get changedBadge;
+
+  /// No description provided for @changedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{computer} shows another key'**
+  String changedTitle(String computer);
+
+  /// No description provided for @changedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'It was set up anew, or another machine answers in its place. Remove it and add it again only when you know why.'**
+  String get changedDetail;
+
+  /// No description provided for @missingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{harness} not found'**
+  String missingBadge(String harness);
+
+  /// No description provided for @missingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC has no {program}'**
+  String missingTitle(String program);
+
+  /// No description provided for @missingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Install {harness} for this user on the PC.'**
+  String missingDetail(String harness);
+
+  /// No description provided for @slowBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{harness} did not start'**
+  String slowBadge(String harness);
+
+  /// No description provided for @slowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{harness} did not come up in time'**
+  String slowTitle(String harness);
+
+  /// No description provided for @slowDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again, or start it on the PC to see why.'**
+  String get slowDetail;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @switchComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch PC'**
+  String get switchComputer;
+}
+
+class _HarnessLocalizationsDelegate
+    extends LocalizationsDelegate<HarnessLocalizations> {
+  const _HarnessLocalizationsDelegate();
+
+  @override
+  Future<HarnessLocalizations> load(Locale locale) {
+    return SynchronousFuture<HarnessLocalizations>(
+      lookupHarnessLocalizations(locale),
+    );
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'vi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_HarnessLocalizationsDelegate old) => false;
+}
+
+HarnessLocalizations lookupHarnessLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return HarnessLocalizationsEn();
+    case 'vi':
+      return HarnessLocalizationsVi();
+  }
+
+  throw FlutterError(
+    'HarnessLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

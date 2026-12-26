@@ -30,12 +30,16 @@ class HostConnection {
   final SshConnector _connector;
   final HostLauncher _launcher;
 
+  final StreamController<void> _losses = StreamController.broadcast();
   SshSession? _session;
   Future<RemoteAddress>? _search;
   bool _closed = false;
 
   /// The computer's host port, and the phone's port that leads there.
   (int, int)? _tunnel;
+
+  /// Tells each time the session in use is gone.
+  Stream<void> get losses => _losses.stream;
 
   /// Where the host is now; throws a [ConnectionFailure].
   Future<RemoteAddress> findAddress() =>
@@ -80,6 +84,11 @@ class HostConnection {
     }
     _session = session;
     _tunnel = null;
+    unawaited(
+      session.done.then((_) {
+        if (identical(_session, session) && !_closed) _losses.add(null);
+      }),
+    );
     return (session, await _launcher.find(session));
   }
 
@@ -104,5 +113,6 @@ class HostConnection {
   Future<void> close() async {
     _closed = true;
     await _drop();
+    await _losses.close();
   }
 }

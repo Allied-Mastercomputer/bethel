@@ -11,13 +11,25 @@ environment:
 dependencies:
   allied_remote:
     path: ../remote
+  allied_ui:
+    git:
+      url: https://github.com/Allied-Mastercomputer/roselle.git
+      path: design/flutter/ui
+      ref: v0.15.0
   dartssh2: ^4.5.0
+  file_selector: ^1.0.3
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_secure_storage: ^11.2.0
+  intl: any
   meta: ^1.16.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   very_good_analysis: ^11.1.0
+
+flutter:
+  generate: true

@@ -1,5 +1,4 @@
 import 'package:allied_harness/allied_harness.dart';
-import 'package:allied_harness/src/connection/data/host_launcher.dart';
 import 'package:allied_remote/allied_remote.dart';
 import 'package:allied_remote/codec.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,8 +26,11 @@ void main() {
     return connection;
   }
 
-  Future<String> hello(RemoteClient client) =>
-      client.call('harness/system/hello', null, readText);
+  Future<String> hello(RemoteClient client) => client.call(
+    'harness/system/hello',
+    null,
+    (json) => readFields(json).read('version', readText),
+  );
 
   RemoteClient clientOf(HostConnection connection) {
     final client = RemoteClient(connection.findAddress);
