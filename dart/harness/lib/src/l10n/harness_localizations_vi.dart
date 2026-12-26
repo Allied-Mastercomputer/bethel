@@ -593,4 +593,11 @@ class HarnessLocalizationsVi extends HarnessLocalizations {
   @override
   String get archivedNote =>
       'Cuộc trò chuyện đã lưu trữ giữ nguyên mọi thứ. Viết tiếp vào đó thì nó trở lại danh sách.';
+
+  @override
+  String get compactedFull => 'Cuộc trò chuyện đã dài quá sức của mô hình.';
+
+  @override
+  String get compactedFrom =>
+      'Từ đây nó làm việc theo bản tóm tắt này; bạn vẫn đọc được mọi thứ ở trên.';
 }

@@ -178,9 +178,24 @@ void main() {
     await tester.tap(find.text('Earlier messages shortened'));
     await rest(tester);
     expect(summary, findsOneWidget);
+    expect(find.textContaining('grown too long'), findsOneWidget);
     await tester.tap(find.text('Earlier messages shortened'));
     await rest(tester);
     expect(summary, findsNothing);
+  });
+
+  testWidgets('a chat the person shortened does not say it was too long', (
+    tester,
+  ) async {
+    await show(tester, const [
+      SessionEventPrompt(text: 'go'),
+      SessionEventCompacted(reason: CompactReason.manual, summary: 'So far.'),
+      SessionEventTurnEnd(outcome: TurnOutcomeDone()),
+    ]);
+    await tester.tap(find.text('Earlier messages shortened'));
+    await rest(tester);
+    expect(find.textContaining('From here on'), findsOneWidget);
+    expect(find.textContaining('grown too long'), findsNothing);
   });
 
   testWidgets('a link to a unit opens its page, or is plain text', (

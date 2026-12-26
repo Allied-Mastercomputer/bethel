@@ -378,5 +378,7 @@
   "runsWith": "Runs with",
   "compacted": "Earlier messages shortened",
   "compactions": "Times shortened",
-  "archivedNote": "An archived chat keeps everything. Writing in it brings it back."
+  "archivedNote": "An archived chat keeps everything. Writing in it brings it back.",
+  "compactedFull": "The chat had grown too long for the model.",
+  "compactedFrom": "From here on it works from this summary; you can still read everything above."
 }

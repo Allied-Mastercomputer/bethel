@@ -172,5 +172,7 @@
   "runsWith": "Chạy bằng",
   "compacted": "Tin nhắn trước đã được rút gọn",
   "compactions": "Số lần rút gọn",
-  "archivedNote": "Cuộc trò chuyện đã lưu trữ giữ nguyên mọi thứ. Viết tiếp vào đó thì nó trở lại danh sách."
+  "archivedNote": "Cuộc trò chuyện đã lưu trữ giữ nguyên mọi thứ. Viết tiếp vào đó thì nó trở lại danh sách.",
+  "compactedFull": "Cuộc trò chuyện đã dài quá sức của mô hình.",
+  "compactedFrom": "Từ đây nó làm việc theo bản tóm tắt này; bạn vẫn đọc được mọi thứ ở trên."
 }

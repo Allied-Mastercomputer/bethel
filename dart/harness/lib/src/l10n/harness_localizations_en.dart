@@ -615,4 +615,11 @@ class HarnessLocalizationsEn extends HarnessLocalizations {
   @override
   String get archivedNote =>
       'An archived chat keeps everything. Writing in it brings it back.';
+
+  @override
+  String get compactedFull => 'The chat had grown too long for the model.';
+
+  @override
+  String get compactedFrom =>
+      'From here on it works from this summary; you can still read everything above.';
 }

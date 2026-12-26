@@ -1135,6 +1135,18 @@ abstract class HarnessLocalizations {
   /// In en, this message translates to:
   /// **'An archived chat keeps everything. Writing in it brings it back.'**
   String get archivedNote;
+
+  /// No description provided for @compactedFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat had grown too long for the model.'**
+  String get compactedFull;
+
+  /// No description provided for @compactedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From here on it works from this summary; you can still read everything above.'**
+  String get compactedFrom;
 }
 
 class _HarnessLocalizationsDelegate
