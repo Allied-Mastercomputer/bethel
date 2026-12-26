@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, type ComponentType, type ReactNode } from "react";
 import type { PlainMessageKey } from "../i18n/messages";
 import type { PaletteAction } from "../lib/palette-action";
 import type { SessionRowMenuItem } from "../sessions/row-menu";
@@ -91,6 +91,13 @@ export interface SessionStart {
   readonly status?: ReactNode;
 }
 
+/** An answer of the agent, as the app's parts of a conversation get it. */
+export interface AnswerProps {
+  readonly text: string;
+  /** The workspace the conversation works in; none for one over every workspace. */
+  readonly workspace: string | null;
+}
+
 /** A workspace sessions work in, as the session list names it. */
 export interface Workspace {
   readonly id: string;
@@ -124,6 +131,13 @@ export interface HarnessConfig {
   readonly sessionWords?: { readonly list: PlainMessageKey; readonly start: PlainMessageKey };
   /** How a conversation starts in a workspace (or in none); a hook. */
   readonly useSessionStart?: (workspace: string | null) => SessionStart;
+  /** What the app shows of an answer beside its text; each shows nothing where the answer gives it nothing. */
+  readonly answer?: {
+    /** Under an answer that is whole, such as what it rests on. */
+    readonly Foot?: ComponentType<AnswerProps>;
+    /** In a column beside the conversation, about its newest whole answer. */
+    readonly Aside?: ComponentType<AnswerProps>;
+  };
   /** What the palette's field says one can look for. */
   readonly palettePlaceholder?: PlainMessageKey;
   /**

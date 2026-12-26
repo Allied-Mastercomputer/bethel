@@ -6,6 +6,7 @@ import { Markdown } from "@allied/ui/markdown";
 import { Message } from "@allied/ui/message";
 import { Note } from "@allied/ui/note";
 import { CopyIcon, RotateCcwIcon } from "lucide-react";
+import { useHarness } from "../../../harness/harness-context";
 import type { Level } from "../../../wire";
 import { useI18n } from "../../../i18n/i18n-context";
 import { formatCost, formatDuration } from "../../../lib/format";
@@ -57,6 +58,7 @@ export function Turn({
   const { t } = useI18n();
   const summary = useSummary(turn);
   const answer = answerOf(turn);
+  const Foot = useHarness().answer?.Foot;
   const newest = turn.parts.at(-1)?.seq;
   const retry = (
     <Button variant="secondary" size="sm" onClick={actions.retry}>
@@ -112,6 +114,7 @@ export function Turn({
               );
           }
         })}
+        {Foot !== undefined && turn.end !== null && answer !== "" && <Foot text={answer} workspace={workspace} />}
         {live && <Working since={turn.startedAt} />}
         {turn.end?.outcome === "failed" && (
           <ErrorCard title={t("transcript.turn.failed")} action={last && idle ? retry : undefined}>
