@@ -1,0 +1,75 @@
+import 'package:allied_harness/src/chats/domain/conversation.dart';
+import 'package:allied_harness_api/allied_harness_api.dart';
+
+/// The chats of the host. Each call throws an `ApiException` when it fails.
+abstract interface class ChatRepository {
+  /// The chats, the pinned first and then the latest changed: those whose title
+  /// fits [query], a page from [cursor].
+  Future<PageForSessionRow> list({String? query, Cursor? cursor});
+
+  /// Opens an idle chat called [title].
+  Future<SessionRow> open(String title);
+
+  /// The chat [id] now, and again after each change. After a lost connection it
+  /// begins anew with all that was said.
+  Stream<Conversation> follow(SessionId id);
+
+  /// Sends [text]. [request] names the sending: the host takes one that comes
+  /// twice only once.
+  Future<void> prompt(
+    SessionId id,
+    String text, {
+    required Delivery when,
+    required RequestId request,
+  });
+
+  /// Stops the turn in flight.
+  Future<void> cancel(SessionId id);
+
+  /// Runs the last prompt again after a turn that failed or was stopped.
+  Future<void> retry(SessionId id);
+
+  /// Allows or denies the tool [call].
+  Future<void> approve(
+    SessionId id,
+    CallId call, {
+    required bool allow,
+    ApprovalScope scope = ApprovalScope.once,
+  });
+
+  /// Answers [question].
+  Future<void> answer(SessionId id, QuestionId question, String text);
+
+  /// Changes the text of a prompt that waits.
+  Future<void> editQueued(SessionId id, QueueId prompt, String text);
+
+  /// Sends a prompt that waits now.
+  Future<void> sendQueued(SessionId id, QueueId prompt);
+
+  /// Drops a prompt that waits.
+  Future<void> removeQueued(SessionId id, QueueId prompt);
+
+  /// The models, efforts and modes the chat may run with.
+  Future<SessionChoices> choices(SessionId id);
+
+  /// Sets what the next turns run with.
+  Future<SessionSettings> configure(SessionId id, SessionSettings settings);
+
+  /// What the chat has used.
+  Future<SessionUsage> usage(SessionId id);
+
+  /// Opens a chat called [title] that holds what [id] holds.
+  Future<SessionRow> fork(SessionId id, String title);
+
+  /// Calls the chat [title].
+  Future<void> rename(SessionId id, String title);
+
+  /// Keeps the chat at the top of the list, or not.
+  Future<void> pin(SessionId id, {required bool pinned});
+
+  /// Marks the chat read or unread.
+  Future<void> mark(SessionId id, {required bool unread});
+
+  /// Removes the chat with all that was said.
+  Future<void> delete(SessionId id);
+}

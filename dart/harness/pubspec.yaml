@@ -9,6 +9,8 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
+  allied_harness_api:
+    path: ../harness_api
   allied_remote:
     path: ../remote
   allied_ui:
