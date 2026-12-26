@@ -1063,6 +1063,12 @@ abstract class HarnessLocalizations {
   /// In en, this message translates to:
   /// **'You skipped this question.'**
   String get youSkipped;
+
+  /// No description provided for @linkNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'This link does not open on the phone.'**
+  String get linkNotOpened;
 }
 
 class _HarnessLocalizationsDelegate

@@ -160,5 +160,6 @@
   "beginWith": "Bắt đầu với",
   "about": "Về",
   "skip": "Bỏ qua",
-  "youSkipped": "Bạn đã bỏ qua câu hỏi này."
+  "youSkipped": "Bạn đã bỏ qua câu hỏi này.",
+  "linkNotOpened": "Liên kết này không mở được trên điện thoại."
 }

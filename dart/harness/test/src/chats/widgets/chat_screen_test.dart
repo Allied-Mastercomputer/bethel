@@ -14,8 +14,10 @@ void main() {
   late FakeChats chats;
   late Talk talk;
   late ChatViewModel chat;
+  late List<String> opened;
 
   setUp(() {
+    opened = [];
     chats = FakeChats();
     talk = Talk(chats);
     chat = ChatViewModel(
@@ -50,7 +52,13 @@ void main() {
         textScale: textScale,
         child: ChatScreen(
           chat: chat,
-          config: const ChatsConfig(placeholder: 'Write'),
+          config: ChatsConfig(
+            placeholder: 'Write',
+            openLink: (address) async {
+              opened.add(address);
+              return address.startsWith('https:');
+            },
+          ),
           detailsOf: (row) => ChatDetailsViewModel(row, chats: chats),
           onBack: () {},
           onOpen: (_) {},
@@ -170,6 +178,25 @@ void main() {
     await rest(tester);
     expect(find.text('You skipped this question.'), findsOneWidget);
     expect(find.byType(Composer), findsOneWidget);
+  });
+
+  testWidgets('a link opens, and one that does not is told', (tester) async {
+    await show(tester, const [
+      SessionEventPrompt(text: 'go'),
+      SessionEventText(text: '[site](https://example.com/a)\n\n[file](a.md)'),
+      SessionEventTurnEnd(outcome: TurnOutcomeDone()),
+    ]);
+    const told = 'This link does not open on the phone.';
+    await tester.tapOnText(find.textRange.ofSubstring('site'));
+    await rest(tester);
+    expect(find.text(told), findsNothing);
+    await tester.tapOnText(find.textRange.ofSubstring('file'));
+    await rest(tester);
+    expect(opened, ['https://example.com/a', 'a.md']);
+    expect(find.text(told), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10));
+    await rest(tester);
+    expect(find.text(told), findsNothing);
   });
 
   testWidgets('a long press on send asks how', (tester) async {

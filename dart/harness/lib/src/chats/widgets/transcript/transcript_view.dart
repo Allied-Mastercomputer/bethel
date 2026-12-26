@@ -15,13 +15,21 @@ import 'package:flutter/widgets.dart';
 /// What was said in [chat], and what is on its way.
 class TranscriptView extends StatefulWidget {
   /// The transcript of [chat].
-  const new({required this.chat, required this.config, super.key});
+  const new({
+    required this.chat,
+    required this.config,
+    required this.onOpenLink,
+    super.key,
+  });
 
   /// The chat.
   final ChatViewModel chat;
 
   /// The app's words.
   final ChatsConfig config;
+
+  /// Opens the address of a link.
+  final ValueChanged<String> onOpenLink;
 
   @override
   State<TranscriptView> createState() => _TranscriptViewState();
@@ -91,7 +99,11 @@ class _TranscriptViewState extends State<TranscriptView> {
           sender: MessageSender.user,
           child: Text(text),
         ),
-        PartItem() => PartView(item: item, config: widget.config),
+        PartItem() => PartView(
+          item: item,
+          config: widget.config,
+          onOpenLink: widget.onOpenLink,
+        ),
         ChangesItem(:final changes) => ChangesView(changes: changes),
         EndItem(:final turn) => TurnEnd(
           turn: turn,

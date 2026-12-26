@@ -9,13 +9,21 @@ import 'package:flutter/widgets.dart';
 /// One thing the agent did, as the transcript shows it.
 class PartView extends StatelessWidget {
   /// The view of [item].
-  const new({required this.item, required this.config, super.key});
+  const new({
+    required this.item,
+    required this.config,
+    required this.onOpenLink,
+    super.key,
+  });
 
   /// What it did.
   final PartItem item;
 
   /// The app's words.
   final ChatsConfig config;
+
+  /// Opens the address of a link.
+  final ValueChanged<String> onOpenLink;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +42,7 @@ class PartView extends StatelessWidget {
         child: Markdown(
           text: text,
           streaming: item.live,
-          onOpenLink: config.onOpenLink,
+          onOpenLink: onOpenLink,
           copyLabel: texts.copy,
           copiedLabel: texts.copied,
         ),

@@ -1,3 +1,4 @@
+import 'package:allied_harness/src/chats/data/link_browser.dart';
 import 'package:flutter/widgets.dart';
 
 /// A first message the app offers for a new chat.
@@ -21,7 +22,7 @@ class ChatsConfig {
     required this.placeholder,
     this.toolLabel = _asIs,
     this.openings = const [],
-    this.onOpenLink,
+    this.openLink = openInBrowser,
   });
 
   /// What to write, shown in the empty composer.
@@ -33,8 +34,8 @@ class ChatsConfig {
   /// The first messages offered for a new chat.
   final List<ChatOpening> openings;
 
-  /// Opens a link of an answer; without it links do nothing.
-  final ValueChanged<String>? onOpenLink;
+  /// Opens the address of a link in an answer; false when it does not open.
+  final Future<bool> Function(String address) openLink;
 
   static String _asIs(String tool) => tool;
 }

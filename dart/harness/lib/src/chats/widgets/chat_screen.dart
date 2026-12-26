@@ -12,7 +12,7 @@ import 'package:allied_ui/allied_ui.dart';
 import 'package:flutter/widgets.dart';
 
 /// One chat: what was said, and the foot to answer from.
-class ChatScreen extends StatelessWidget {
+class ChatScreen extends StatefulWidget {
   /// The screen of [chat].
   const new({
     required this.chat,
@@ -46,20 +46,34 @@ class ChatScreen extends StatelessWidget {
   /// What lasts, under the top bar: the connection is lost.
   final Widget? banner;
 
+  @override
+  State<ChatScreen> createState() => _ChatScreenState();
+}
+
+class _ChatScreenState extends State<ChatScreen> {
+  bool _linkFailed = false;
+
+  Future<void> _openLink(String address) async {
+    final opened = await widget.config.openLink(address);
+    if (mounted && !opened) setState(() => _linkFailed = true);
+  }
+
   Future<void> _details(BuildContext context, SessionRow row) async {
-    final details = detailsOf(row);
+    final details = widget.detailsOf(row);
     await showBottomSheet<void>(
       context: context,
       closeLabel: HarnessLocalizations.of(context).close,
-      builder: (_) => ChatDetailsSheet(details: details, onForked: onOpen),
+      builder: (_) =>
+          ChatDetailsSheet(details: details, onForked: widget.onOpen),
     );
     details.dispose();
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: chat,
+    listenable: widget.chat,
     builder: (context, _) {
+      final ChatScreen(:chat, :config, :place) = widget;
       final texts = HarnessLocalizations.of(context);
       final row = chat.chat?.row;
       final details = row == null
@@ -78,7 +92,7 @@ class ChatScreen extends StatelessWidget {
           title: chat.title,
           detail: detail.isEmpty ? null : detail,
           leaveLabel: texts.back,
-          onLeave: onBack,
+          onLeave: widget.onBack,
           actions: [
             Button.icon(
               icon: const Icon(LucideIcons.ellipsis),
@@ -87,19 +101,29 @@ class ChatScreen extends StatelessWidget {
             ),
           ],
         ),
-        banner: banner,
+        banner: widget.banner,
         toast: chat.refused
             ? MobileToast(
                 message: texts.actionFailed,
                 status: RunStatus.error,
                 onDone: chat.forgive,
               )
+            : _linkFailed
+            ? MobileToast(
+                message: texts.linkNotOpened,
+                status: RunStatus.error,
+                onDone: () => setState(() => _linkFailed = false),
+              )
             : null,
         bottom: details == null
             ? null
             : ChatDock(chat: chat, config: config, onDetails: details),
         body: row != null
-            ? TranscriptView(chat: chat, config: config)
+            ? TranscriptView(
+                chat: chat,
+                config: config,
+                onOpenLink: (address) => unawaited(_openLink(address)),
+              )
             : chat.lost
             ? EmptyState(title: texts.chatLost, hint: texts.chatLostHint)
             : Center(child: Spinner(label: texts.loading)),

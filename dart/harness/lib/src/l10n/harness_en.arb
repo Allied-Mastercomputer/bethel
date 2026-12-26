@@ -366,5 +366,6 @@
   "beginWith": "Begin with",
   "about": "About",
   "skip": "Skip",
-  "youSkipped": "You skipped this question."
+  "youSkipped": "You skipped this question.",
+  "linkNotOpened": "This link does not open on the phone."
 }

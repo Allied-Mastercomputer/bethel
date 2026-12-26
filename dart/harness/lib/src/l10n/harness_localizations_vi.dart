@@ -556,4 +556,7 @@ class HarnessLocalizationsVi extends HarnessLocalizations {
 
   @override
   String get youSkipped => 'Bạn đã bỏ qua câu hỏi này.';
+
+  @override
+  String get linkNotOpened => 'Liên kết này không mở được trên điện thoại.';
 }

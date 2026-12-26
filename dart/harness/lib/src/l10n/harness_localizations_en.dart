@@ -578,4 +578,7 @@ class HarnessLocalizationsEn extends HarnessLocalizations {
 
   @override
   String get youSkipped => 'You skipped this question.';
+
+  @override
+  String get linkNotOpened => 'This link does not open on the phone.';
 }
