@@ -24,6 +24,8 @@ interface Sent<M extends CommandName> {
 interface BaseOptions<M extends CommandName> {
   /** The queries the command changed, refetched once it succeeds. */
   readonly invalidates?: (params: CommandParams<M>, result: Result<M>) => readonly QueryKey[];
+  /** The caller shows a failure itself, so no toast repeats it. */
+  readonly showsFailure?: boolean;
 }
 
 /**
@@ -47,10 +49,11 @@ export function useCommand<M extends CommandName>(method: M, ...[options]: Optio
   const { client, kinds } = useApi();
   const ask = useContext(ConfirmContext);
   const queryClient = useQueryClient();
-  const { invalidates, confirm } = (options ?? {}) as BaseOptions<M> & {
+  const { invalidates, showsFailure = false, confirm } = (options ?? {}) as BaseOptions<M> & {
     readonly confirm?: (params: CommandParams<M>) => ConfirmText;
   };
   const mutation = useMutation<Result<M>, Error, Sent<M>>({
+    meta: { showsFailure },
     mutationFn: ({ params, requestId }) =>
       client.call(method, { ...params, request_id: requestId } as Params<M>),
     onSuccess: async (result, { params }) => {

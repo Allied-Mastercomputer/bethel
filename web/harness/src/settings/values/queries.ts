@@ -14,5 +14,8 @@ export function useSettings(workspace: string | undefined) {
 
 /** Changes settings in one layer; the models may move with them. */
 export function useSetSettings() {
-  return useCommand("harness/settings/set", { invalidates: () => [keys.settings.all(), keys.model.all()] });
+  return useCommand("harness/settings/set", {
+    invalidates: () => [keys.settings.all(), keys.model.all()],
+    showsFailure: true,
+  });
 }

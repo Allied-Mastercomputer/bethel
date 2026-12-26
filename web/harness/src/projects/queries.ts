@@ -29,16 +29,16 @@ export function useTrustReview(project: string) {
 const everything = () => [keys.project.all(), keys.model.all(), keys.settings.all()];
 const lists = () => [keys.project.list()];
 
-/** The commands on projects. */
+/** The commands on projects; whoever sends one shows its failure. */
 export function useProjectCommands() {
   return {
-    open: useCommand("harness/project/open", { invalidates: lists }),
-    rekey: useCommand("harness/project/rekey", { invalidates: lists }),
-    pin: useCommand("harness/project/pin", { invalidates: lists }),
-    archive: useCommand("harness/project/archive", { invalidates: lists }),
-    forget: useCommand("harness/project/forget", { invalidates: lists }),
-    forgetMissing: useCommand("harness/project/forget-missing", { invalidates: lists }),
-    untrust: useCommand("harness/project/untrust", { invalidates: everything }),
+    open: useCommand("harness/project/open", { invalidates: lists, showsFailure: true }),
+    rekey: useCommand("harness/project/rekey", { invalidates: lists, showsFailure: true }),
+    pin: useCommand("harness/project/pin", { invalidates: lists, showsFailure: true }),
+    archive: useCommand("harness/project/archive", { invalidates: lists, showsFailure: true }),
+    forget: useCommand("harness/project/forget", { invalidates: lists, showsFailure: true }),
+    forgetMissing: useCommand("harness/project/forget-missing", { invalidates: lists, showsFailure: true }),
+    untrust: useCommand("harness/project/untrust", { invalidates: everything, showsFailure: true }),
   };
 }
 
@@ -47,6 +47,7 @@ export function useTrustProject(name: string) {
   const { t } = useI18n();
   return useCommand("harness/project/trust", {
     invalidates: everything,
+    showsFailure: true,
     confirm: () => ({
       title: t("projects.trust.title", { name }),
       description: t("projects.trust.confirm"),

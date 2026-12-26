@@ -56,8 +56,8 @@ const everything = () => [keys.model.all()];
 /** The commands that change the settings. */
 export function useModelCommands() {
   return {
-    setRunner: useCommand("harness/model/set-runner", { invalidates: everything }),
-    setRoute: useCommand("harness/model/set-route", { invalidates: everything }),
-    useProfile: useCommand("harness/model/use-profile", { invalidates: everything }),
+    setRunner: useCommand("harness/model/set-runner", { invalidates: everything, showsFailure: true }),
+    setRoute: useCommand("harness/model/set-route", { invalidates: everything, showsFailure: true }),
+    useProfile: useCommand("harness/model/use-profile", { invalidates: everything, showsFailure: true }),
   };
 }
