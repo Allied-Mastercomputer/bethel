@@ -1,5 +1,5 @@
 //! The generated parts of `web/harness` (`src/gen`: the TypeScript types and the method table of the groups its screens
-//! use: sessions, models, projects, settings, runs, changes and the search, with nothing of a harness's own beside them;
+//! use: sessions, models, projects, settings, runs, changes, the search and the logs, with nothing of a harness's own beside them;
 //! `fixtures`: their examples) are what the contract crates make today.
 //! `AM_HARNESS_WEB_BLESS=1` rewrites them (and drops the files no longer made); read the diff before committing it.
 
@@ -24,7 +24,8 @@ fn register<R: Register>(registry: R) -> R {
     let registry = am_settings_api::register(am_project_api::register(registry));
     let registry = am_run_api::register::<am_run_api::Plain, _>(registry);
     let registry = am_changes_api::register::<am_changes_api::PlainChanges, _>(registry);
-    am_search_api::register::<am_search_api::PlainKind, _>(registry)
+    let registry = am_search_api::register::<am_search_api::PlainKind, _>(registry);
+    am_system_api::register_logs::<am_system_api::PlainLog, _>(registry)
 }
 
 /// `<name>.ts`: the codes the methods of a group add to the wire's own, as a string union.

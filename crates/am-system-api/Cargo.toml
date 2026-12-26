@@ -1,6 +1,6 @@
 [package]
 name = "am-system-api"
-description = "The handshake of a harness API: which host answers and which version of the wire it speaks"
+description = "The system contract of a harness API: which host answers, which version of the wire it speaks, and its logs as they grow"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,9 +9,13 @@ repository.workspace = true
 
 [dependencies]
 am-remote = { path = "../am-remote", features = ["ts"] }
+am-session-api = { path = "../am-session-api" }
 schemars.workspace = true
 serde.workspace = true
 ts-rs.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
 
 [lints]
 workspace = true

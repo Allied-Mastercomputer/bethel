@@ -4,6 +4,8 @@ import type { ChangeItem } from "./ChangeItem.ts";
 import type { ChangeNothing } from "./ChangeNothing.ts";
 import type { ChangesFollowParams } from "./ChangesFollowParams.ts";
 import type { Kind } from "./Kind.ts";
+import type { LogItem } from "./LogItem.ts";
+import type { LogParams } from "./LogParams.ts";
 import type { ModelChanged } from "./ModelChanged.ts";
 import type { ModelExplain } from "./ModelExplain.ts";
 import type { ModelExplainParams } from "./ModelExplainParams.ts";
@@ -24,6 +26,7 @@ import type { ModelUseProfileParams } from "./ModelUseProfileParams.ts";
 import type { Page } from "./Page.ts";
 import type { PageRequest } from "./PageRequest.ts";
 import type { PlainKind } from "./PlainKind.ts";
+import type { PlainLog } from "./PlainLog.ts";
 import type { ProjectArchiveParams } from "./ProjectArchiveParams.ts";
 import type { ProjectForgetMissingParams } from "./ProjectForgetMissingParams.ts";
 import type { ProjectForgetParams } from "./ProjectForgetParams.ts";
@@ -261,4 +264,6 @@ export type Streams = {
   "harness/run/follow": { params: RunFollowParams; item: RunFollowItem<RunNothing, RunNothing, RunNothing>; uplink: never };
   /** Follows a session as it goes. */
   "harness/session/follow": { params: SessionFollowParams; item: SessionFollowItem; uplink: never };
+  /** Follows a log of the host: its last lines first, then what is added, until the client closes the stream. */
+  "harness/system/logs": { params: LogParams<PlainLog>; item: LogItem; uplink: never };
 };

@@ -1,0 +1,77 @@
+{
+  "scripts": [
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "lines": [
+              "2026-12-26T08:00:01 serving on http://127.0.0.1:7000",
+              "2026-12-26T08:12:40 garden opened"
+            ],
+            "more": true,
+            "type": "snapshot"
+          }
+        },
+        {
+          "seq": 2,
+          "value": {
+            "lines": [
+              "2026-12-26T08:19:02 run-7: the notes folder cannot be read"
+            ],
+            "type": "lines"
+          }
+        },
+        {
+          "seq": 3,
+          "value": {
+            "lines": [
+              "2026-12-26T09:00:00 serving on http://127.0.0.1:7000"
+            ],
+            "more": false,
+            "type": "snapshot"
+          }
+        }
+      ],
+      "name": "daemon",
+      "params": {
+        "lines": 2,
+        "log": "daemon"
+      }
+    },
+    {
+      "ending": {
+        "type": "open"
+      },
+      "items": [
+        {
+          "seq": 1,
+          "value": {
+            "lines": [],
+            "more": false,
+            "type": "snapshot"
+          }
+        },
+        {
+          "seq": 2,
+          "value": {
+            "lines": [
+              "2026-12-26T08:30:00 job 7 started",
+              "2026-12-26T08:30:04 job 7 done"
+            ],
+            "type": "lines"
+          }
+        }
+      ],
+      "name": "of-a-workspace",
+      "params": {
+        "log": "jobs",
+        "workspace": "garden"
+      }
+    }
+  ],
+  "stream": "harness/system/logs"
+}

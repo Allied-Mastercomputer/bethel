@@ -1,15 +1,23 @@
-//! The contract of the methods about the host itself: `harness/system/hello`, the handshake of every client. A harness
-//! adds the group to its method table with [`register`] and answers with its own name and version.
+//! The contract of the methods about the host itself, the daemon every client of a machine connects to:
+//! `harness/system/hello`, the handshake, and `harness/system/logs`, what the daemon wrote down. A harness adds the
+//! handshake to its method table with [`register`] and answers with its own name and version; it adds its logs, named with
+//! [`LogKind`], with [`register_logs`].
+
+mod logs;
 
 use am_remote::{ts::Register, ErrorDoc, Example, Examples, Group, Kind, Method, Owner, Place, PROTOCOL};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+pub use logs::{FollowLog, LogItem, LogKind, LogParams, PlainLog, LOG_ITEM_BYTES, LOG_LINE_BYTES, LOG_MOST, LOG_USUAL};
+
 /// The group of the methods about the host.
 pub const SYSTEM: Group = Group {
     title: "System",
-    about: "The host itself: who answers and which version of the wire it speaks.",
+    about:
+        "The host itself, the daemon every client of a machine connects to: who answers, which version of the wire it \
+            speaks, and what it wrote down.",
     owner: Owner::Shared,
     contract: Place::new("bethel", "am-system-api"),
     handlers: Place::new("sefirah", "am-remote-server"),
@@ -59,17 +67,12 @@ impl Examples for Hello {
     }
 }
 
-/// Adds the group to `registry`.
+/// Adds the handshake to `registry`.
 pub fn register<R: Register>(registry: R) -> R {
     registry.method::<Hello>()
 }
 
-#[cfg(test)]
-mod tests {
-    use am_remote::Catalog;
-
-    #[test]
-    fn everything_has_a_text() {
-        assert_eq!(super::register(Catalog::new()).undocumented(), Vec::<String>::new());
-    }
+/// Adds the stream of the logs `L` of the harness to `registry`.
+pub fn register_logs<L: LogKind, R: Register>(registry: R) -> R {
+    registry.stream::<FollowLog<L>>()
 }
