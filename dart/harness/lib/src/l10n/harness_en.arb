@@ -213,5 +213,156 @@
         "type": "int"
       }
     }
-  }
+  },
+  "close": "Close",
+  "chatDetails": "Chat details",
+  "send": "Send",
+  "stop": "Stop",
+  "toEnd": "Go to the end",
+  "copy": "Copy",
+  "copied": "Copied",
+  "working": "It works",
+  "thinking": "Thinking",
+  "thought": "Its thinking",
+  "toolInput": "Asked for",
+  "toolOutput": "While it ran",
+  "toolResult": "Result",
+  "filesChanged": "{count, plural, =1{1 file changed} other{{count} files changed}}",
+  "@filesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "linesUnchanged": "{count, plural, =1{1 line unchanged} other{{count} lines unchanged}}",
+  "@linesUnchanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lineAdded": "Added",
+  "lineRemoved": "Removed",
+  "turnFailed": "The answer could not be finished",
+  "turnStopped": "Stopped.",
+  "notSent": "Not sent.",
+  "sendAgain": "Send again",
+  "discard": "Discard",
+  "approvalTitle": "May it run {name}?",
+  "@approvalTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allowOnce": "Allow once",
+  "allowAlways": "Allow for this chat",
+  "decline": "Decline",
+  "youAllowed": "You allowed {name}.",
+  "@youAllowed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youDeclined": "You declined {name}.",
+  "@youDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "questionTitle": "A question",
+  "answers": "Answers",
+  "ownAnswer": "Your own answer",
+  "ownAnswerHint": "Or in your own words",
+  "answerAction": "Answer",
+  "later": "Later",
+  "requestsWait": "{count, plural, =1{1 request waits for you} other{{count} requests wait for you}}",
+  "@requestsWait": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sendHow": "Send it how?",
+  "steer": "Steer",
+  "steerHint": "It reads this at its next step",
+  "interrupt": "Interrupt and send",
+  "interruptHint": "Stops the turn, handles this first",
+  "queue": "Queue",
+  "queueHint": "Sends after this turn",
+  "queueTitle": "Sent after this turn",
+  "queuedPrompt": "A prompt that waits",
+  "sendNow": "Send now",
+  "edit": "Edit",
+  "earlierInQueue": "Earlier",
+  "laterInQueue": "Later",
+  "remove": "Remove",
+  "save": "Save",
+  "chatLost": "This chat cannot be shown",
+  "chatLostHint": "It may have been deleted on another device.",
+  "model": "Model",
+  "effort": "Thinking",
+  "mode": "Mode",
+  "byDefault": "Default",
+  "effortLow": "Low",
+  "effortMedium": "Medium",
+  "effortHigh": "High",
+  "modeAsk": "Ask first",
+  "modeAskHint": "Asks before every change",
+  "modePlan": "Plan first",
+  "modePlanHint": "Only proposes",
+  "modeAuto": "On its own",
+  "modeAutoHint": "Changes what the rules allow",
+  "context": "Context",
+  "contextOf": "{percent} of {limit}",
+  "@contextOf": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "spent": "Spent",
+  "turns": "{count, plural, =1{1 turn} other{{count} turns}}",
+  "@turns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tokensUsed": "{amount} tokens",
+  "@tokensUsed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fork": "Fork from here",
+  "forkTitle": "Fork this chat",
+  "forkInitial": "{title} (fork)",
+  "@forkInitial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "rename": "Rename",
+  "chatName": "Name",
+  "newChatHint": "The chat is kept once you send something.",
+  "beginWith": "Begin with",
+  "about": "About"
 }

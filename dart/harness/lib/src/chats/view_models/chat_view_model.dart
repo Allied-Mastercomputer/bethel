@@ -36,6 +36,9 @@ class ChatViewModel extends ChangeNotifier {
   Conversation? _chat;
   List<SentPrompt> _sent = const [];
 
+  /// The requests the person put off.
+  final Set<int> _later = {};
+
   /// The requests whose answer is on its way.
   final Set<int> _answering = {};
   bool _lost = false;
@@ -70,8 +73,26 @@ class ChatViewModel extends ChangeNotifier {
   /// What is written and not sent.
   String get draft => _drafts.of(id);
 
-  /// The request the person answers now; the others wait behind it.
-  Part? get request => transcript.waiting.firstOrNull;
+  /// The request the person answers now: the first that waits and was not put
+  /// off.
+  Part? get request => transcript.waiting
+      .where((part) => !_later.contains(part.seq))
+      .firstOrNull;
+
+  /// How many requests wait, put off or not.
+  int get waiting => transcript.waiting.length;
+
+  /// Puts [part] off without answering; the agent goes on waiting.
+  void putOff(Part part) {
+    _later.add(part.seq);
+    _tell();
+  }
+
+  /// Brings back what was put off.
+  void takeUp() {
+    _later.clear();
+    _tell();
+  }
 
   /// Whether the answer to [part] is on its way.
   bool isAnswering(Part part) => _answering.contains(part.seq);
@@ -184,6 +205,20 @@ class ChatViewModel extends ChangeNotifier {
   /// Sends a prompt that waits now.
   Future<void> sendQueued(QueuedPrompt prompt) =>
       _act(() => _chats.sendQueued(id, prompt.id));
+
+  /// Lets the prompt before or after [prompt] change places with it.
+  Future<void> moveQueued(QueuedPrompt prompt, {required bool later}) {
+    final at = queue.indexWhere((other) => other.id == prompt.id);
+    final before = later ? at + 2 : at - 1;
+    if (at < 0 || before < 0) return Future.value();
+    return _act(
+      () => _chats.moveQueued(
+        id,
+        prompt.id,
+        before: before < queue.length ? queue[before].id : null,
+      ),
+    );
+  }
 
   /// Drops a prompt that waits.
   Future<void> removeQueued(QueuedPrompt prompt) =>

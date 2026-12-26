@@ -46,6 +46,9 @@ abstract interface class ChatRepository {
   /// Sends a prompt that waits now.
   Future<void> sendQueued(SessionId id, QueueId prompt);
 
+  /// Puts a prompt that waits before the prompt [before]; last without one.
+  Future<void> moveQueued(SessionId id, QueueId prompt, {QueueId? before});
+
   /// Drops a prompt that waits.
   Future<void> removeQueued(SessionId id, QueueId prompt);
 

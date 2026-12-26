@@ -120,6 +120,17 @@ class ChatRepositoryRemote implements ChatRepository {
   );
 
   @override
+  Future<void> moveQueued(SessionId id, QueueId prompt, {QueueId? before}) =>
+      _sessions.queueMove(
+        SessionQueueMoveParams(
+          session: id,
+          id: prompt,
+          before: before,
+          requestId: _once(),
+        ),
+      );
+
+  @override
   Future<void> removeQueued(SessionId id, QueueId prompt) =>
       _sessions.queueRemove(
         SessionQueueRemoveParams(session: id, id: prompt, requestId: _once()),

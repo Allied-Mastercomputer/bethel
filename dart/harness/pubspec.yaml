@@ -18,6 +18,7 @@ dependencies:
       url: https://github.com/Allied-Mastercomputer/roselle.git
       path: design/flutter/ui
       ref: v0.15.0
+  characters: any
   dartssh2: ^4.5.0
   file_selector: ^1.0.3
   flutter:

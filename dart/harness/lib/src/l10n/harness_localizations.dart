@@ -583,6 +583,474 @@ abstract class HarnessLocalizations {
   /// In en, this message translates to:
   /// **'{number} h ago'**
   String hoursAgo(int number);
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @chatDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat details'**
+  String get chatDetails;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @toEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the end'**
+  String get toEnd;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @working.
+  ///
+  /// In en, this message translates to:
+  /// **'It works'**
+  String get working;
+
+  /// No description provided for @thinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking'**
+  String get thinking;
+
+  /// No description provided for @thought.
+  ///
+  /// In en, this message translates to:
+  /// **'Its thinking'**
+  String get thought;
+
+  /// No description provided for @toolInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for'**
+  String get toolInput;
+
+  /// No description provided for @toolOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'While it ran'**
+  String get toolOutput;
+
+  /// No description provided for @toolResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get toolResult;
+
+  /// No description provided for @filesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file changed} other{{count} files changed}}'**
+  String filesChanged(int count);
+
+  /// No description provided for @linesUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 line unchanged} other{{count} lines unchanged}}'**
+  String linesUnchanged(int count);
+
+  /// No description provided for @lineAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get lineAdded;
+
+  /// No description provided for @lineRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get lineRemoved;
+
+  /// No description provided for @turnFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer could not be finished'**
+  String get turnFailed;
+
+  /// No description provided for @turnStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped.'**
+  String get turnStopped;
+
+  /// No description provided for @notSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent.'**
+  String get notSent;
+
+  /// No description provided for @sendAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get sendAgain;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @approvalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'May it run {name}?'**
+  String approvalTitle(String name);
+
+  /// No description provided for @allowOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow once'**
+  String get allowOnce;
+
+  /// No description provided for @allowAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow for this chat'**
+  String get allowAlways;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @youAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You allowed {name}.'**
+  String youAllowed(String name);
+
+  /// No description provided for @youDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'You declined {name}.'**
+  String youDeclined(String name);
+
+  /// No description provided for @questionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A question'**
+  String get questionTitle;
+
+  /// No description provided for @answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get answers;
+
+  /// No description provided for @ownAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own answer'**
+  String get ownAnswer;
+
+  /// No description provided for @ownAnswerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or in your own words'**
+  String get ownAnswerHint;
+
+  /// No description provided for @answerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get answerAction;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @requestsWait.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 request waits for you} other{{count} requests wait for you}}'**
+  String requestsWait(int count);
+
+  /// No description provided for @sendHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it how?'**
+  String get sendHow;
+
+  /// No description provided for @steer.
+  ///
+  /// In en, this message translates to:
+  /// **'Steer'**
+  String get steer;
+
+  /// No description provided for @steerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It reads this at its next step'**
+  String get steerHint;
+
+  /// No description provided for @interrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'Interrupt and send'**
+  String get interrupt;
+
+  /// No description provided for @interruptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops the turn, handles this first'**
+  String get interruptHint;
+
+  /// No description provided for @queue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get queue;
+
+  /// No description provided for @queueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends after this turn'**
+  String get queueHint;
+
+  /// No description provided for @queueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent after this turn'**
+  String get queueTitle;
+
+  /// No description provided for @queuedPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'A prompt that waits'**
+  String get queuedPrompt;
+
+  /// No description provided for @sendNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Send now'**
+  String get sendNow;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @earlierInQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get earlierInQueue;
+
+  /// No description provided for @laterInQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get laterInQueue;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @chatLost.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat cannot be shown'**
+  String get chatLost;
+
+  /// No description provided for @chatLostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted on another device.'**
+  String get chatLostHint;
+
+  /// No description provided for @model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get model;
+
+  /// No description provided for @effort.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking'**
+  String get effort;
+
+  /// No description provided for @mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get mode;
+
+  /// No description provided for @byDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get byDefault;
+
+  /// No description provided for @effortLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get effortLow;
+
+  /// No description provided for @effortMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get effortMedium;
+
+  /// No description provided for @effortHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get effortHigh;
+
+  /// No description provided for @modeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask first'**
+  String get modeAsk;
+
+  /// No description provided for @modeAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks before every change'**
+  String get modeAskHint;
+
+  /// No description provided for @modePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan first'**
+  String get modePlan;
+
+  /// No description provided for @modePlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only proposes'**
+  String get modePlanHint;
+
+  /// No description provided for @modeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'On its own'**
+  String get modeAuto;
+
+  /// No description provided for @modeAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes what the rules allow'**
+  String get modeAutoHint;
+
+  /// No description provided for @context.
+  ///
+  /// In en, this message translates to:
+  /// **'Context'**
+  String get context;
+
+  /// No description provided for @contextOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of {limit}'**
+  String contextOf(String percent, String limit);
+
+  /// No description provided for @spent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get spent;
+
+  /// No description provided for @turns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 turn} other{{count} turns}}'**
+  String turns(int count);
+
+  /// No description provided for @tokensUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} tokens'**
+  String tokensUsed(String amount);
+
+  /// No description provided for @fork.
+  ///
+  /// In en, this message translates to:
+  /// **'Fork from here'**
+  String get fork;
+
+  /// No description provided for @forkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fork this chat'**
+  String get forkTitle;
+
+  /// No description provided for @forkInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} (fork)'**
+  String forkInitial(String title);
+
+  /// No description provided for @rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get rename;
+
+  /// No description provided for @chatName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get chatName;
+
+  /// No description provided for @newChatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat is kept once you send something.'**
+  String get newChatHint;
+
+  /// No description provided for @beginWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin with'**
+  String get beginWith;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get about;
 }
 
 class _HarnessLocalizationsDelegate

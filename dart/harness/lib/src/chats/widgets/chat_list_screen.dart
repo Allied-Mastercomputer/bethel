@@ -50,7 +50,7 @@ class ChatListScreen extends StatelessWidget {
           large: true,
           actions: [
             Button.icon(
-              icon: const Icon(LucideIcons.squarePen),
+              icon: const Icon(LucideIcons.plus),
               label: texts.newChat,
               onPressed: onNew,
             ),

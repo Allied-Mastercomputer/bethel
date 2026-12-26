@@ -122,6 +122,10 @@ class FakeChats implements ChatRepository {
       _ask('send ${id.value} ${prompt.value}');
 
   @override
+  Future<void> moveQueued(SessionId id, QueueId prompt, {QueueId? before}) =>
+      _ask('move ${id.value} ${prompt.value} ${before?.value}');
+
+  @override
   Future<void> removeQueued(SessionId id, QueueId prompt) =>
       _ask('unqueue ${id.value} ${prompt.value}');
 

@@ -294,4 +294,282 @@ class HarnessLocalizationsEn extends HarnessLocalizations {
   String hoursAgo(int number) {
     return '$number h ago';
   }
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get chatDetails => 'Chat details';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get toEnd => 'Go to the end';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get working => 'It works';
+
+  @override
+  String get thinking => 'Thinking';
+
+  @override
+  String get thought => 'Its thinking';
+
+  @override
+  String get toolInput => 'Asked for';
+
+  @override
+  String get toolOutput => 'While it ran';
+
+  @override
+  String get toolResult => 'Result';
+
+  @override
+  String filesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files changed',
+      one: '1 file changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String linesUnchanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines unchanged',
+      one: '1 line unchanged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lineAdded => 'Added';
+
+  @override
+  String get lineRemoved => 'Removed';
+
+  @override
+  String get turnFailed => 'The answer could not be finished';
+
+  @override
+  String get turnStopped => 'Stopped.';
+
+  @override
+  String get notSent => 'Not sent.';
+
+  @override
+  String get sendAgain => 'Send again';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String approvalTitle(String name) {
+    return 'May it run $name?';
+  }
+
+  @override
+  String get allowOnce => 'Allow once';
+
+  @override
+  String get allowAlways => 'Allow for this chat';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String youAllowed(String name) {
+    return 'You allowed $name.';
+  }
+
+  @override
+  String youDeclined(String name) {
+    return 'You declined $name.';
+  }
+
+  @override
+  String get questionTitle => 'A question';
+
+  @override
+  String get answers => 'Answers';
+
+  @override
+  String get ownAnswer => 'Your own answer';
+
+  @override
+  String get ownAnswerHint => 'Or in your own words';
+
+  @override
+  String get answerAction => 'Answer';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String requestsWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests wait for you',
+      one: '1 request waits for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sendHow => 'Send it how?';
+
+  @override
+  String get steer => 'Steer';
+
+  @override
+  String get steerHint => 'It reads this at its next step';
+
+  @override
+  String get interrupt => 'Interrupt and send';
+
+  @override
+  String get interruptHint => 'Stops the turn, handles this first';
+
+  @override
+  String get queue => 'Queue';
+
+  @override
+  String get queueHint => 'Sends after this turn';
+
+  @override
+  String get queueTitle => 'Sent after this turn';
+
+  @override
+  String get queuedPrompt => 'A prompt that waits';
+
+  @override
+  String get sendNow => 'Send now';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get earlierInQueue => 'Earlier';
+
+  @override
+  String get laterInQueue => 'Later';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get chatLost => 'This chat cannot be shown';
+
+  @override
+  String get chatLostHint => 'It may have been deleted on another device.';
+
+  @override
+  String get model => 'Model';
+
+  @override
+  String get effort => 'Thinking';
+
+  @override
+  String get mode => 'Mode';
+
+  @override
+  String get byDefault => 'Default';
+
+  @override
+  String get effortLow => 'Low';
+
+  @override
+  String get effortMedium => 'Medium';
+
+  @override
+  String get effortHigh => 'High';
+
+  @override
+  String get modeAsk => 'Ask first';
+
+  @override
+  String get modeAskHint => 'Asks before every change';
+
+  @override
+  String get modePlan => 'Plan first';
+
+  @override
+  String get modePlanHint => 'Only proposes';
+
+  @override
+  String get modeAuto => 'On its own';
+
+  @override
+  String get modeAutoHint => 'Changes what the rules allow';
+
+  @override
+  String get context => 'Context';
+
+  @override
+  String contextOf(String percent, String limit) {
+    return '$percent of $limit';
+  }
+
+  @override
+  String get spent => 'Spent';
+
+  @override
+  String turns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turns',
+      one: '1 turn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tokensUsed(String amount) {
+    return '$amount tokens';
+  }
+
+  @override
+  String get fork => 'Fork from here';
+
+  @override
+  String get forkTitle => 'Fork this chat';
+
+  @override
+  String forkInitial(String title) {
+    return '$title (fork)';
+  }
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get chatName => 'Name';
+
+  @override
+  String get newChatHint => 'The chat is kept once you send something.';
+
+  @override
+  String get beginWith => 'Begin with';
+
+  @override
+  String get about => 'About';
 }

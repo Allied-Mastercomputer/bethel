@@ -295,4 +295,259 @@ class HarnessLocalizationsVi extends HarnessLocalizations {
   String hoursAgo(int number) {
     return '$number giờ trước';
   }
+
+  @override
+  String get close => 'Đóng';
+
+  @override
+  String get chatDetails => 'Chi tiết cuộc trò chuyện';
+
+  @override
+  String get send => 'Gửi';
+
+  @override
+  String get stop => 'Dừng';
+
+  @override
+  String get toEnd => 'Xuống cuối';
+
+  @override
+  String get copy => 'Chép';
+
+  @override
+  String get copied => 'Đã chép';
+
+  @override
+  String get working => 'Đang làm việc';
+
+  @override
+  String get thinking => 'Đang suy nghĩ';
+
+  @override
+  String get thought => 'Suy nghĩ của nó';
+
+  @override
+  String get toolInput => 'Yêu cầu';
+
+  @override
+  String get toolOutput => 'Trong lúc chạy';
+
+  @override
+  String get toolResult => 'Kết quả';
+
+  @override
+  String filesChanged(int count) {
+    return '$count tệp đã đổi';
+  }
+
+  @override
+  String linesUnchanged(int count) {
+    return '$count dòng không đổi';
+  }
+
+  @override
+  String get lineAdded => 'Thêm';
+
+  @override
+  String get lineRemoved => 'Bớt';
+
+  @override
+  String get turnFailed => 'Chưa trả lời xong được';
+
+  @override
+  String get turnStopped => 'Đã dừng.';
+
+  @override
+  String get notSent => 'Chưa gửi được.';
+
+  @override
+  String get sendAgain => 'Gửi lại';
+
+  @override
+  String get discard => 'Bỏ';
+
+  @override
+  String approvalTitle(String name) {
+    return 'Cho phép chạy $name?';
+  }
+
+  @override
+  String get allowOnce => 'Cho phép lần này';
+
+  @override
+  String get allowAlways => 'Cho phép trong cuộc này';
+
+  @override
+  String get decline => 'Từ chối';
+
+  @override
+  String youAllowed(String name) {
+    return 'Bạn đã cho phép $name.';
+  }
+
+  @override
+  String youDeclined(String name) {
+    return 'Bạn đã từ chối $name.';
+  }
+
+  @override
+  String get questionTitle => 'Một câu hỏi';
+
+  @override
+  String get answers => 'Các câu trả lời';
+
+  @override
+  String get ownAnswer => 'Câu trả lời của bạn';
+
+  @override
+  String get ownAnswerHint => 'Hoặc viết theo ý bạn';
+
+  @override
+  String get answerAction => 'Trả lời';
+
+  @override
+  String get later => 'Để sau';
+
+  @override
+  String requestsWait(int count) {
+    return '$count yêu cầu đang chờ bạn';
+  }
+
+  @override
+  String get sendHow => 'Gửi theo cách nào?';
+
+  @override
+  String get steer => 'Chen vào';
+
+  @override
+  String get steerHint => 'Nó đọc tin này ở bước kế tiếp';
+
+  @override
+  String get interrupt => 'Ngắt rồi gửi';
+
+  @override
+  String get interruptHint => 'Dừng lượt đang chạy, làm việc này trước';
+
+  @override
+  String get queue => 'Xếp hàng';
+
+  @override
+  String get queueHint => 'Gửi sau lượt này';
+
+  @override
+  String get queueTitle => 'Gửi sau lượt này';
+
+  @override
+  String get queuedPrompt => 'Một tin đang chờ';
+
+  @override
+  String get sendNow => 'Gửi ngay';
+
+  @override
+  String get edit => 'Sửa';
+
+  @override
+  String get earlierInQueue => 'Đưa lên trước';
+
+  @override
+  String get laterInQueue => 'Đưa ra sau';
+
+  @override
+  String get remove => 'Bỏ';
+
+  @override
+  String get save => 'Lưu';
+
+  @override
+  String get chatLost => 'Không mở được cuộc trò chuyện này';
+
+  @override
+  String get chatLostHint => 'Có thể nó đã bị xóa trên thiết bị khác.';
+
+  @override
+  String get model => 'Mô hình';
+
+  @override
+  String get effort => 'Mức suy nghĩ';
+
+  @override
+  String get mode => 'Chế độ';
+
+  @override
+  String get byDefault => 'Mặc định';
+
+  @override
+  String get effortLow => 'Thấp';
+
+  @override
+  String get effortMedium => 'Vừa';
+
+  @override
+  String get effortHigh => 'Cao';
+
+  @override
+  String get modeAsk => 'Hỏi trước';
+
+  @override
+  String get modeAskHint => 'Hỏi trước mỗi thay đổi';
+
+  @override
+  String get modePlan => 'Lên kế hoạch trước';
+
+  @override
+  String get modePlanHint => 'Chỉ đề xuất';
+
+  @override
+  String get modeAuto => 'Tự làm';
+
+  @override
+  String get modeAutoHint => 'Tự thay đổi trong phạm vi được phép';
+
+  @override
+  String get context => 'Ngữ cảnh';
+
+  @override
+  String contextOf(String percent, String limit) {
+    return '$percent của $limit';
+  }
+
+  @override
+  String get spent => 'Đã dùng';
+
+  @override
+  String turns(int count) {
+    return '$count lượt';
+  }
+
+  @override
+  String tokensUsed(String amount) {
+    return '$amount token';
+  }
+
+  @override
+  String get fork => 'Tách nhánh từ đây';
+
+  @override
+  String get forkTitle => 'Tách cuộc trò chuyện này';
+
+  @override
+  String forkInitial(String title) {
+    return '$title (nhánh)';
+  }
+
+  @override
+  String get rename => 'Đổi tên';
+
+  @override
+  String get chatName => 'Tên';
+
+  @override
+  String get newChatHint =>
+      'Cuộc trò chuyện được lưu khi bạn gửi tin đầu tiên.';
+
+  @override
+  String get beginWith => 'Bắt đầu với';
+
+  @override
+  String get about => 'Về';
 }
