@@ -45,6 +45,7 @@ of [roselle](https://github.com/Allied-Mastercomputer/roselle) and
 |---|---|
 | `allied_remote` (`dart/remote`) | The Dart client of an `am-remote` API, for apps on phones: `RemoteClient` posts calls and follows streams over one WebSocket, asks the app for the address and the token at each connection, and goes on with its streams after a lost connection or a new start of the host. Its status tells what the connection does. No Flutter in it. |
 | `allied_harness_api` (`dart/harness_api`) | The types and calls of the shared groups in Dart, generated from `am-harness-api` by the same test as the types of `web/harness`. The package of a harness's own API exports it, so a type every harness has is one type in an app. |
+| `allied_harness` (`dart/harness`) | The phone screens every harness shares, in Flutter on `allied_ui`: finding the computer and connecting to it over SSH, the link that is kept and told when it fails, and the chats (list, transcript, composer, requests, queue, details, a new chat), in English and Vietnamese. An app gives its names and what it opens (`HarnessProfile`, `ChatsConfig`); the stand-ins for its tests are in `package:allied_harness/testing.dart`. |
 
 ## How it fits together
 

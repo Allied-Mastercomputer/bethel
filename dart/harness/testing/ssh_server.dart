@@ -38,6 +38,9 @@ class SshServer {
       Platform.environment['ALLIED_TEST_SSHD'] ??
       (throw StateError('ALLIED_TEST_SSHD names no sshd: use the dev shell'));
 
+  /// Where a session finds its commands: where the test finds them.
+  static String get _tools => Platform.environment['PATH']!;
+
   static Future<int> _freePort() async {
     final socket = await ServerSocket.bind('127.0.0.1', 0);
     final port = socket.port;
@@ -71,7 +74,7 @@ PidFile none
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 StrictModes no
-SetEnv XDG_STATE_HOME=$path/state SHELL=/bin/sh
+SetEnv XDG_STATE_HOME=$path/state SHELL=/bin/sh PATH=$_tools
 ''');
     _process = await Process.start(_program, [
       '-D',

@@ -183,6 +183,15 @@ in
       touch $out
     '';
 
+  # the phone screens every harness shares (dart/harness), in Flutter
+  flutter = import ./flutter.nix {
+    inherit pkgs name;
+    src = lib.fileset.toSource {
+      inherit root;
+      fileset = lib.fileset.unions [ ../dart ../web/harness/fixtures ];
+    };
+  };
+
   taplo = pkgs.runCommand "${name}-check-taplo" { nativeBuildInputs = [ pkgs.taplo ]; } ''
     cd ${src}
     taplo fmt --check

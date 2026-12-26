@@ -1,6 +1,6 @@
 name: allied_harness
 description: The screens and the connection every harness phone app shares.
-version: 0.0.0
+version: 0.1.0
 repository: https://github.com/Allied-Mastercomputer/bethel
 publish_to: none
 
