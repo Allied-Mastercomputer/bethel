@@ -169,10 +169,8 @@
   "chatArchived": "Đã lưu trữ cuộc trò chuyện",
   "undo": "Hoàn tác",
   "noArchived": "Chưa lưu trữ cuộc nào",
-  "noArchivedHint": "Cuộc trò chuyện bạn lưu trữ giữ nguyên nội dung và nằm ở đây.",
   "runsWith": "Chạy bằng",
-  "compacted": "Phần trò chuyện tới đây đã được tóm lại.",
-  "compactedFull": "Ngữ cảnh đã đầy nên phần trò chuyện tới đây được tóm lại.",
-  "summary": "Bản tóm tắt",
-  "compactions": "Số lần tóm lại"
+  "compacted": "Tin nhắn trước đã được rút gọn",
+  "compactions": "Số lần rút gọn",
+  "archivedNote": "Cuộc trò chuyện đã lưu trữ giữ nguyên mọi thứ. Viết tiếp vào đó thì nó trở lại danh sách."
 }

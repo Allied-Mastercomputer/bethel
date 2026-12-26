@@ -158,7 +158,7 @@ void main() {
     expect(chats.asked, contains('approve s 1 true once'));
   });
 
-  testWidgets('the place where the chat was summed up opens the summary', (
+  testWidgets('the mark of a shortened chat opens the summary under it', (
     tester,
   ) async {
     await show(tester, const [
@@ -170,12 +170,17 @@ void main() {
       SessionEventText(text: 'On we go.'),
       SessionEventTurnEnd(outcome: TurnOutcomeDone()),
     ]);
-    await tester.tap(find.text('Summary'));
-    await rest(tester);
-    expect(
-      find.textContaining('They seek the lamp', findRichText: true),
-      findsOneWidget,
+    final summary = find.textContaining(
+      'They seek the lamp',
+      findRichText: true,
     );
+    expect(summary, findsNothing);
+    await tester.tap(find.text('Earlier messages shortened'));
+    await rest(tester);
+    expect(summary, findsOneWidget);
+    await tester.tap(find.text('Earlier messages shortened'));
+    await rest(tester);
+    expect(summary, findsNothing);
   });
 
   testWidgets('a link to a unit opens its page, or is plain text', (

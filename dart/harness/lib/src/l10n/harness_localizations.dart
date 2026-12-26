@@ -1112,12 +1112,6 @@ abstract class HarnessLocalizations {
   /// **'No archived chats'**
   String get noArchived;
 
-  /// No description provided for @noArchivedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'A chat you archive keeps all that was said and waits here.'**
-  String get noArchivedHint;
-
   /// No description provided for @runsWith.
   ///
   /// In en, this message translates to:
@@ -1127,26 +1121,20 @@ abstract class HarnessLocalizations {
   /// No description provided for @compacted.
   ///
   /// In en, this message translates to:
-  /// **'The chat up to here was summed up.'**
+  /// **'Earlier messages shortened'**
   String get compacted;
-
-  /// No description provided for @compactedFull.
-  ///
-  /// In en, this message translates to:
-  /// **'The context was full, so the chat up to here was summed up.'**
-  String get compactedFull;
-
-  /// No description provided for @summary.
-  ///
-  /// In en, this message translates to:
-  /// **'Summary'**
-  String get summary;
 
   /// No description provided for @compactions.
   ///
   /// In en, this message translates to:
-  /// **'Times summed up'**
+  /// **'Times shortened'**
   String get compactions;
+
+  /// No description provided for @archivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An archived chat keeps everything. Writing in it brings it back.'**
+  String get archivedNote;
 }
 
 class _HarnessLocalizationsDelegate

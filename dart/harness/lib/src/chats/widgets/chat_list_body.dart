@@ -57,11 +57,16 @@ class ChatListBody extends StatelessWidget {
         hint: list.narrowed
             ? texts.noMatchHint
             : list.archived
-            ? texts.noArchivedHint
+            ? texts.archivedNote
             : texts.noChatsHint,
       );
     }
     final now = list.now();
+    final last = [
+      sections.waiting,
+      sections.today,
+      sections.earlier,
+    ].where((chats) => chats.isNotEmpty).lastOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AlliedDensity.sectionGap,
@@ -74,6 +79,9 @@ class ChatListBody extends StatelessWidget {
           if (chats.isNotEmpty)
             ListSection(
               title: title,
+              note: list.archived && identical(chats, last)
+                  ? texts.archivedNote
+                  : null,
               children: [
                 for (final chat in chats)
                   ChatRow(

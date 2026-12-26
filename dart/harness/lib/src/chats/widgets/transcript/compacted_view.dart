@@ -1,56 +1,95 @@
-import 'dart:async';
-
 import 'package:allied_harness/src/chats/domain/part.dart';
 import 'package:allied_harness/src/l10n/harness_localizations.dart';
-import 'package:allied_harness_api/allied_harness_api.dart' hide RunStatus;
 import 'package:allied_ui/allied_ui.dart';
 import 'package:flutter/widgets.dart';
 
-/// Tells where the agent began to work from a summary of the chat, and opens
-/// the summary.
-class CompactedView extends StatelessWidget {
+/// The line across a chat where the agent began to work from a summary of what
+/// was said before; a tap opens the summary under it.
+class CompactedView extends StatefulWidget {
   /// The mark of [part].
   const new({required this.part, super.key});
 
-  /// Where the chat was summed up.
+  /// Where the chat was shortened.
   final CompactedPart part;
 
-  Future<void> _summary(BuildContext context, String summary) {
-    final texts = HarnessLocalizations.of(context);
-    return showBottomSheet<void>(
-      context: context,
-      closeLabel: texts.close,
-      builder: (_) => BottomSheet(
-        title: texts.summary,
-        children: [
-          Markdown(
-            text: summary,
-            copyLabel: texts.copy,
-            copiedLabel: texts.copied,
-          ),
-        ],
-      ),
-    );
-  }
+  @override
+  State<CompactedView> createState() => _CompactedViewState();
+}
+
+class _CompactedViewState extends State<CompactedView> {
+  bool _open = false;
 
   @override
   Widget build(BuildContext context) {
     final texts = HarnessLocalizations.of(context);
-    final summary = part.summary ?? '';
-    return Note(
-      small: true,
-      action: summary.isEmpty
-          ? null
-          : Button(
-              variant: ButtonVariant.ghost,
-              size: ButtonSize.sm,
-              onPressed: () => unawaited(_summary(context, summary)),
-              child: Text(texts.summary),
+    final summary = widget.part.summary ?? '';
+    if (summary.isEmpty) return const _Line(pressed: false);
+    const expand = AlliedMotion.expand;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          expanded: _open,
+          child: Press(
+            onPressed: () => setState(() => _open = !_open),
+            builder: (context, states) => FocusRing(
+              visible: states.contains(WidgetState.focused),
+              radius: AlliedRadius.control,
+              child: _Line(pressed: states.contains(WidgetState.pressed)),
             ),
-      child: Text(switch (part.reason) {
-        CompactReason.auto => texts.compactedFull,
-        CompactReason.manual || CompactReason.unrecognized => texts.compacted,
-      }),
+          ),
+        ),
+        AnimatedSize(
+          duration: expand.durationIn(context),
+          curve: expand.curve,
+          alignment: Alignment.topCenter,
+          child: _open
+              ? Markdown(
+                  text: summary,
+                  copyLabel: texts.copy,
+                  copiedLabel: texts.copied,
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ],
+    );
+  }
+}
+
+/// The words of the mark between two thin lines.
+class _Line extends StatelessWidget {
+  const new({required this.pressed});
+
+  final bool pressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    const gap = AlliedDensity.rowGap;
+    const sides = EdgeInsets.symmetric(
+      horizontal: gap + AlliedDensity.sectionGap,
+    );
+    return LayoutBuilder(
+      builder: (context, room) => Row(
+        spacing: gap,
+        children: [
+          const Expanded(child: Separator()),
+          ConstrainedBox(
+            // long words leave a piece of the line on both sides
+            constraints: BoxConstraints(
+              maxWidth: room.maxWidth - sides.horizontal,
+            ),
+            child: Text(
+              HarnessLocalizations.of(context).compacted,
+              textAlign: TextAlign.center,
+              style: AlliedType.copy13.copyWith(
+                color: pressed ? c.textPrimary : c.textSecondary,
+              ),
+            ),
+          ),
+          const Expanded(child: Separator()),
+        ],
+      ),
     );
   }
 }

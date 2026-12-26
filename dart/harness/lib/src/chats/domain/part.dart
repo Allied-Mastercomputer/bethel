@@ -168,7 +168,7 @@ final class QuestionPart extends Part {
 
 /// From here on the agent works from a summary of what was said before.
 final class CompactedPart extends Part {
-  /// The place where the chat was summed up for [reason].
+  /// The place where the chat was shortened for [reason].
   const new(super.seq, {required this.reason, this.summary});
 
   /// Why it was.

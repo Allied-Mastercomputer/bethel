@@ -15,6 +15,11 @@ class ChatFilters extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texts = HarnessLocalizations.of(context);
+    final archived = FilterChip(
+      label: texts.filterArchived,
+      selected: list.archived,
+      onSelectedChange: (on) => list.showArchived(on: on),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AlliedMobile.marginCompact,
@@ -35,6 +40,7 @@ class ChatFilters extends StatelessWidget {
             child: Wrap(
               spacing: AlliedMobile.touchGap,
               children: [
+                if (list.archived) archived,
                 for (final filter in ChatFilter.values)
                   FilterChip(
                     label: switch (filter) {
@@ -46,11 +52,7 @@ class ChatFilters extends StatelessWidget {
                     selected: list.isOn(filter),
                     onSelectedChange: (on) => list.filter(filter, on: on),
                   ),
-                FilterChip(
-                  label: texts.filterArchived,
-                  selected: list.archived,
-                  onSelectedChange: (on) => list.showArchived(on: on),
-                ),
+                if (!list.archived) archived,
               ],
             ),
           ),

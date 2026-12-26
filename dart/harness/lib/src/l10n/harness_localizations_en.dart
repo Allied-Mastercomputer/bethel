@@ -604,22 +604,15 @@ class HarnessLocalizationsEn extends HarnessLocalizations {
   String get noArchived => 'No archived chats';
 
   @override
-  String get noArchivedHint =>
-      'A chat you archive keeps all that was said and waits here.';
-
-  @override
   String get runsWith => 'Runs with';
 
   @override
-  String get compacted => 'The chat up to here was summed up.';
+  String get compacted => 'Earlier messages shortened';
 
   @override
-  String get compactedFull =>
-      'The context was full, so the chat up to here was summed up.';
+  String get compactions => 'Times shortened';
 
   @override
-  String get summary => 'Summary';
-
-  @override
-  String get compactions => 'Times summed up';
+  String get archivedNote =>
+      'An archived chat keeps everything. Writing in it brings it back.';
 }

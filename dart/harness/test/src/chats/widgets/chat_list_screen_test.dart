@@ -112,6 +112,19 @@ void main() {
     expect(find.text('Delete', skipOffstage: false), findsOneWidget);
   });
 
+  testWidgets('the archived chats say what they keep', (tester) async {
+    await show(tester);
+    const note =
+        'An archived chat keeps everything. Writing in it brings it back.';
+    expect(find.text(note), findsNothing);
+    await tester.tap(find.text('Archived'));
+    await tester.pumpAndSettle();
+    expect(find.text('Old'), findsOneWidget);
+    expect(find.text(note), findsOneWidget);
+    final chips = tester.widgetList<FilterChip>(find.byType(FilterChip));
+    expect(chips.first.label, 'Archived');
+  });
+
   testWidgets('without archived chats the list says so', (tester) async {
     chats.rows = [fakeChat('a', title: 'Plan')];
     await show(tester);

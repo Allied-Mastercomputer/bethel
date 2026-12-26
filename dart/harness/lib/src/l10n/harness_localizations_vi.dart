@@ -582,22 +582,15 @@ class HarnessLocalizationsVi extends HarnessLocalizations {
   String get noArchived => 'Chưa lưu trữ cuộc nào';
 
   @override
-  String get noArchivedHint =>
-      'Cuộc trò chuyện bạn lưu trữ giữ nguyên nội dung và nằm ở đây.';
-
-  @override
   String get runsWith => 'Chạy bằng';
 
   @override
-  String get compacted => 'Phần trò chuyện tới đây đã được tóm lại.';
+  String get compacted => 'Tin nhắn trước đã được rút gọn';
 
   @override
-  String get compactedFull =>
-      'Ngữ cảnh đã đầy nên phần trò chuyện tới đây được tóm lại.';
+  String get compactions => 'Số lần rút gọn';
 
   @override
-  String get summary => 'Bản tóm tắt';
-
-  @override
-  String get compactions => 'Số lần tóm lại';
+  String get archivedNote =>
+      'Cuộc trò chuyện đã lưu trữ giữ nguyên mọi thứ. Viết tiếp vào đó thì nó trở lại danh sách.';
 }

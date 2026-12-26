@@ -375,10 +375,8 @@
   "chatArchived": "Chat archived",
   "undo": "Undo",
   "noArchived": "No archived chats",
-  "noArchivedHint": "A chat you archive keeps all that was said and waits here.",
   "runsWith": "Runs with",
-  "compacted": "The chat up to here was summed up.",
-  "compactedFull": "The context was full, so the chat up to here was summed up.",
-  "summary": "Summary",
-  "compactions": "Times summed up"
+  "compacted": "Earlier messages shortened",
+  "compactions": "Times shortened",
+  "archivedNote": "An archived chat keeps everything. Writing in it brings it back."
 }
