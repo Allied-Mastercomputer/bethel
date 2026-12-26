@@ -26,6 +26,8 @@
             ],
             "queue": [],
             "row": {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s2",
                 "model": "fast",
@@ -134,8 +136,10 @@
           "value": {
             "at": "2026-12-09T19:00:49+07:00",
             "event": {
-              "text": "I dropped the two repeated paragraphs; the section now starts from the first command:",
-              "type": "text"
+              "before": 188000,
+              "reason": "auto",
+              "summary": "Section 12 is being tightened: its two opening paragraphs repeat the section before it.",
+              "type": "compacted"
             },
             "type": "event"
           }
@@ -144,6 +148,17 @@
           "seq": 9,
           "value": {
             "at": "2026-12-09T19:00:56+07:00",
+            "event": {
+              "text": "I dropped the two repeated paragraphs; the section now starts from the first command:",
+              "type": "text"
+            },
+            "type": "event"
+          }
+        },
+        {
+          "seq": 10,
+          "value": {
+            "at": "2026-12-09T19:01:03+07:00",
             "event": {
               "call": 2,
               "lines": [
@@ -173,9 +188,9 @@
           }
         },
         {
-          "seq": 10,
+          "seq": 11,
           "value": {
-            "at": "2026-12-09T19:01:03+07:00",
+            "at": "2026-12-09T19:01:10+07:00",
             "event": {
               "id": 4,
               "options": [
@@ -189,9 +204,9 @@
           }
         },
         {
-          "seq": 11,
+          "seq": 12,
           "value": {
-            "at": "2026-12-09T19:01:10+07:00",
+            "at": "2026-12-09T19:01:17+07:00",
             "event": {
               "id": 4,
               "text": "Leave it out",
@@ -201,10 +216,11 @@
           }
         },
         {
-          "seq": 12,
+          "seq": 13,
           "value": {
-            "at": "2026-12-09T19:01:17+07:00",
+            "at": "2026-12-09T19:01:24+07:00",
             "event": {
+              "always": false,
               "call": 2,
               "detail": "guide/12-local-setup.md: 3 lines",
               "name": "change",
@@ -215,9 +231,9 @@
           }
         },
         {
-          "seq": 13,
+          "seq": 14,
           "value": {
-            "at": "2026-12-09T19:01:24+07:00",
+            "at": "2026-12-09T19:01:31+07:00",
             "event": {
               "state": "waiting",
               "type": "state"
@@ -226,9 +242,9 @@
           }
         },
         {
-          "seq": 14,
+          "seq": 15,
           "value": {
-            "at": "2026-12-09T19:01:31+07:00",
+            "at": "2026-12-09T19:01:38+07:00",
             "event": {
               "cost_micros": 21000,
               "model": "fast",
@@ -293,7 +309,7 @@
               {
                 "at": "2026-12-09T21:38:28+07:00",
                 "event": {
-                  "text": "## Onboarding guide\n\n1. **Setup** (sections 1–4): accounts and tools.\n2. **First week** (sections 5–8): the codebase and the review flow.\n3. **On call** (sections 9–12): alerts and hand-offs.",
+                  "text": "## Onboarding guide\n\n1. **Setup** (sections 1–4): accounts and tools.\n2. **First week** (sections 5–8): the codebase and the review flow.\n3. **On call** (sections 9–12): alerts and hand-offs.\n\nIt replaces [the current outline](unit:outline/onboarding).",
                   "type": "text"
                 }
               },
@@ -323,6 +339,8 @@
             ],
             "queue": [],
             "row": {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s1",
                 "model": "strong",
@@ -519,6 +537,8 @@
             ],
             "queue": [],
             "row": {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s5",
                 "model": "strong",

@@ -22,6 +22,7 @@ SessionRow fakeChat(
   ),
   waiting: waiting,
   pinned: pinned,
+  archived: false,
   unread: unread,
   updated: updated,
 );
@@ -51,6 +52,7 @@ class FakeChats implements ChatRepository {
 
   /// What a chat may run with.
   SessionChoices choice = const SessionChoices(
+    defaults: SessionSettings(),
     efforts: Effort.values,
     models: [],
     modes: Mode.values,
@@ -161,6 +163,7 @@ class FakeChats implements ChatRepository {
         tokens: Tokens(cacheRead: 0, cacheWrite: 0, input: 0, output: 0),
       ),
       turns: [],
+      compacted: 0,
     );
   }
 

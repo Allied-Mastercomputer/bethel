@@ -78,7 +78,8 @@ pub struct SessionApproveParams {
     pub scope: ApprovalScope,
 }
 
-/// How far an approval reaches: this call only, or every later call of the same tool in the session.
+/// How far an approval reaches: this call only, or every later call of the same tool in the session. A call whose
+/// `approval` event says `always: false` is allowed alone either way.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 #[serde(rename_all = "snake_case")]
 pub enum ApprovalScope {

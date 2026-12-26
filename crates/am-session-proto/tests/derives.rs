@@ -32,6 +32,7 @@ fn the_schema_names_every_tag() {
             "question",
             "answered",
             "usage",
+            "compacted",
             "notice",
             "turn_end",
         ]

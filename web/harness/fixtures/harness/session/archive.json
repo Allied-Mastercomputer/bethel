@@ -1,0 +1,45 @@
+{
+  "examples": [
+    {
+      "args": {
+        "archived": true,
+        "request_id": "r-archive",
+        "session": "s1"
+      },
+      "name": "archived",
+      "result": {
+        "ok": {
+          "request_id": "r-archive"
+        }
+      }
+    },
+    {
+      "args": {
+        "archived": false,
+        "request_id": "r-archive",
+        "session": "s1"
+      },
+      "name": "taken-back",
+      "result": {
+        "ok": {
+          "request_id": "r-archive"
+        }
+      }
+    },
+    {
+      "args": {
+        "archived": true,
+        "request_id": "r-archive",
+        "session": "s2"
+      },
+      "name": "busy",
+      "result": {
+        "error": {
+          "code": "session/busy",
+          "message": "session s2 is in a turn"
+        }
+      }
+    }
+  ],
+  "method": "harness/session/archive"
+}

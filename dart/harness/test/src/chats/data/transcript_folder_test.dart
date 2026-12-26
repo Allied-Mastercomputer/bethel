@@ -91,10 +91,10 @@ void main() {
 
   test('an event of a newer host becomes a notice with its name', () {
     final transcript = _fold([
-      {'type': 'compacted', 'kept': 3},
+      {'type': 'moved', 'to': 3},
     ]);
     final notice = transcript.turns.single.parts.single as NoticePart;
-    expect(notice.text, 'compacted');
+    expect(notice.text, 'moved');
   });
 
   test('a turn that did not change is the same object', () {

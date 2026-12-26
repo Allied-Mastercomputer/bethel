@@ -45,7 +45,11 @@ impl SessionClient for ContractSessions {
         let mut out = Vec::new();
         let mut page = PageRequest::default();
         loop {
-            let params = SessionListParams { page: page.clone(), query: None, workspace: self.workspace.clone() };
+            let params = SessionListParams {
+                page: page.clone(),
+                workspace: self.workspace.clone(),
+                ..SessionListParams::default()
+            };
             let got = self.client.call::<List>(&params).map_err(|e| client_error(&e, None))?;
             out.extend(got.items.into_iter().map(|row| row.info));
             match got.next {
@@ -56,8 +60,12 @@ impl SessionClient for ContractSessions {
     }
 
     fn open(&mut self, title: &str) -> Result<SessionId, ClientError> {
-        let params =
-            SessionOpenParams { request_id: request_id(), title: title.to_owned(), workspace: self.workspace.clone() };
+        let params = SessionOpenParams {
+            request_id: request_id(),
+            title: title.to_owned(),
+            workspace: self.workspace.clone(),
+            settings: None,
+        };
         self.client.call::<Open>(&params).map(|row| row.info.id).map_err(|e| client_error(&e, None))
     }
 

@@ -116,7 +116,12 @@ void main() {
     await show(tester, const [
       SessionEventPrompt(text: 'go'),
       SessionEventToolCall(call: CallId(1), name: 'write', detail: 'a.md'),
-      SessionEventApproval(call: CallId(1), name: 'write', detail: 'a.md'),
+      SessionEventApproval(
+        call: CallId(1),
+        name: 'write',
+        detail: 'a.md',
+        always: true,
+      ),
       SessionEventState(state: SessionState.waiting),
     ]);
     expect(find.byType(Composer), findsNothing);
@@ -224,6 +229,7 @@ void main() {
 
   testWidgets('the details set the model and keep the rest', (tester) async {
     chats.choice = const SessionChoices(
+      defaults: SessionSettings(),
       efforts: Effort.values,
       models: [ModelChoice(backend: 'home', name: 'writer')],
       modes: Mode.values,

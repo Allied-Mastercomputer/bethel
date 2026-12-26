@@ -10,6 +10,7 @@ import 'workspace_id.dart';
 /// workspace's sessions.
 final class SessionListParams extends WireObject {
   const SessionListParams({
+    this.archived,
     this.cursor,
     this.limit,
     this.query,
@@ -19,12 +20,16 @@ final class SessionListParams extends WireObject {
   factory SessionListParams.fromJson(Object? json) {
     final fields = readFields(json);
     return SessionListParams(
+      archived: fields.maybe('archived', readBool),
       cursor: fields.maybe('cursor', Cursor.fromJson),
       limit: fields.maybe('limit', readInt),
       query: fields.maybe('query', readText),
       workspace: fields.maybe('workspace', WorkspaceId.fromJson),
     );
   }
+
+  /// True for the archived sessions alone; left out or false, the list has the others.
+  final bool? archived;
 
   final Cursor? cursor;
 
@@ -38,6 +43,7 @@ final class SessionListParams extends WireObject {
 
   @override
   Map<String, Object?> toJson() => {
+    'archived': ?archived,
     'cursor': ?cursor,
     'limit': ?limit,
     'query': ?query,

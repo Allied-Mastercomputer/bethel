@@ -10,6 +10,7 @@ import 'usage_totals.dart';
 /// What `harness/session/usage` reports.
 final class SessionUsage extends WireObject {
   const SessionUsage({
+    required this.compacted,
     this.context,
     required this.total,
     required this.turns,
@@ -18,11 +19,15 @@ final class SessionUsage extends WireObject {
   factory SessionUsage.fromJson(Object? json) {
     final fields = readFields(json);
     return SessionUsage(
+      compacted: fields.read('compacted', readInt),
       context: fields.maybe('context', ContextMeter.fromJson),
       total: fields.read('total', UsageTotals.fromJson),
       turns: fields.read('turns', listOf(TurnUsage.fromJson)),
     );
   }
+
+  /// How many times the conversation was compacted.
+  final int compacted;
 
   final ContextMeter? context;
 
@@ -32,6 +37,7 @@ final class SessionUsage extends WireObject {
 
   @override
   Map<String, Object?> toJson() => {
+    'compacted': compacted,
     'context': ?context,
     'total': total,
     'turns': turns,

@@ -5,9 +5,10 @@ use super::{
     reviewing_row, sample, unknown_session,
 };
 use crate::{
-    Delete, Fork, History, List, Mark, Open, Pin, Rename, Revert, SessionDeleteParams, SessionEntry, SessionForkParams,
-    SessionHistoryParams, SessionListParams, SessionMarkParams, SessionOpenParams, SessionPinParams,
-    SessionRenameParams, SessionRevertParams, SessionRow, SessionSettings, UsageTotals,
+    Archive, Delete, Effort, Fork, History, List, Mark, Mode, Open, Pin, Rename, Revert, SessionArchiveParams,
+    SessionDeleteParams, SessionEntry, SessionForkParams, SessionHistoryParams, SessionListParams, SessionMarkParams,
+    SessionOpenParams, SessionOrigin, SessionPinParams, SessionRenameParams, SessionRevertParams, SessionRow,
+    SessionSettings, UsageTotals,
 };
 use am_remote::{Accepted, Cursor, Example, Examples, Page, PageRequest, Seq};
 use am_session_proto::{SessionId, SessionInfo};
@@ -41,6 +42,11 @@ impl Examples for List {
                 SessionListParams { workspace: Some(sample()), ..SessionListParams::default() },
                 Page { items: vec![planning_row(), drafting_row(), reviewing_row()], next: None },
             ),
+            Example::ok(
+                "archived",
+                SessionListParams { archived: Some(true), ..SessionListParams::default() },
+                Page { items: vec![SessionRow { archived: true, ..fresh("s0", "Name the guide") }], next: None },
+            ),
         ]
     }
 }
@@ -51,6 +57,8 @@ fn fresh(id: &str, title: &str) -> SessionRow {
         info: SessionInfo::new(SessionId(id.into()), title),
         workspace: Some(sample()),
         pinned: false,
+        archived: false,
+        forked: None,
         updated: "2026-12-09T19:10:00+07:00".into(),
         waiting: None,
         unread: false,
@@ -61,12 +69,18 @@ fn fresh(id: &str, title: &str) -> SessionRow {
 
 impl Examples for Open {
     fn examples() -> Vec<Example<SessionOpenParams, SessionRow>> {
-        let params = SessionOpenParams {
+        let params = |settings| SessionOpenParams {
             request_id: request("r-open"),
             title: "Review the outline".into(),
             workspace: Some(sample()),
+            settings,
         };
-        vec![Example::ok("opened", params, fresh("s3", "Review the outline"))]
+        let picked = SessionSettings { model: Some("fast".into()), effort: Some(Effort::Low), mode: Some(Mode::Plan) };
+        let opened = fresh("s3", "Review the outline");
+        vec![
+            Example::ok("opened", params(None), opened.clone()),
+            Example::ok("with-settings", params(Some(picked.clone())), SessionRow { settings: picked, ..opened }),
+        ]
     }
 }
 
@@ -108,6 +122,17 @@ impl Examples for Pin {
     }
 }
 
+impl Examples for Archive {
+    fn examples() -> Vec<Example<SessionArchiveParams, Accepted>> {
+        let params = |session, archived| SessionArchiveParams { request_id: request("r-archive"), session, archived };
+        vec![
+            Example::ok("archived", params(planning_row().info.id, true), accepted("r-archive")),
+            Example::ok("taken-back", params(planning_row().info.id, false), accepted("r-archive")),
+            Example::error("busy", params(drafting().id, true), busy()),
+        ]
+    }
+}
+
 impl Examples for Mark {
     fn examples() -> Vec<Example<SessionMarkParams, Accepted>> {
         let params = |session, unread| SessionMarkParams { request_id: request("r-mark"), session, unread };
@@ -137,7 +162,8 @@ impl Examples for Fork {
             at: Some(Seq::FIRST),
             title: "Edit section 12 (fork)".into(),
         };
-        vec![Example::ok("forked", params, fresh("s4", "Edit section 12 (fork)"))]
+        let forked = Some(SessionOrigin { session: drafting().id, at: Seq::FIRST });
+        vec![Example::ok("forked", params, SessionRow { forked, ..fresh("s4", "Edit section 12 (fork)") })]
     }
 }
 

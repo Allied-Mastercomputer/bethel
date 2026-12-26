@@ -2,8 +2,13 @@
 import type { Effort } from "./Effort.ts";
 import type { Mode } from "./Mode.ts";
 import type { ModelChoice } from "./ModelChoice.ts";
+import type { SessionSettings } from "./SessionSettings.ts";
 
 /**
  * What `harness/session/choices` offers.
  */
-export type SessionChoices = { models: Array<ModelChoice>, efforts: Array<Effort>, modes: Array<Mode>, };
+export type SessionChoices = { models: Array<ModelChoice>, efforts: Array<Effort>, modes: Array<Mode>, 
+/**
+ * What a session runs with where it picks nothing; none for what the host does not tell.
+ */
+defaults: SessionSettings, };

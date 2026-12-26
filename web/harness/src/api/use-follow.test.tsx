@@ -39,6 +39,8 @@ const snapshot: SessionFollowItem = {
     info: { id: "s2", title: "Draft", state: "running", model: null },
     workspace: null,
     pinned: false,
+    archived: false,
+    forked: null,
     updated: "2026-12-09T19:00:00+07:00",
     waiting: null,
     unread: false,

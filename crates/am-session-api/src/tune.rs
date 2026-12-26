@@ -2,6 +2,7 @@
 
 use super::row::{Effort, Mode, SessionSettings, UsageTotals};
 use crate::error::{DRIVEN_ELSEWHERE, NOT_FOUND};
+use crate::workspace::WorkspaceId;
 use crate::SESSIONS;
 use am_remote::{ErrorDoc, Group, Kind, Method, RequestId, Risk, Seq};
 use am_session_proto::{SessionId, Tokens};
@@ -31,14 +32,21 @@ impl Method for Configure {
     type Result = SessionSettings;
 }
 
-/// Lists the models, efforts and modes a session may pick, for the pickers of the composer.
+/// Lists the models, efforts and modes a session may pick, for the pickers of the composer, and what holds when none is
+/// picked. Before a session is there, it answers for the workspace it would work in, or for a session without one when
+/// neither is named. An unknown workspace, or a session and a workspace at once, is refused with `request/invalid`.
 #[derive(JsonSchema)]
 pub struct Choices;
 
 /// The arguments of `harness/session/choices`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
 pub struct SessionChoicesParams {
-    pub session: SessionId,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub session: Option<SessionId>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub workspace: Option<WorkspaceId>,
 }
 
 /// A model a session may run on, with the backend that serves it.
@@ -58,6 +66,8 @@ pub struct SessionChoices {
     pub models: Vec<ModelChoice>,
     pub efforts: Vec<Effort>,
     pub modes: Vec<Mode>,
+    /// What a session runs with where it picks nothing; none for what the host does not tell.
+    pub defaults: SessionSettings,
 }
 
 impl Method for Choices {
@@ -136,6 +146,8 @@ pub struct SessionUsage {
     pub turns: Vec<TurnUsage>,
     pub total: UsageTotals,
     pub context: Option<ContextMeter>,
+    /// How many times the conversation was compacted.
+    pub compacted: u32,
 }
 
 impl Method for Usage {

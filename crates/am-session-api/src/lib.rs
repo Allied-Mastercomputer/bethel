@@ -3,13 +3,14 @@
 //! their fixtures. Sessions speak the session protocol (`am-session-proto`); this crate is its wire for clients in
 //! other processes. A harness adds the namespace to its method table with [`register`] and maps its session host
 //! onto these types. A session works in a workspace ([`WorkspaceId`]), whose meaning the harness gives; a unit of a
-//! workspace is an opaque [`WorkRef`] the host reads.
+//! workspace is an opaque [`WorkRef`] the host reads, and [`UnitLink`] is its address in the agent's text.
 //! Every type derives its TypeScript binding, so [`register`] fills a `Catalog` and the TypeScript `Bindings` alike.
 
 mod drive;
 mod error;
 mod examples;
 mod follow;
+mod link;
 mod manage;
 mod row;
 mod tune;
@@ -36,13 +37,15 @@ pub use drive::{
 };
 pub use error::SessionErrorCode;
 pub use follow::{Follow, SessionFollowItem, SessionFollowParams, Stamped};
+pub use link::UnitLink;
 pub use manage::{
-    Delete, Fork, History, List, Mark, Open, Pin, Rename, Revert, SessionDeleteParams, SessionEntry, SessionForkParams,
-    SessionHistoryParams, SessionListParams, SessionMarkParams, SessionOpenParams, SessionPinParams,
-    SessionRenameParams, SessionRevertParams,
+    Archive, Delete, Fork, History, List, Mark, Open, Pin, Rename, Revert, SessionArchiveParams, SessionDeleteParams,
+    SessionEntry, SessionForkParams, SessionHistoryParams, SessionListParams, SessionMarkParams, SessionOpenParams,
+    SessionPinParams, SessionRenameParams, SessionRevertParams,
 };
 pub use row::{
-    Attachment, Delivery, Effort, Mode, QueueId, QueuedPrompt, SessionRow, SessionSettings, UsageTotals, Waiting,
+    Attachment, Delivery, Effort, Mode, QueueId, QueuedPrompt, SessionOrigin, SessionRow, SessionSettings, UsageTotals,
+    Waiting,
 };
 pub use tune::{
     Choices, Commands, Configure, ContextMeter, ModelChoice, SessionChoices, SessionChoicesParams,
@@ -67,6 +70,7 @@ pub fn register<R: Register>(registry: R) -> R {
         .method::<QueueMove>()
         .method::<Rename>()
         .method::<Pin>()
+        .method::<Archive>()
         .method::<Mark>()
         .method::<Delete>()
         .method::<Fork>()

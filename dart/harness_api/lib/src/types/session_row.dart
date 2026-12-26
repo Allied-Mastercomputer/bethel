@@ -4,6 +4,7 @@
 import 'package:allied_remote/codec.dart';
 
 import 'session_info.dart';
+import 'session_origin.dart';
 import 'session_settings.dart';
 import 'usage_totals.dart';
 import 'waiting.dart';
@@ -12,6 +13,8 @@ import 'workspace_id.dart';
 /// A session as the session list shows it: the protocol's info plus what the host keeps about it.
 final class SessionRow extends WireObject {
   const SessionRow({
+    required this.archived,
+    this.forked,
     required this.info,
     required this.pinned,
     required this.settings,
@@ -25,6 +28,8 @@ final class SessionRow extends WireObject {
   factory SessionRow.fromJson(Object? json) {
     final fields = readFields(json);
     return SessionRow(
+      archived: fields.read('archived', readBool),
+      forked: fields.maybe('forked', SessionOrigin.fromJson),
       info: fields.read('info', SessionInfo.fromJson),
       pinned: fields.read('pinned', readBool),
       settings: fields.read('settings', SessionSettings.fromJson),
@@ -35,6 +40,12 @@ final class SessionRow extends WireObject {
       workspace: fields.maybe('workspace', WorkspaceId.fromJson),
     );
   }
+
+  /// Put away by the person: only a list that asks for the archived sessions has it.
+  final bool archived;
+
+  /// The session this one was forked from; none for one that was opened new.
+  final SessionOrigin? forked;
 
   final SessionInfo info;
 
@@ -59,6 +70,8 @@ final class SessionRow extends WireObject {
 
   @override
   Map<String, Object?> toJson() => {
+    'archived': archived,
+    'forked': ?forked,
     'info': info,
     'pinned': pinned,
     'settings': settings,

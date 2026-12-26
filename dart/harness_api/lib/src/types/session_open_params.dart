@@ -4,12 +4,14 @@
 import 'package:allied_remote/codec.dart';
 
 import 'request_id.dart';
+import 'session_settings.dart';
 import 'workspace_id.dart';
 
 /// The arguments of `harness/session/open`.
 final class SessionOpenParams extends WireObject {
   const SessionOpenParams({
     required this.requestId,
+    this.settings,
     required this.title,
     this.workspace,
   });
@@ -18,12 +20,16 @@ final class SessionOpenParams extends WireObject {
     final fields = readFields(json);
     return SessionOpenParams(
       requestId: fields.read('request_id', RequestId.fromJson),
+      settings: fields.maybe('settings', SessionSettings.fromJson),
       title: fields.read('title', readText),
       workspace: fields.maybe('workspace', WorkspaceId.fromJson),
     );
   }
 
   final RequestId requestId;
+
+  /// What the first turn runs with, picked from `harness/session/choices`; left out, the host's defaults.
+  final SessionSettings? settings;
 
   /// The title the lists show; it can be changed later.
   final String title;
@@ -33,6 +39,7 @@ final class SessionOpenParams extends WireObject {
   @override
   Map<String, Object?> toJson() => {
     'request_id': requestId,
+    'settings': ?settings,
     'title': title,
     'workspace': ?workspace,
   };

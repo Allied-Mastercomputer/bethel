@@ -259,7 +259,13 @@ mod tests {
             .turn(vec![
                 SessionEvent::Text { text: "Looking.".into() },
                 tool(1),
-                SessionEvent::Approval { call: CallId(1), name: "Bash".into(), detail: "ls".into(), reason: None },
+                SessionEvent::Approval {
+                    call: CallId(1),
+                    name: "Bash".into(),
+                    detail: "ls".into(),
+                    reason: None,
+                    always: true,
+                },
                 SessionEvent::ToolOutput { call: CallId(1), text: "a.md".into() },
                 SessionEvent::ToolDone { call: CallId(1), outcome: ToolOutcome::Ok, text: String::new() },
                 SessionEvent::Usage {

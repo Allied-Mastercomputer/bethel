@@ -38,7 +38,7 @@ describe("fold", () => {
   it("closes approvals and questions with their answers", () => {
     const { turns } = fold([
       { type: "prompt", text: "go" },
-      { type: "approval", call: 2, name: "change", detail: "d", reason: null },
+      { type: "approval", call: 2, name: "change", detail: "d", reason: null, always: true },
       { type: "question", id: 4, text: "q", options: ["a", "b"] },
       { type: "approved", call: 2, allow: false },
       { type: "answered", id: 4, text: "b" },
@@ -93,7 +93,7 @@ describe("followed", () => {
     const transcript = fold(session?.events ?? [], session?.row.info);
     expect(transcript.state).toBe("waiting");
     const kinds = transcript.turns.flatMap((turn) => turn.parts.map((part) => part.kind));
-    expect(kinds).toEqual(["thinking", "tool", "notice", "text", "diff", "question", "approval"]);
+    expect(kinds).toEqual(["thinking", "tool", "notice", "notice", "text", "diff", "question", "approval"]);
   });
 
   it("starts over at a later snapshot", () => {

@@ -61,6 +61,7 @@ import type { SearchFound } from "./SearchFound.ts";
 import type { SearchParams } from "./SearchParams.ts";
 import type { SessionAnswerParams } from "./SessionAnswerParams.ts";
 import type { SessionApproveParams } from "./SessionApproveParams.ts";
+import type { SessionArchiveParams } from "./SessionArchiveParams.ts";
 import type { SessionCancelParams } from "./SessionCancelParams.ts";
 import type { SessionChoices } from "./SessionChoices.ts";
 import type { SessionChoicesParams } from "./SessionChoicesParams.ts";
@@ -156,9 +157,11 @@ export type Methods = {
   "harness/session/answer": { params: SessionAnswerParams; result: Accepted };
   /** Allows or denies a tool call that waits for approval. */
   "harness/session/approve": { params: SessionApproveParams; result: Accepted };
+  /** Puts a session away, or takes it back into the list. */
+  "harness/session/archive": { params: SessionArchiveParams; result: Accepted };
   /** Stops the turn in flight. */
   "harness/session/cancel": { params: SessionCancelParams; result: Accepted };
-  /** Lists the models, efforts and modes a session may pick, for the pickers of the composer. */
+  /** Lists the models, efforts and modes a session may pick, for the pickers of the composer, and what holds when none is picked. */
   "harness/session/choices": { params: SessionChoicesParams; result: SessionChoices };
   /** Lists the slash commands the composer offers in a session. */
   "harness/session/commands": { params: SessionCommandsParams; result: Array<SlashCommand> };
@@ -170,7 +173,7 @@ export type Methods = {
   "harness/session/fork": { params: SessionForkParams; result: SessionRow };
   /** Reads the events of a session so far, oldest first, a page at a time. */
   "harness/session/history": { params: SessionHistoryParams; result: Page<SessionEntry> };
-  /** Lists the sessions the host holds: the pinned ones first, then the latest changed. */
+  /** Lists the sessions the host holds, or the archived ones: the pinned ones first, then the latest changed. */
   "harness/session/list": { params: SessionListParams; result: Page<SessionRow> };
   /** Marks a session read or unread. */
   "harness/session/mark": { params: SessionMarkParams; result: Accepted };
@@ -236,6 +239,7 @@ export const METHODS = {
   "harness/search/query": { kind: "query" },
   "harness/session/answer": { kind: "command", risk: "plain" },
   "harness/session/approve": { kind: "command", risk: "plain" },
+  "harness/session/archive": { kind: "command", risk: "plain" },
   "harness/session/cancel": { kind: "command", risk: "destructive" },
   "harness/session/choices": { kind: "query" },
   "harness/session/commands": { kind: "query" },

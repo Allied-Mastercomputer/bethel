@@ -10,6 +10,11 @@
       "name": "forked",
       "result": {
         "ok": {
+          "archived": false,
+          "forked": {
+            "at": 1,
+            "session": "s2"
+          },
           "info": {
             "id": "s4",
             "model": null,

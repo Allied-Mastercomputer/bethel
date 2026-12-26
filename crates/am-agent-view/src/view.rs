@@ -125,7 +125,7 @@ impl AgentView {
             }
             SessionEvent::ToolDone { call, outcome, text } => t.tool_done(call, outcome, &text),
             SessionEvent::Diff { path, lines, .. } => t.push(Entry::Diff { path, lines }),
-            SessionEvent::Approval { call, name, detail, reason } => {
+            SessionEvent::Approval { call, name, detail, reason, .. } => {
                 t.tool(call, |c| c.status = ToolStatus::Asking);
                 self.asking.push_back(Asking { call, name, detail, reason });
             }
@@ -150,6 +150,11 @@ impl AgentView {
                 if model.is_some() {
                     self.model = model;
                 }
+            }
+            SessionEvent::Compacted { before, .. } => {
+                let held = before.map_or_else(String::new, |n| format!(" (it held {n} tokens)"));
+                let text = format!("The earlier conversation was shortened to fit the model's context{held}.");
+                t.push(Entry::Notice { level: Level::Info, text });
             }
             SessionEvent::Notice { level, text } => t.push(Entry::Notice { level, text }),
             SessionEvent::TurnEnd { outcome } => {

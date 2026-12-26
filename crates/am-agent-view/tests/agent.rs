@@ -147,6 +147,7 @@ fn a_tool_call_waits_on_the_approval_layer() {
             name: "Bash".into(),
             detail: "cargo test".into(),
             reason: Some("it calls a model".into()),
+            always: false,
         },
         SessionEvent::ToolOutput { call: CallId(1), text: "3 findings".into() },
         SessionEvent::ToolDone { call: CallId(1), outcome: ToolOutcome::Ok, text: String::new() },

@@ -7,6 +7,53 @@
       "name": "every-choice",
       "result": {
         "ok": {
+          "defaults": {
+            "effort": "medium",
+            "mode": "ask",
+            "model": "strong"
+          },
+          "efforts": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "models": [
+            {
+              "backend": "api",
+              "name": "strong",
+              "summary": "Planning and review"
+            },
+            {
+              "backend": "api",
+              "name": "fast",
+              "summary": "Drafting and small edits"
+            },
+            {
+              "backend": "relay",
+              "name": "local",
+              "summary": "Offline drafts"
+            }
+          ],
+          "modes": [
+            "ask",
+            "plan",
+            "auto"
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "workspace": "handbook"
+      },
+      "name": "new-session",
+      "result": {
+        "ok": {
+          "defaults": {
+            "effort": "medium",
+            "mode": "ask",
+            "model": "strong"
+          },
           "efforts": [
             "low",
             "medium",

@@ -7,6 +7,8 @@ function row(id: string, patch: Partial<SessionRow> = {}, minute = 0): SessionRo
     info: { id, title: id, state: "idle", model: null },
     workspace: "handbook",
     pinned: false,
+    archived: false,
+    forked: null,
     updated: `2026-12-09T10:${String(minute).padStart(2, "0")}:00Z`,
     waiting: null,
     unread: false,

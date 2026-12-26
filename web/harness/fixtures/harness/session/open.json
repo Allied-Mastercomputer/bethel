@@ -9,6 +9,8 @@
       "name": "opened",
       "result": {
         "ok": {
+          "archived": false,
+          "forked": null,
           "info": {
             "id": "s3",
             "model": null,
@@ -20,6 +22,50 @@
             "effort": null,
             "mode": null,
             "model": null
+          },
+          "unread": false,
+          "updated": "2026-12-09T19:10:00+07:00",
+          "usage": {
+            "cost_micros": null,
+            "tokens": {
+              "cache_read": 0,
+              "cache_write": 0,
+              "input": 0,
+              "output": 0
+            }
+          },
+          "waiting": null,
+          "workspace": "handbook"
+        }
+      }
+    },
+    {
+      "args": {
+        "request_id": "r-open",
+        "settings": {
+          "effort": "low",
+          "mode": "plan",
+          "model": "fast"
+        },
+        "title": "Review the outline",
+        "workspace": "handbook"
+      },
+      "name": "with-settings",
+      "result": {
+        "ok": {
+          "archived": false,
+          "forked": null,
+          "info": {
+            "id": "s3",
+            "model": null,
+            "state": "idle",
+            "title": "Review the outline"
+          },
+          "pinned": false,
+          "settings": {
+            "effort": "low",
+            "mode": "plan",
+            "model": "fast"
           },
           "unread": false,
           "updated": "2026-12-09T19:10:00+07:00",

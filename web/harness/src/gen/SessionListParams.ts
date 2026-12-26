@@ -10,7 +10,11 @@ export type SessionListParams = {
 /**
  * Only sessions whose title or prompts hold this text, in any letter case.
  */
-query?: string, workspace?: WorkspaceId, cursor?: Cursor, 
+query?: string, workspace?: WorkspaceId, 
+/**
+ * True for the archived sessions alone; left out or false, the list has the others.
+ */
+archived?: boolean, cursor?: Cursor, 
 /**
  * The most items to send; the host caps it.
  */

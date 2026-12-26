@@ -63,6 +63,7 @@ import 'types/search_found_for_plain_kind.dart';
 import 'types/search_params_for_plain_kind.dart';
 import 'types/session_answer_params.dart';
 import 'types/session_approve_params.dart';
+import 'types/session_archive_params.dart';
 import 'types/session_cancel_params.dart';
 import 'types/session_choices.dart';
 import 'types/session_choices_params.dart';
@@ -399,6 +400,14 @@ final class HarnessSessionApi {
   Future<Accepted> approve(SessionApproveParams params) =>
       _remote.call('harness/session/approve', params, Accepted.fromJson);
 
+  /// Puts a session away, or takes it back into the list. An archived session keeps its history and opens as before; the next prompt takes it back by itself. Refused with `session/busy` while a turn runs or waits for the person.
+  ///
+  /// Errors:
+  /// - `session/not-found`: no session has the id
+  /// - `session/busy`: the session runs a turn, another process drives it, or it has ended
+  Future<Accepted> archive(SessionArchiveParams params) =>
+      _remote.call('harness/session/archive', params, Accepted.fromJson);
+
   /// Stops the turn in flight. What the agent had said and the calls that had ended stay in the session; what it had not finished is lost. Nothing happens in a session that is idle.
   ///
   /// Errors:
@@ -406,11 +415,11 @@ final class HarnessSessionApi {
   Future<Accepted> cancel(SessionCancelParams params) =>
       _remote.call('harness/session/cancel', params, Accepted.fromJson);
 
-  /// Lists the models, efforts and modes a session may pick, for the pickers of the composer.
+  /// Lists the models, efforts and modes a session may pick, for the pickers of the composer, and what holds when none is picked. Before a session is there, it answers for the workspace it would work in, or for a session without one when neither is named. An unknown workspace, or a session and a workspace at once, is refused with `request/invalid`.
   ///
   /// Errors:
   /// - `session/not-found`: no session has the id
-  Future<SessionChoices> choices(SessionChoicesParams params) =>
+  Future<SessionChoices> choices([SessionChoicesParams params = const SessionChoicesParams()]) =>
       _remote.call('harness/session/choices', params, SessionChoices.fromJson);
 
   /// Lists the slash commands the composer offers in a session.
@@ -454,7 +463,7 @@ final class HarnessSessionApi {
   Future<PageForSessionEntry> history(SessionHistoryParams params) =>
       _remote.call('harness/session/history', params, PageForSessionEntry.fromJson);
 
-  /// Lists the sessions the host holds: the pinned ones first, then the latest changed. The list is paged. An unknown workspace is refused with `request/invalid`.
+  /// Lists the sessions the host holds, or the archived ones: the pinned ones first, then the latest changed. The list is paged. An unknown workspace is refused with `request/invalid`.
   Future<PageForSessionRow> list([SessionListParams params = const SessionListParams()]) =>
       _remote.call('harness/session/list', params, PageForSessionRow.fromJson);
 
@@ -466,7 +475,7 @@ final class HarnessSessionApi {
   Future<Accepted> mark(SessionMarkParams params) =>
       _remote.call('harness/session/mark', params, Accepted.fromJson);
 
-  /// Opens a new idle session, in one workspace or in none. No model is called until the first prompt. An unknown workspace is refused with `request/invalid`.
+  /// Opens a new idle session, in one workspace or in none. No model is called until the first prompt. An unknown workspace, or a model the workspace does not offer, is refused with `request/invalid`, and no session is made.
   Future<SessionRow> open(SessionOpenParams params) =>
       _remote.call('harness/session/open', params, SessionRow.fromJson);
 

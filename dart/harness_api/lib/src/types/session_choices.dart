@@ -6,10 +6,12 @@ import 'package:allied_remote/codec.dart';
 import 'effort.dart';
 import 'mode.dart';
 import 'model_choice.dart';
+import 'session_settings.dart';
 
 /// What `harness/session/choices` offers.
 final class SessionChoices extends WireObject {
   const SessionChoices({
+    required this.defaults,
     required this.efforts,
     required this.models,
     required this.modes,
@@ -18,11 +20,15 @@ final class SessionChoices extends WireObject {
   factory SessionChoices.fromJson(Object? json) {
     final fields = readFields(json);
     return SessionChoices(
+      defaults: fields.read('defaults', SessionSettings.fromJson),
       efforts: fields.read('efforts', listOf(Effort.fromJson)),
       models: fields.read('models', listOf(ModelChoice.fromJson)),
       modes: fields.read('modes', listOf(Mode.fromJson)),
     );
   }
+
+  /// What a session runs with where it picks nothing; none for what the host does not tell.
+  final SessionSettings defaults;
 
   final List<Effort> efforts;
 
@@ -32,6 +38,7 @@ final class SessionChoices extends WireObject {
 
   @override
   Map<String, Object?> toJson() => {
+    'defaults': defaults,
     'efforts': efforts,
     'models': models,
     'modes': modes,

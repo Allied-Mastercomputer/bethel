@@ -31,6 +31,8 @@ fn row(id: &str, workspace: &str) -> SessionRow {
         info: SessionInfo::new(SessionId(id.into()), id),
         workspace: Some(WorkspaceId(workspace.into())),
         pinned: false,
+        archived: false,
+        forked: None,
         updated: "2026-12-10T10:00:00+07:00".into(),
         waiting: None,
         unread: false,

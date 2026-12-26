@@ -11,7 +11,7 @@ pub mod fake;
 mod info;
 
 pub use client::{Attachment, ClientError, SessionClient};
-pub use event::{Change, DiffRow, Level, SessionEvent, SessionInput, Tokens, ToolOutcome, TurnOutcome};
+pub use event::{Change, CompactReason, DiffRow, Level, SessionEvent, SessionInput, Tokens, ToolOutcome, TurnOutcome};
 pub use info::{CallId, QuestionId, SessionId, SessionInfo, SessionState};
 
 /// The protocol version a client and a host compare when a client attaches.

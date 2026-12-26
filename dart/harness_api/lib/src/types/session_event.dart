@@ -4,6 +4,7 @@
 import 'package:allied_remote/codec.dart';
 
 import 'call_id.dart';
+import 'compact_reason.dart';
 import 'diff_row.dart';
 import 'level.dart';
 import 'question_id.dart';
@@ -34,6 +35,7 @@ sealed class SessionEvent extends WireObject {
       'question' => SessionEventQuestion.fromJson(json),
       'answered' => SessionEventAnswered.fromJson(json),
       'usage' => SessionEventUsage.fromJson(json),
+      'compacted' => SessionEventCompacted.fromJson(json),
       'notice' => SessionEventNotice.fromJson(json),
       'turn_end' => SessionEventTurnEnd.fromJson(json),
       _ => SessionEventUnrecognized(json),
@@ -114,7 +116,11 @@ final class SessionEventPrompt extends SessionEvent {
   };
 }
 
-/// A piece of the agent's reply (markdown), appended to the reply in progress.
+/// A piece of the agent's reply (markdown), appended to the reply in progress. A link whose address is
+/// `unit:<kind>/<key>` points at a unit of the session's workspace: both parts are percent-encoded, and
+/// `?workspace=<id>` follows when the unit is in another workspace or the session has none. A client opens the
+/// unit where it has a page for the kind, and shows the link's text alone where it has none or cannot read the
+/// address.
 final class SessionEventText extends SessionEvent {
   const SessionEventText({
     required this.text,
@@ -291,6 +297,7 @@ final class SessionEventDiff extends SessionEvent {
 /// A tool call waits for a client to allow or deny it.
 final class SessionEventApproval extends SessionEvent {
   const SessionEventApproval({
+    this.always,
     required this.call,
     required this.detail,
     required this.name,
@@ -300,12 +307,17 @@ final class SessionEventApproval extends SessionEvent {
   factory SessionEventApproval.fromJson(Object? json) {
     final fields = readFields(json);
     return SessionEventApproval(
+      always: fields.maybe('always', readBool),
       call: fields.read('call', CallId.fromJson),
       detail: fields.read('detail', readText),
       name: fields.read('name', readText),
       reason: fields.maybe('reason', readText),
     );
   }
+
+  /// Whether an allow may reach every later call of the tool in the session. False for a tool the host asks
+  /// about each time: a client then offers to allow this call only.
+  final bool? always;
 
   final CallId call;
 
@@ -321,6 +333,7 @@ final class SessionEventApproval extends SessionEvent {
   @override
   Map<String, Object?> toJson() => {
     'type': 'approval',
+    'always': ?always,
     'call': call,
     'detail': detail,
     'name': name,
@@ -449,6 +462,41 @@ final class SessionEventUsage extends SessionEvent {
     'cost_micros': ?costMicros,
     'model': ?model,
     'tokens': tokens,
+  };
+}
+
+/// The earlier conversation was shortened to fit the model's context: from here on the model works from a summary
+/// of it. The events before stay in the history.
+final class SessionEventCompacted extends SessionEvent {
+  const SessionEventCompacted({
+    this.before,
+    required this.reason,
+    this.summary,
+  });
+
+  factory SessionEventCompacted.fromJson(Object? json) {
+    final fields = readFields(json);
+    return SessionEventCompacted(
+      before: fields.maybe('before', readInt),
+      reason: fields.read('reason', CompactReason.fromJson),
+      summary: fields.maybe('summary', readText),
+    );
+  }
+
+  /// The tokens the context held before, when known.
+  final int? before;
+
+  final CompactReason reason;
+
+  /// The summary (markdown) that stands for the earlier conversation, when the host has it.
+  final String? summary;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'type': 'compacted',
+    'before': ?before,
+    'reason': reason,
+    'summary': ?summary,
   };
 }
 

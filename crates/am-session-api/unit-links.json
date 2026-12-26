@@ -1,0 +1,79 @@
+{
+  "read": [
+    {
+      "address": "unit:section/12",
+      "kind": "section",
+      "key": "12",
+      "workspace": null,
+      "written": true
+    },
+    {
+      "address": "unit:note/setup%2Flinux",
+      "kind": "note",
+      "key": "setup/linux",
+      "workspace": null,
+      "written": true
+    },
+    {
+      "address": "unit:note/setup/linux",
+      "kind": "note",
+      "key": "setup/linux",
+      "workspace": null,
+      "written": false
+    },
+    {
+      "address": "unit:note/first%20week%3F",
+      "kind": "note",
+      "key": "first week?",
+      "workspace": null,
+      "written": true
+    },
+    {
+      "address": "unit:note/%E5%A4%A7%E7%BA%B2",
+      "kind": "note",
+      "key": "大纲",
+      "workspace": null,
+      "written": true
+    },
+    {
+      "address": "unit:note/大纲",
+      "kind": "note",
+      "key": "大纲",
+      "workspace": null,
+      "written": false
+    },
+    {
+      "address": "unit:note/d%C3%A0n%20%C3%BD",
+      "kind": "note",
+      "key": "dàn ý",
+      "workspace": null,
+      "written": true
+    },
+    {
+      "address": "unit:note/100%25%20%28draft%29",
+      "kind": "note",
+      "key": "100% (draft)",
+      "workspace": null,
+      "written": true
+    },
+    {
+      "address": "unit:section/3?workspace=team%2Fhandbook",
+      "kind": "section",
+      "key": "3",
+      "workspace": "team/handbook",
+      "written": true
+    }
+  ],
+  "refused": [
+    "https://example.com/section/12",
+    "unit:",
+    "unit:section",
+    "unit:section/",
+    "unit:/12",
+    "unit:section/12?workspace=",
+    "unit:section/12?page=3",
+    "unit:section/%zz",
+    "unit:section/%E5%A4",
+    "unit:section/1%"
+  ]
+}

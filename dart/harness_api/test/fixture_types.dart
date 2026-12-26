@@ -38,6 +38,7 @@ final Map<String, (FromJson<Object?>, FromJson<Object?>)> fixtureTypes = {
   'harness/search/query': (SearchParamsForPlainKind.fromJson, SearchFoundForPlainKind.fromJson),
   'harness/session/answer': (SessionAnswerParams.fromJson, Accepted.fromJson),
   'harness/session/approve': (SessionApproveParams.fromJson, Accepted.fromJson),
+  'harness/session/archive': (SessionArchiveParams.fromJson, Accepted.fromJson),
   'harness/session/cancel': (SessionCancelParams.fromJson, Accepted.fromJson),
   'harness/session/choices': (SessionChoicesParams.fromJson, SessionChoices.fromJson),
   'harness/session/commands': (SessionCommandsParams.fromJson, listOf(SlashCommand.fromJson)),

@@ -42,7 +42,11 @@ pub enum SessionEvent {
         /// What the person wrote.
         text: String,
     },
-    /// A piece of the agent's reply (markdown), appended to the reply in progress.
+    /// A piece of the agent's reply (markdown), appended to the reply in progress. A link whose address is
+    /// `unit:<kind>/<key>` points at a unit of the session's workspace: both parts are percent-encoded, and
+    /// `?workspace=<id>` follows when the unit is in another workspace or the session has none. A client opens the
+    /// unit where it has a page for the kind, and shows the link's text alone where it has none or cannot read the
+    /// address.
     Text {
         /// The piece to append.
         text: String,
@@ -89,6 +93,10 @@ pub enum SessionEvent {
         detail: String,
         /// Why it asks, when the host has more to say: what the call would do or cost.
         reason: Option<String>,
+        /// Whether an allow may reach every later call of the tool in the session. False for a tool the host asks
+        /// about each time: a client then offers to allow this call only.
+        #[serde(default)]
+        always: bool,
     },
     /// A client answered an approval.
     Approved {
@@ -118,6 +126,15 @@ pub enum SessionEvent {
         /// The cost in millionths of the account's currency; none when the host has no price for the model.
         cost_micros: Option<u64>,
     },
+    /// The earlier conversation was shortened to fit the model's context: from here on the model works from a summary
+    /// of it. The events before stay in the history.
+    Compacted {
+        reason: CompactReason,
+        /// The tokens the context held before, when known.
+        before: Option<u64>,
+        /// The summary (markdown) that stands for the earlier conversation, when the host has it.
+        summary: Option<String>,
+    },
     /// A line from the host that is not the agent's (a warning, a refusal).
     Notice {
         level: Level,
@@ -126,6 +143,19 @@ pub enum SessionEvent {
     },
     /// The turn ended.
     TurnEnd { outcome: TurnOutcome },
+}
+
+/// Why a conversation was compacted.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum CompactReason {
+    /// The person asked for it.
+    Manual,
+    /// The context ran full.
+    Auto,
 }
 
 /// How a tool call ended.

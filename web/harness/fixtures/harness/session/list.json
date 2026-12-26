@@ -9,6 +9,8 @@
         "ok": {
           "items": [
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s1",
                 "model": "strong",
@@ -50,6 +52,8 @@
         "ok": {
           "items": [
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s2",
                 "model": "fast",
@@ -87,6 +91,8 @@
         "ok": {
           "items": [
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s1",
                 "model": "strong",
@@ -114,6 +120,8 @@
               "workspace": "handbook"
             },
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s2",
                 "model": "fast",
@@ -141,6 +149,8 @@
               "workspace": "handbook"
             },
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s5",
                 "model": "strong",
@@ -180,6 +190,8 @@
         "ok": {
           "items": [
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s2",
                 "model": "fast",
@@ -219,6 +231,8 @@
         "ok": {
           "items": [
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s1",
                 "model": "strong",
@@ -246,6 +260,8 @@
               "workspace": "handbook"
             },
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s2",
                 "model": "fast",
@@ -273,6 +289,8 @@
               "workspace": "handbook"
             },
             {
+              "archived": false,
+              "forked": null,
               "info": {
                 "id": "s5",
                 "model": "strong",
@@ -294,6 +312,47 @@
                   "cache_write": 0,
                   "input": 27300,
                   "output": 1450
+                }
+              },
+              "waiting": null,
+              "workspace": "handbook"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "archived": true
+      },
+      "name": "archived",
+      "result": {
+        "ok": {
+          "items": [
+            {
+              "archived": true,
+              "forked": null,
+              "info": {
+                "id": "s0",
+                "model": null,
+                "state": "idle",
+                "title": "Name the guide"
+              },
+              "pinned": false,
+              "settings": {
+                "effort": null,
+                "mode": null,
+                "model": null
+              },
+              "unread": false,
+              "updated": "2026-12-09T19:10:00+07:00",
+              "usage": {
+                "cost_micros": null,
+                "tokens": {
+                  "cache_read": 0,
+                  "cache_write": 0,
+                  "input": 0,
+                  "output": 0
                 }
               },
               "waiting": null,

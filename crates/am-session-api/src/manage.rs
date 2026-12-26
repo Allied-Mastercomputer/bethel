@@ -1,6 +1,6 @@
 //! Listing, opening and managing sessions: rename, pin, delete, fork and revert, and their history.
 
-use super::row::SessionRow;
+use super::row::{SessionRow, SessionSettings};
 use crate::error::{BUSY_OR_ELSEWHERE, DRIVEN_ELSEWHERE, NOT_FOUND};
 use crate::workspace::WorkspaceId;
 use crate::SESSIONS;
@@ -10,8 +10,8 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-/// Lists the sessions the host holds: the pinned ones first, then the latest changed. The list is paged. An unknown
-/// workspace is refused with `request/invalid`.
+/// Lists the sessions the host holds, or the archived ones: the pinned ones first, then the latest changed. The list is
+/// paged. An unknown workspace is refused with `request/invalid`.
 #[derive(JsonSchema)]
 pub struct List;
 
@@ -28,6 +28,10 @@ pub struct SessionListParams {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub workspace: Option<WorkspaceId>,
+    /// True for the archived sessions alone; left out or false, the list has the others.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub archived: Option<bool>,
 }
 
 impl Method for List {
@@ -40,7 +44,7 @@ impl Method for List {
 }
 
 /// Opens a new idle session, in one workspace or in none. No model is called until the first prompt. An unknown
-/// workspace is refused with `request/invalid`.
+/// workspace, or a model the workspace does not offer, is refused with `request/invalid`, and no session is made.
 #[derive(JsonSchema)]
 pub struct Open;
 
@@ -53,6 +57,10 @@ pub struct SessionOpenParams {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub workspace: Option<WorkspaceId>,
+    /// What the first turn runs with, picked from `harness/session/choices`; left out, the host's defaults.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub settings: Option<SessionSettings>,
 }
 
 impl Method for Open {
@@ -135,6 +143,29 @@ impl Method for Pin {
     const GROUP: &'static Group = &SESSIONS;
     const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, DRIVEN_ELSEWHERE];
     type Params = SessionPinParams;
+    type Result = Accepted;
+}
+
+/// Puts a session away, or takes it back into the list. An archived session keeps its history and opens as before; the
+/// next prompt takes it back by itself. Refused with `session/busy` while a turn runs or waits for the person.
+#[derive(JsonSchema)]
+pub struct Archive;
+
+/// The arguments of `harness/session/archive`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
+pub struct SessionArchiveParams {
+    pub request_id: RequestId,
+    pub session: SessionId,
+    /// True to put it away, false to take it back.
+    pub archived: bool,
+}
+
+impl Method for Archive {
+    const NAME: &'static str = "harness/session/archive";
+    const KIND: Kind = Kind::Command { risk: Risk::Plain };
+    const GROUP: &'static Group = &SESSIONS;
+    const ERRORS: &'static [ErrorDoc] = &[NOT_FOUND, BUSY_OR_ELSEWHERE];
+    type Params = SessionArchiveParams;
     type Result = Accepted;
 }
 

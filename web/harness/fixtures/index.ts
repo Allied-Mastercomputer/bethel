@@ -34,6 +34,7 @@ import harnessRunResume from "./harness/run/resume.json" with { type: "json" };
 import harnessSearchQuery from "./harness/search/query.json" with { type: "json" };
 import harnessSessionAnswer from "./harness/session/answer.json" with { type: "json" };
 import harnessSessionApprove from "./harness/session/approve.json" with { type: "json" };
+import harnessSessionArchive from "./harness/session/archive.json" with { type: "json" };
 import harnessSessionCancel from "./harness/session/cancel.json" with { type: "json" };
 import harnessSessionChoices from "./harness/session/choices.json" with { type: "json" };
 import harnessSessionCommands from "./harness/session/commands.json" with { type: "json" };
@@ -102,6 +103,7 @@ export const methodFixtures = {
   "harness/search/query": harnessSearchQuery,
   "harness/session/answer": harnessSessionAnswer,
   "harness/session/approve": harnessSessionApprove,
+  "harness/session/archive": harnessSessionArchive,
   "harness/session/cancel": harnessSessionCancel,
   "harness/session/choices": harnessSessionChoices,
   "harness/session/commands": harnessSessionCommands,

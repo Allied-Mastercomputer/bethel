@@ -2,7 +2,8 @@
 //! the prompts that wait for the turn in flight.
 
 use crate::workspace::{WorkRef, WorkspaceId};
-use am_session_proto::{SessionInfo, Tokens};
+use am_remote::Seq;
+use am_session_proto::{SessionId, SessionInfo, Tokens};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -15,6 +16,10 @@ pub struct SessionRow {
     pub workspace: Option<WorkspaceId>,
     /// Kept at the top of the list.
     pub pinned: bool,
+    /// Put away by the person: only a list that asks for the archived sessions has it.
+    pub archived: bool,
+    /// The session this one was forked from; none for one that was opened new.
+    pub forked: Option<SessionOrigin>,
     /// When the session last changed (RFC 3339).
     pub updated: String,
     /// What the session waits for from the author, if anything.
@@ -23,6 +28,14 @@ pub struct SessionRow {
     pub unread: bool,
     pub settings: SessionSettings,
     pub usage: UsageTotals,
+}
+
+/// Where a fork comes from. The session may be gone since.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
+pub struct SessionOrigin {
+    pub session: SessionId,
+    /// The last event the fork took over.
+    pub at: Seq,
 }
 
 /// What a session waits for from the author.

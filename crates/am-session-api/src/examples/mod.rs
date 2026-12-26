@@ -12,8 +12,8 @@ use super::{
 use crate::{SessionErrorCode, WorkspaceId};
 use am_remote::{Accepted, RequestId, Seq, Timestamp, WireError};
 use am_session_proto::{
-    CallId, Change, DiffRow, Level, QuestionId, SessionEvent, SessionId, SessionInfo, SessionState, Tokens,
-    ToolOutcome, TurnOutcome,
+    CallId, Change, CompactReason, DiffRow, Level, QuestionId, SessionEvent, SessionId, SessionInfo, SessionState,
+    Tokens, ToolOutcome, TurnOutcome,
 };
 
 /// The idle session: it planned the onboarding guide.
@@ -40,6 +40,8 @@ fn planning_row() -> SessionRow {
         info: planning(),
         workspace: Some(sample()),
         pinned: true,
+        archived: false,
+        forked: None,
         updated: "2026-12-08T21:40:00+07:00".into(),
         waiting: None,
         unread: false,
@@ -53,6 +55,8 @@ fn drafting_row() -> SessionRow {
         info: drafting(),
         workspace: Some(sample()),
         pinned: false,
+        archived: false,
+        forked: None,
         updated: "2026-12-09T19:02:00+07:00".into(),
         waiting: Some(Waiting::Approval),
         unread: false,
@@ -71,6 +75,8 @@ fn reviewing_row() -> SessionRow {
         info: reviewing(),
         workspace: Some(sample()),
         pinned: false,
+        archived: false,
+        forked: None,
         updated: "2026-12-09T18:31:12+07:00".into(),
         waiting: None,
         unread: true,
@@ -100,7 +106,7 @@ fn planned_turn() -> Vec<SessionEvent> {
         SessionEvent::ToolCall { call: CallId(1), name: "outline".into(), detail: "onboarding guide".into() },
         SessionEvent::ToolDone { call: CallId(1), outcome: ToolOutcome::Ok, text: "12 sections".into() },
         SessionEvent::Text {
-            text: "## Onboarding guide\n\n1. **Setup** (sections 1–4): accounts and tools.\n2. **First week** (sections 5–8): the codebase and the review flow.\n3. **On call** (sections 9–12): alerts and hand-offs.".into(),
+            text: "## Onboarding guide\n\n1. **Setup** (sections 1–4): accounts and tools.\n2. **First week** (sections 5–8): the codebase and the review flow.\n3. **On call** (sections 9–12): alerts and hand-offs.\n\nIt replaces [the current outline](unit:outline/onboarding).".into(),
         },
         SessionEvent::Usage { model: Some("strong".into()), tokens: tokens(42_000, 3_100), cost_micros: Some(61_000) },
         SessionEvent::TurnEnd { outcome: TurnOutcome::Done },
@@ -129,6 +135,13 @@ fn drafting_turn() -> Vec<SessionEvent> {
         },
         SessionEvent::ToolDone { call: CallId(1), outcome: ToolOutcome::Ok, text: String::new() },
         SessionEvent::Notice { level: Level::Info, text: "The model was busy; retried after 2 s.".into() },
+        SessionEvent::Compacted {
+            reason: CompactReason::Auto,
+            before: Some(188_000),
+            summary: Some(
+                "Section 12 is being tightened: its two opening paragraphs repeat the section before it.".into(),
+            ),
+        },
         SessionEvent::Text {
             text: "I dropped the two repeated paragraphs; the section now starts from the first command:".into(),
         },
@@ -148,6 +161,7 @@ fn drafting_turn() -> Vec<SessionEvent> {
             name: "change".into(),
             detail: "guide/12-local-setup.md: 3 lines".into(),
             reason: Some("writes a section".into()),
+            always: false,
         },
         SessionEvent::State { state: SessionState::Waiting },
         SessionEvent::Usage { model: Some("fast".into()), tokens: tokens(18_400, 960), cost_micros: Some(21_000) },

@@ -1,7 +1,8 @@
 //! The fixtures of a session's settings, commands and usage.
 
 use super::{
-    drafting, drafting_row, not_found, numbered, planned_stamped, planning, request, tokens, unknown_session, usage,
+    drafting, drafting_row, not_found, numbered, planned_stamped, planning, request, sample, tokens, unknown_session,
+    usage,
 };
 use crate::{
     Choices, Commands, Configure, ContextMeter, Effort, Mode, ModelChoice, SessionChoices, SessionChoicesParams,
@@ -39,8 +40,20 @@ impl Examples for Choices {
             ],
             efforts: vec![Effort::Low, Effort::Medium, Effort::High],
             modes: vec![Mode::Ask, Mode::Plan, Mode::Auto],
+            defaults: SessionSettings {
+                model: Some("strong".into()),
+                effort: Some(Effort::Medium),
+                mode: Some(Mode::Ask),
+            },
         };
-        vec![Example::ok("every-choice", SessionChoicesParams { session: drafting().id }, choices)]
+        vec![
+            Example::ok(
+                "every-choice",
+                SessionChoicesParams { session: Some(drafting().id), workspace: None },
+                choices.clone(),
+            ),
+            Example::ok("new-session", SessionChoicesParams { session: None, workspace: Some(sample()) }, choices),
+        ]
     }
 }
 
@@ -75,13 +88,14 @@ impl Examples for Usage {
             }],
             total: usage(42_000, 3_100, 61_000),
             context: Some(ContextMeter { used: 45_100, limit: 200_000 }),
+            compacted: 0,
         };
         vec![
             Example::ok("one-turn", SessionUsageParams { session: planning().id }, report),
             Example::ok(
                 "drafting",
                 SessionUsageParams { session: drafting().id },
-                SessionUsage { turns: Vec::new(), total: drafting_row().usage, context: None },
+                SessionUsage { turns: Vec::new(), total: drafting_row().usage, context: None, compacted: 1 },
             ),
             Example::error("unknown-session", SessionUsageParams { session: unknown_session() }, not_found()),
         ]

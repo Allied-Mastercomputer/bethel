@@ -4,24 +4,30 @@
 import 'package:allied_remote/codec.dart';
 
 import 'session_id.dart';
+import 'workspace_id.dart';
 
 /// The arguments of `harness/session/choices`.
 final class SessionChoicesParams extends WireObject {
   const SessionChoicesParams({
-    required this.session,
+    this.session,
+    this.workspace,
   });
 
   factory SessionChoicesParams.fromJson(Object? json) {
     final fields = readFields(json);
     return SessionChoicesParams(
-      session: fields.read('session', SessionId.fromJson),
+      session: fields.maybe('session', SessionId.fromJson),
+      workspace: fields.maybe('workspace', WorkspaceId.fromJson),
     );
   }
 
-  final SessionId session;
+  final SessionId? session;
+
+  final WorkspaceId? workspace;
 
   @override
   Map<String, Object?> toJson() => {
-    'session': session,
+    'session': ?session,
+    'workspace': ?workspace,
   };
 }

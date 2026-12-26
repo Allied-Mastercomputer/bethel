@@ -6,4 +6,8 @@ import type { UsageTotals } from "./UsageTotals.ts";
 /**
  * What `harness/session/usage` reports.
  */
-export type SessionUsage = { turns: Array<TurnUsage>, total: UsageTotals, context: ContextMeter | null, };
+export type SessionUsage = { turns: Array<TurnUsage>, total: UsageTotals, context: ContextMeter | null, 
+/**
+ * How many times the conversation was compacted.
+ */
+compacted: number, };
