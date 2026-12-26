@@ -1,6 +1,5 @@
 import 'package:allied_harness/src/connection/domain/connection_failure.dart';
 import 'package:allied_harness/src/connection/widgets/failure_texts.dart';
-import 'package:allied_harness/src/connection/widgets/raised_panel.dart';
 import 'package:allied_harness/src/harness_profile.dart';
 import 'package:allied_harness/src/l10n/harness_localizations.dart';
 import 'package:allied_ui/allied_ui.dart';
@@ -33,7 +32,7 @@ class FailureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = HarnessLocalizations.of(context)
         .describe(failure, computer: computer, profile: profile);
-    return RaisedPanel(
+    return Card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AlliedDensity.stackGap,

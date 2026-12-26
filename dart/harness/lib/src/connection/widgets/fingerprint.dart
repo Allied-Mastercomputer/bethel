@@ -1,5 +1,4 @@
 import 'package:allied_harness/src/connection/domain/host_key.dart';
-import 'package:allied_harness/src/connection/widgets/raised_panel.dart';
 import 'package:allied_ui/allied_ui.dart';
 import 'package:flutter/widgets.dart';
 
@@ -22,7 +21,7 @@ class Fingerprint extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => RaisedPanel(
+  Widget build(BuildContext context) => Card(
     child: Text(
       '${hostKey.type}\n$_grouped',
       semanticsLabel: hostKey.toString(),
