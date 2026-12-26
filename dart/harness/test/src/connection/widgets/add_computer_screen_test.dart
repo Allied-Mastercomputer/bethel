@@ -1,9 +1,8 @@
 import 'package:allied_harness/allied_harness.dart';
+import 'package:allied_harness/testing.dart';
 import 'package:allied_ui/allied_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../../testing/fake_computers.dart';
-import '../../../../testing/fake_ssh.dart';
 import '../../../../testing/stage.dart';
 
 void main() {
