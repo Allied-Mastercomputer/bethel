@@ -4,6 +4,7 @@ import 'package:allied_harness/src/chats/domain/part.dart';
 import 'package:allied_harness/src/chats/domain/transcript_item.dart';
 import 'package:allied_harness/src/chats/view_models/chat_view_model.dart';
 import 'package:allied_harness/src/chats/widgets/chats_config.dart';
+import 'package:allied_harness/src/chats/widgets/transcript/answer_links.dart';
 import 'package:allied_harness/src/chats/widgets/transcript/changes_view.dart';
 import 'package:allied_harness/src/chats/widgets/transcript/follow_scroll.dart';
 import 'package:allied_harness/src/chats/widgets/transcript/part_view.dart';
@@ -18,6 +19,7 @@ class TranscriptView extends StatefulWidget {
   const new({
     required this.chat,
     required this.config,
+    required this.links,
     required this.onOpenLink,
     super.key,
   });
@@ -27,6 +29,9 @@ class TranscriptView extends StatefulWidget {
 
   /// The app's words.
   final ChatsConfig config;
+
+  /// Which links open.
+  final AnswerLinks links;
 
   /// Opens the address of a link.
   final ValueChanged<String> onOpenLink;
@@ -102,6 +107,7 @@ class _TranscriptViewState extends State<TranscriptView> {
         PartItem() => PartView(
           item: item,
           config: widget.config,
+          links: widget.links,
           onOpenLink: widget.onOpenLink,
         ),
         ChangesItem(:final changes) => ChangesView(changes: changes),

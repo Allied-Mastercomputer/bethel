@@ -13,6 +13,7 @@ export 'src/chats/domain/conversation.dart';
 export 'src/chats/domain/part.dart';
 export 'src/chats/domain/transcript.dart';
 export 'src/chats/domain/turn.dart';
+export 'src/chats/domain/unit_link.dart';
 export 'src/chats/view_models/chat_details_view_model.dart';
 export 'src/chats/view_models/chat_list_view_model.dart';
 export 'src/chats/view_models/chat_view_model.dart';

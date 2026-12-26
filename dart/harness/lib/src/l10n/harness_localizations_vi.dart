@@ -559,4 +559,45 @@ class HarnessLocalizationsVi extends HarnessLocalizations {
 
   @override
   String get linkNotOpened => 'Liên kết này không mở được trên điện thoại.';
+
+  @override
+  String get filterForked => 'Nhánh';
+
+  @override
+  String get filterArchived => 'Đã lưu trữ';
+
+  @override
+  String get archive => 'Lưu trữ';
+
+  @override
+  String get unarchive => 'Lấy lại';
+
+  @override
+  String get chatArchived => 'Đã lưu trữ cuộc trò chuyện';
+
+  @override
+  String get undo => 'Hoàn tác';
+
+  @override
+  String get noArchived => 'Chưa lưu trữ cuộc nào';
+
+  @override
+  String get noArchivedHint =>
+      'Cuộc trò chuyện bạn lưu trữ giữ nguyên nội dung và nằm ở đây.';
+
+  @override
+  String get runsWith => 'Chạy bằng';
+
+  @override
+  String get compacted => 'Phần trò chuyện tới đây đã được tóm lại.';
+
+  @override
+  String get compactedFull =>
+      'Ngữ cảnh đã đầy nên phần trò chuyện tới đây được tóm lại.';
+
+  @override
+  String get summary => 'Bản tóm tắt';
+
+  @override
+  String get compactions => 'Số lần tóm lại';
 }

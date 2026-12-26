@@ -1,4 +1,5 @@
 import 'package:allied_harness/src/chats/data/link_browser.dart';
+import 'package:allied_harness/src/chats/domain/unit_link.dart';
 import 'package:flutter/widgets.dart';
 
 /// A first message the app offers for a new chat.
@@ -23,6 +24,7 @@ class ChatsConfig {
     this.toolLabel = _asIs,
     this.openings = const [],
     this.openLink = openInBrowser,
+    this.unitPage = _noPage,
   });
 
   /// What to write, shown in the empty composer.
@@ -36,6 +38,13 @@ class ChatsConfig {
 
   /// Opens the address of a link in an answer; false when it does not open.
   final Future<bool> Function(String address) openLink;
+
+  /// Gives what opens the app's page of a unit an answer speaks of, whose
+  /// workspace is told. Null when the app has none for the kind; the answer
+  /// then shows the words alone.
+  final VoidCallback? Function(BuildContext context, UnitLink unit) unitPage;
+
+  static VoidCallback? _noPage(BuildContext context, UnitLink unit) => null;
 
   static String _asIs(String tool) => tool;
 }

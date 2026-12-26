@@ -14,6 +14,9 @@ enum ChatStatus {
   /// Nothing.
   quiet;
 
+  /// Whether no turn is on: the host neither works nor waits.
+  bool get rests => this == unread || this == quiet;
+
   /// What [row] signals.
   static ChatStatus of(SessionRow row) {
     if (row.waiting != null || row.info.state == SessionState.waiting) {

@@ -50,6 +50,32 @@ void main() {
     expect(ids(list.sections.today), ['b']);
   });
 
+  test('the forks are found', () async {
+    const origin = SessionOrigin(at: Seq(3), session: SessionId('a'));
+    chats.rows = [fakeChat('a'), fakeChat('b', forked: origin)];
+    final list = await listed()
+      ..filter(ChatFilter.forked, on: true);
+    expect(ids(list.sections.today), ['b']);
+  });
+
+  test('a chat is archived, taken back at once, and found again', () async {
+    chats.rows = [fakeChat('a'), fakeChat('b')];
+    final list = await listed();
+    await list.archive(chats.rows.first);
+    expect(ids(list.sections.today), ['b']);
+    await list.undoArchive();
+    expect(list.putAway, isNull);
+    expect(ids(list.sections.today), ['a', 'b']);
+    await list.archive(chats.rows.first);
+    list.showArchived(on: true);
+    expect(list.loading, isTrue);
+    await pumpEventQueue();
+    expect(ids(list.sections.today), ['a']);
+    await list.archive(chats.rows.first);
+    expect(list.putAway, isNull);
+    expect(list.sections.isEmpty, isTrue);
+  });
+
   test('a search asks the host once, after the last letter', () async {
     chats.rows = [fakeChat('a', title: 'pace'), fakeChat('b', title: 'names')];
     final list = await listed()

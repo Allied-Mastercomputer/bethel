@@ -45,13 +45,14 @@ class ApprovalRequest extends StatelessWidget {
           onPressed: waits ? null : () => _reply(allow: true),
           child: Text(texts.allowOnce),
         ),
-        Button(
-          variant: ButtonVariant.secondary,
-          onPressed: waits
-              ? null
-              : () => _reply(allow: true, scope: ApprovalScope.always),
-          child: Text(texts.allowAlways),
-        ),
+        if (part.canAlways)
+          Button(
+            variant: ButtonVariant.secondary,
+            onPressed: waits
+                ? null
+                : () => _reply(allow: true, scope: ApprovalScope.always),
+            child: Text(texts.allowAlways),
+          ),
         Button(
           variant: ButtonVariant.ghost,
           onPressed: waits ? null : () => _reply(allow: false),

@@ -17,8 +17,13 @@ class ChatRepositoryRemote implements ChatRepository {
   static RequestId _once() => RequestId(newRequestId());
 
   @override
-  Future<PageForSessionRow> list({String? query, Cursor? cursor}) =>
-      _sessions.list(SessionListParams(query: query, cursor: cursor));
+  Future<PageForSessionRow> list({
+    String? query,
+    Cursor? cursor,
+    bool archived = false,
+  }) => _sessions.list(
+    SessionListParams(query: query, cursor: cursor, archived: archived),
+  );
 
   @override
   Stream<void> get changes {
@@ -38,8 +43,18 @@ class ChatRepositoryRemote implements ChatRepository {
   }
 
   @override
-  Future<SessionRow> open(String title) =>
-      _sessions.open(SessionOpenParams(requestId: _once(), title: title));
+  Future<SessionRow> open(
+    String title, {
+    WorkspaceId? workspace,
+    SessionSettings? settings,
+  }) => _sessions.open(
+    SessionOpenParams(
+      requestId: _once(),
+      title: title,
+      workspace: workspace,
+      settings: settings,
+    ),
+  );
 
   @override
   Stream<Conversation> follow(SessionId id) {
@@ -161,6 +176,10 @@ class ChatRepositoryRemote implements ChatRepository {
       _sessions.choices(SessionChoicesParams(session: id));
 
   @override
+  Future<SessionChoices> choicesForNew({WorkspaceId? workspace}) =>
+      _sessions.choices(SessionChoicesParams(workspace: workspace));
+
+  @override
   Future<SessionSettings> configure(SessionId id, SessionSettings settings) =>
       _sessions.configure(
         SessionConfigureParams(
@@ -188,6 +207,16 @@ class ChatRepositoryRemote implements ChatRepository {
   Future<void> pin(SessionId id, {required bool pinned}) => _sessions.pin(
     SessionPinParams(session: id, pinned: pinned, requestId: _once()),
   );
+
+  @override
+  Future<void> archive(SessionId id, {required bool archived}) =>
+      _sessions.archive(
+        SessionArchiveParams(
+          session: id,
+          archived: archived,
+          requestId: _once(),
+        ),
+      );
 
   @override
   Future<void> mark(SessionId id, {required bool unread}) => _sessions.mark(

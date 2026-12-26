@@ -49,8 +49,16 @@ class ChatListBody extends StatelessWidget {
     }
     if (sections.isEmpty && !list.hasMore) {
       return EmptyState(
-        title: list.narrowed ? texts.noMatch : texts.noChats,
-        hint: list.narrowed ? texts.noMatchHint : texts.noChatsHint,
+        title: list.narrowed
+            ? texts.noMatch
+            : list.archived
+            ? texts.noArchived
+            : texts.noChats,
+        hint: list.narrowed
+            ? texts.noMatchHint
+            : list.archived
+            ? texts.noArchivedHint
+            : texts.noChatsHint,
       );
     }
     final now = list.now();
@@ -74,6 +82,7 @@ class ChatListBody extends StatelessWidget {
                     now: now,
                     onOpen: () => onOpen(chat.info.id),
                     onPin: () => unawaited(list.pin(chat)),
+                    onArchive: () => unawaited(list.archive(chat)),
                     onDelete: () => unawaited(_delete(context, chat)),
                   ),
               ],

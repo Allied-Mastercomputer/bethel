@@ -62,6 +62,7 @@ class TranscriptFolder {
             name: event.name,
             detail: event.detail,
             reason: event.reason,
+            canAlways: event.always ?? false,
           ),
         );
       case SessionEventApproved(:final call, :final allow):
@@ -76,8 +77,8 @@ class TranscriptFolder {
       case SessionEventUsage():
         _turn(time);
         _turns.last = _turns.last.costing(event);
-      case SessionEventCompacted():
-        _append(time, NoticePart(_seq, level: Level.info, text: 'compacted'));
+      case SessionEventCompacted(:final reason, :final summary):
+        _append(time, CompactedPart(_seq, reason: reason, summary: summary));
       case SessionEventNotice(:final level, :final text):
         _append(time, NoticePart(_seq, level: level, text: text));
       case SessionEventTurnEnd(:final outcome):

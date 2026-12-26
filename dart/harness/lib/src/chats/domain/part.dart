@@ -103,6 +103,7 @@ final class ApprovalPart extends Part {
     required this.name,
     required this.detail,
     this.reason,
+    this.canAlways = false,
     this.allowed,
   });
 
@@ -118,6 +119,10 @@ final class ApprovalPart extends Part {
   /// Why it asks.
   final String? reason;
 
+  /// Whether the person's word may hold for every later call of the tool in the
+  /// chat. The host asks about some tools each time.
+  final bool canAlways;
+
   /// The person's word; null while it waits.
   final bool? allowed;
 
@@ -128,6 +133,7 @@ final class ApprovalPart extends Part {
     name: name,
     detail: detail,
     reason: reason,
+    canAlways: canAlways,
     allowed: allowed,
   );
 }
@@ -158,6 +164,18 @@ final class QuestionPart extends Part {
   /// The same question with [answer].
   QuestionPart answeredWith(String answer) =>
       QuestionPart(seq, id: id, text: text, options: options, answer: answer);
+}
+
+/// From here on the agent works from a summary of what was said before.
+final class CompactedPart extends Part {
+  /// The place where the chat was summed up for [reason].
+  const new(super.seq, {required this.reason, this.summary});
+
+  /// Why it was.
+  final CompactReason reason;
+
+  /// The summary, in markdown; null when the host does not tell it.
+  final String? summary;
 }
 
 /// A line of the host, not of the agent.

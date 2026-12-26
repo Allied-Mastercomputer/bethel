@@ -13,6 +13,8 @@ SessionRow fakeChat(
   Waiting? waiting,
   bool pinned = false,
   bool unread = false,
+  bool archived = false,
+  SessionOrigin? forked,
   String updated = '2026-01-02T10:00:00Z',
 }) => SessionRow(
   info: SessionInfo(id: SessionId(id), title: title ?? id, state: state),
@@ -22,7 +24,8 @@ SessionRow fakeChat(
   ),
   waiting: waiting,
   pinned: pinned,
-  archived: false,
+  archived: archived,
+  forked: forked,
   unread: unread,
   updated: updated,
 );
@@ -66,13 +69,18 @@ class FakeChats implements ChatRepository {
   }
 
   @override
-  Future<PageForSessionRow> list({String? query, Cursor? cursor}) async {
-    await _ask('list ${query ?? ''}'.trim());
+  Future<PageForSessionRow> list({
+    String? query,
+    Cursor? cursor,
+    bool archived = false,
+  }) async {
+    await _ask(['list', if (archived) 'archived', ?query].join(' '));
     if (cursor != null) return PageForSessionRow(items: later);
     return PageForSessionRow(
       items: [
         for (final row in rows)
-          if (query == null || row.info.title.contains(query)) row,
+          if (row.archived == archived)
+            if (query == null || row.info.title.contains(query)) row,
       ],
       next: later.isEmpty ? null : const Cursor('next'),
     );
@@ -82,8 +90,12 @@ class FakeChats implements ChatRepository {
   Stream<void> get changes => changed.stream;
 
   @override
-  Future<SessionRow> open(String title) async {
-    await _ask('open $title');
+  Future<SessionRow> open(
+    String title, {
+    WorkspaceId? workspace,
+    SessionSettings? settings,
+  }) async {
+    await _ask(['open', title, ?workspace?.value, ?_words(settings)].join(' '));
     final row = fakeChat('new', title: title);
     rows = [row, ...rows];
     return row;
@@ -144,14 +156,21 @@ class FakeChats implements ChatRepository {
   }
 
   @override
+  Future<SessionChoices> choicesForNew({WorkspaceId? workspace}) async {
+    await _ask(['choices', 'new', ?workspace?.value].join(' '));
+    return choice;
+  }
+
+  static String? _words(SessionSettings? settings) => settings == null
+      ? null
+      : '${settings.model} ${settings.effort?.wire} ${settings.mode?.wire}';
+
+  @override
   Future<SessionSettings> configure(
     SessionId id,
     SessionSettings settings,
   ) async {
-    await _ask(
-      'configure ${id.value} ${settings.model} ${settings.effort?.wire} '
-      '${settings.mode?.wire}',
-    );
+    await _ask('configure ${id.value} ${_words(settings)}');
     return settings;
   }
 
@@ -180,6 +199,18 @@ class FakeChats implements ChatRepository {
   @override
   Future<void> pin(SessionId id, {required bool pinned}) =>
       _ask('pin ${id.value} $pinned');
+
+  @override
+  Future<void> archive(SessionId id, {required bool archived}) async {
+    await _ask('archive ${id.value} $archived');
+    rows = [
+      for (final row in rows)
+        if (row.info.id == id)
+          fakeChat(id.value, title: row.info.title, archived: archived)
+        else
+          row,
+    ];
+  }
 
   @override
   Future<void> mark(SessionId id, {required bool unread}) =>

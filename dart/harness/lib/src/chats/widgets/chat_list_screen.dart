@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:allied_harness/src/chats/view_models/chat_list_view_model.dart';
 import 'package:allied_harness/src/chats/widgets/chat_filters.dart';
 import 'package:allied_harness/src/chats/widgets/chat_list_body.dart';
@@ -68,6 +70,17 @@ class ChatListScreen extends StatelessWidget {
                 message: texts.actionFailed,
                 status: RunStatus.error,
                 onDone: list.forgive,
+              )
+            : list.putAway != null
+            ? MobileToast(
+                message: texts.chatArchived,
+                action: Button(
+                  variant: ButtonVariant.ghost,
+                  size: ButtonSize.sm,
+                  onPressed: () => unawaited(list.undoArchive()),
+                  child: Text(texts.undo),
+                ),
+                onDone: list.forgetArchive,
               )
             : null,
         onRefresh: list.load,

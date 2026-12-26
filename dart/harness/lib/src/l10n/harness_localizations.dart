@@ -1069,6 +1069,84 @@ abstract class HarnessLocalizations {
   /// In en, this message translates to:
   /// **'This link does not open on the phone.'**
   String get linkNotOpened;
+
+  /// No description provided for @filterForked.
+  ///
+  /// In en, this message translates to:
+  /// **'Forks'**
+  String get filterForked;
+
+  /// No description provided for @filterArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get filterArchived;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @unarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get unarchive;
+
+  /// No description provided for @chatArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat archived'**
+  String get chatArchived;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @noArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived chats'**
+  String get noArchived;
+
+  /// No description provided for @noArchivedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A chat you archive keeps all that was said and waits here.'**
+  String get noArchivedHint;
+
+  /// No description provided for @runsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs with'**
+  String get runsWith;
+
+  /// No description provided for @compacted.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat up to here was summed up.'**
+  String get compacted;
+
+  /// No description provided for @compactedFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The context was full, so the chat up to here was summed up.'**
+  String get compactedFull;
+
+  /// No description provided for @summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get summary;
+
+  /// No description provided for @compactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Times summed up'**
+  String get compactions;
 }
 
 class _HarnessLocalizationsDelegate

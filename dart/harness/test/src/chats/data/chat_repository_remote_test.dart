@@ -67,7 +67,7 @@ void main() {
         ThinkingPart,
         ToolPart,
         NoticePart,
-        NoticePart,
+        CompactedPart,
         TextPart,
         DiffPart,
         QuestionPart,
@@ -120,6 +120,31 @@ void main() {
       'request_id': 'r1',
       'attachments': <Object?>[],
     });
+  });
+
+  test('a new chat is asked for with its settings and its workspace', () async {
+    server.results['harness/session/choices'] = const SessionChoices(
+      defaults: SessionSettings(model: 'writer'),
+      efforts: [],
+      models: [],
+      modes: [],
+    ).toJson();
+    const book = WorkspaceId('book');
+    final choices = await chats.choicesForNew(workspace: book);
+    expect(choices.defaults.model, 'writer');
+    expect(server.calls.last.$2, {'workspace': 'book'});
+    await expectLater(
+      chats.open(
+        'go',
+        workspace: book,
+        settings: const SessionSettings(mode: Mode.plan),
+      ),
+      throwsA(isA<ApiException>()),
+    );
+    final (method, args) = server.calls.last;
+    expect(method, 'harness/session/open');
+    expect(args, containsPair('workspace', 'book'));
+    expect(jsonEncode(args), contains('"mode":"plan"'));
   });
 
   test('a failed call throws what the host said', () async {

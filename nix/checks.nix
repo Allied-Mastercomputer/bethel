@@ -188,7 +188,11 @@ in
     inherit pkgs name;
     src = lib.fileset.toSource {
       inherit root;
-      fileset = lib.fileset.unions [ ../dart ../web/harness/fixtures ];
+      fileset = lib.fileset.unions [
+        ../dart
+        ../web/harness/fixtures
+        ../crates/am-session-api/unit-links.json
+      ];
     };
   };
 

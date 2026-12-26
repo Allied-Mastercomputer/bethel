@@ -7,7 +7,7 @@ import 'package:allied_ui/allied_ui.dart';
 import 'package:flutter/widgets.dart';
 
 /// A chat in the list: its state, its name, and what it waits for or when it
-/// last changed. A swipe pins it or removes it.
+/// last changed. A swipe pins it, archives it or removes it.
 class ChatRow extends StatelessWidget implements RuledRow {
   /// The row of [chat] as of [now].
   const new({
@@ -15,6 +15,7 @@ class ChatRow extends StatelessWidget implements RuledRow {
     required this.now,
     required this.onOpen,
     required this.onPin,
+    required this.onArchive,
     required this.onDelete,
     super.key,
   });
@@ -31,6 +32,9 @@ class ChatRow extends StatelessWidget implements RuledRow {
   /// Pins it, or lets it go.
   final VoidCallback onPin;
 
+  /// Archives it, or takes it back.
+  final VoidCallback onArchive;
+
   /// Asks to remove it.
   final VoidCallback onDelete;
 
@@ -46,13 +50,27 @@ class ChatRow extends StatelessWidget implements RuledRow {
     final texts = HarnessLocalizations.of(context);
     final status = ChatStatus.of(chat);
     final changed = ChatSections.changed(chat);
+    // three actions do not fit beside each other in larger texts; the details
+    // of a chat archive it too
+    final size = AlliedType.body.fontSize!;
+    final larger = MediaQuery.textScalerOf(context).scale(size) > size;
     return RowActions(
       actions: [
-        RowAction(
-          label: chat.pinned ? texts.unpin : texts.pin,
-          icon: chat.pinned ? LucideIcons.pinOff : LucideIcons.pin,
-          onSelect: onPin,
-        ),
+        if (!chat.archived)
+          RowAction(
+            label: chat.pinned ? texts.unpin : texts.pin,
+            icon: chat.pinned ? LucideIcons.pinOff : LucideIcons.pin,
+            onSelect: onPin,
+          ),
+        // the host puts away only a chat that is at rest
+        if (status.rests && !larger)
+          RowAction(
+            label: chat.archived ? texts.unarchive : texts.archive,
+            icon: chat.archived
+                ? LucideIcons.archiveRestore
+                : LucideIcons.archive,
+            onSelect: onArchive,
+          ),
         RowAction(
           label: texts.delete,
           icon: LucideIcons.trash2,

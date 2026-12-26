@@ -15,9 +15,11 @@ void main() {
   late Talk talk;
   late ChatViewModel chat;
   late List<String> opened;
+  late int left;
 
   setUp(() {
     opened = [];
+    left = 0;
     chats = FakeChats();
     talk = Talk(chats);
     chat = ChatViewModel(
@@ -58,9 +60,12 @@ void main() {
               opened.add(address);
               return address.startsWith('https:');
             },
+            unitPage: (_, unit) => unit.kind == 'section'
+                ? () => opened.add('${unit.workspace?.value} ${unit.key}')
+                : null,
           ),
           detailsOf: (row) => ChatDetailsViewModel(row, chats: chats),
-          onBack: () {},
+          onBack: () => left++,
           onOpen: (_) {},
         ),
       ),
@@ -136,6 +141,61 @@ void main() {
     await tester.tap(find.text('Allow for this chat'));
     await rest(tester);
     expect(chats.asked, contains('approve s 1 true always'));
+  });
+
+  testWidgets('a tool the host asks about each time is allowed once only', (
+    tester,
+  ) async {
+    await show(tester, const [
+      SessionEventPrompt(text: 'go'),
+      SessionEventToolCall(call: CallId(1), name: 'write', detail: 'a.md'),
+      SessionEventApproval(call: CallId(1), name: 'write', detail: 'a.md'),
+      SessionEventState(state: SessionState.waiting),
+    ]);
+    expect(find.text('Allow for this chat'), findsNothing);
+    await tester.tap(find.text('Allow once'));
+    await rest(tester);
+    expect(chats.asked, contains('approve s 1 true once'));
+  });
+
+  testWidgets('the place where the chat was summed up opens the summary', (
+    tester,
+  ) async {
+    await show(tester, const [
+      SessionEventPrompt(text: 'go'),
+      SessionEventCompacted(
+        reason: CompactReason.auto,
+        summary: 'They seek the **lamp**.',
+      ),
+      SessionEventText(text: 'On we go.'),
+      SessionEventTurnEnd(outcome: TurnOutcomeDone()),
+    ]);
+    await tester.tap(find.text('Summary'));
+    await rest(tester);
+    expect(
+      find.textContaining('They seek the lamp', findRichText: true),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a link to a unit opens its page, or is plain text', (
+    tester,
+  ) async {
+    await show(tester, const [
+      SessionEventPrompt(text: 'go'),
+      SessionEventText(
+        text:
+            'See [the third](unit:section/3?workspace=book) '
+            'and [a note](unit:note/x?workspace=book).',
+      ),
+      SessionEventTurnEnd(outcome: TurnOutcomeDone()),
+    ]);
+    await tester.tapOnText(find.textRange.ofSubstring('the third'));
+    await rest(tester);
+    await tester.tapOnText(find.textRange.ofSubstring('a note'));
+    await rest(tester);
+    expect(opened, ['book 3']);
+    expect(find.text('This link does not open on the phone.'), findsNothing);
   });
 
   testWidgets('a request that is put off can be taken up', (tester) async {
@@ -269,6 +329,13 @@ void main() {
     await tester.tap(find.text('writer'));
     await rest(tester);
     expect(chats.asked, contains('configure s writer null null'));
+    await tester.tap(find.text('Pinned'));
+    await rest(tester);
+    expect(chats.asked, contains('pin s true'));
+    await tester.tap(find.text('Archive'));
+    await rest(tester);
+    expect(chats.asked, contains('archive s true'));
+    expect(left, 1);
   });
 
   for (final language in ['en', 'vi']) {
@@ -286,6 +353,7 @@ void main() {
             detail: 'a/very/long/path/to/a/file/that/does/not/fit.md',
           ),
           SessionEventNotice(level: Level.warn, text: 'Careful.'),
+          SessionEventCompacted(reason: CompactReason.auto, summary: 'So far.'),
           SessionEventDiff(path: 'a/very/long/path/outline.md', lines: []),
           SessionEventTurnEnd(outcome: TurnOutcomeCancelled()),
           SessionEventPrompt(text: 'again'),

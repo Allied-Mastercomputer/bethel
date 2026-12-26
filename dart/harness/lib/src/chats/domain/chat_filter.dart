@@ -10,12 +10,16 @@ enum ChatFilter {
   waiting,
 
   /// The person pinned it.
-  pinned;
+  pinned,
+
+  /// It was made from another chat.
+  forked;
 
   /// Whether [row] passes.
   bool fits(SessionRow row) => switch (this) {
     running => ChatStatus.of(row) == ChatStatus.running,
     waiting => ChatStatus.of(row) == ChatStatus.waiting,
     pinned => row.pinned,
+    forked => row.forked != null,
   };
 }

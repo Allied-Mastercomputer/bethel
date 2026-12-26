@@ -367,5 +367,18 @@
   "about": "About",
   "skip": "Skip",
   "youSkipped": "You skipped this question.",
-  "linkNotOpened": "This link does not open on the phone."
+  "linkNotOpened": "This link does not open on the phone.",
+  "filterForked": "Forks",
+  "filterArchived": "Archived",
+  "archive": "Archive",
+  "unarchive": "Take back",
+  "chatArchived": "Chat archived",
+  "undo": "Undo",
+  "noArchived": "No archived chats",
+  "noArchivedHint": "A chat you archive keeps all that was said and waits here.",
+  "runsWith": "Runs with",
+  "compacted": "The chat up to here was summed up.",
+  "compactedFull": "The context was full, so the chat up to here was summed up.",
+  "summary": "Summary",
+  "compactions": "Times summed up"
 }

@@ -10,7 +10,8 @@ class ChatDetailsViewModel extends ChangeNotifier {
   /// The details of [row]; they start loading at once.
   new(this.row, {required this._chats})
     : _settings = row.settings,
-      _title = row.info.title {
+      _title = row.info.title,
+      _pinned = row.pinned {
     unawaited(load());
   }
 
@@ -21,6 +22,7 @@ class ChatDetailsViewModel extends ChangeNotifier {
 
   SessionSettings _settings;
   String _title;
+  bool _pinned;
   SessionChoices? _choices;
   SessionUsage? _usage;
   bool _refused = false;
@@ -33,6 +35,9 @@ class ChatDetailsViewModel extends ChangeNotifier {
 
   /// The chat's title.
   String get title => _title;
+
+  /// Whether it is kept at the top of the list.
+  bool get pinned => _pinned;
 
   /// What it may run with; null until the host has told.
   SessionChoices? get choices => _choices;
@@ -51,34 +56,8 @@ class ChatDetailsViewModel extends ChangeNotifier {
     ]);
   }
 
-  /// Sets the model; the rest stays.
-  Future<void> setModel(String model) => _configure(
-    SessionSettings(
-      model: model,
-      effort: _settings.effort,
-      mode: _settings.mode,
-    ),
-  );
-
-  /// Sets how hard it thinks; the rest stays.
-  Future<void> setEffort(Effort effort) => _configure(
-    SessionSettings(
-      model: _settings.model,
-      effort: effort,
-      mode: _settings.mode,
-    ),
-  );
-
-  /// Sets what it may do without asking; the rest stays.
-  Future<void> setMode(Mode mode) => _configure(
-    SessionSettings(
-      model: _settings.model,
-      effort: _settings.effort,
-      mode: mode,
-    ),
-  );
-
-  Future<void> _configure(SessionSettings settings) => _act(() async {
+  /// Sets what the next turns run with.
+  Future<void> configure(SessionSettings settings) => _act(() async {
     _settings = await _chats.configure(_id, settings);
   });
 
@@ -87,6 +66,19 @@ class ChatDetailsViewModel extends ChangeNotifier {
     await _chats.rename(_id, title);
     _title = title;
   });
+
+  /// Keeps it at the top of the list, or not.
+  Future<void> pin({required bool pinned}) => _act(() async {
+    await _chats.pin(_id, pinned: pinned);
+    _pinned = pinned;
+  });
+
+  /// Puts the chat away, or takes it back when it is; false when it did not
+  /// work.
+  Future<bool> archive() async {
+    await _act(() => _chats.archive(_id, archived: !row.archived));
+    return !_refused;
+  }
 
   /// Opens a chat called [title] that goes on from this one; null when it did
   /// not work.

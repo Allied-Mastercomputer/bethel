@@ -5,6 +5,7 @@ import 'package:allied_harness/src/chats/view_models/chat_view_model.dart';
 import 'package:allied_harness/src/chats/widgets/chat_details_sheet.dart';
 import 'package:allied_harness/src/chats/widgets/chats_config.dart';
 import 'package:allied_harness/src/chats/widgets/dock/chat_dock.dart';
+import 'package:allied_harness/src/chats/widgets/transcript/answer_links.dart';
 import 'package:allied_harness/src/chats/widgets/transcript/transcript_view.dart';
 import 'package:allied_harness/src/l10n/harness_localizations.dart';
 import 'package:allied_harness_api/allied_harness_api.dart' hide RunStatus;
@@ -53,8 +54,8 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   bool _linkFailed = false;
 
-  Future<void> _openLink(String address) async {
-    final opened = await widget.config.openLink(address);
+  Future<void> _openLink(AnswerLinks links, String address) async {
+    final opened = await links.open(context, address);
     if (mounted && !opened) setState(() => _linkFailed = true);
   }
 
@@ -63,8 +64,11 @@ class _ChatScreenState extends State<ChatScreen> {
     await showBottomSheet<void>(
       context: context,
       closeLabel: HarnessLocalizations.of(context).close,
-      builder: (_) =>
-          ChatDetailsSheet(details: details, onForked: widget.onOpen),
+      builder: (_) => ChatDetailsSheet(
+        details: details,
+        onForked: widget.onOpen,
+        onArchived: widget.onBack,
+      ),
     );
     details.dispose();
   }
@@ -79,6 +83,7 @@ class _ChatScreenState extends State<ChatScreen> {
       final details = row == null
           ? null
           : () => unawaited(_details(context, row));
+      final links = AnswerLinks(config: config, home: row?.workspace);
       final detail = [
         ?place,
         if (chat.waiting > 0)
@@ -122,7 +127,8 @@ class _ChatScreenState extends State<ChatScreen> {
             ? TranscriptView(
                 chat: chat,
                 config: config,
-                onOpenLink: (address) => unawaited(_openLink(address)),
+                links: links,
+                onOpenLink: (address) => unawaited(_openLink(links, address)),
               )
             : chat.lost
             ? EmptyState(title: texts.chatLost, hint: texts.chatLostHint)

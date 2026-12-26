@@ -1,6 +1,8 @@
 import 'package:allied_harness/src/chats/domain/part.dart';
 import 'package:allied_harness/src/chats/domain/transcript_item.dart';
 import 'package:allied_harness/src/chats/widgets/chats_config.dart';
+import 'package:allied_harness/src/chats/widgets/transcript/answer_links.dart';
+import 'package:allied_harness/src/chats/widgets/transcript/compacted_view.dart';
 import 'package:allied_harness/src/l10n/harness_localizations.dart';
 import 'package:allied_harness_api/allied_harness_api.dart' hide RunStatus;
 import 'package:allied_ui/allied_ui.dart';
@@ -12,6 +14,7 @@ class PartView extends StatelessWidget {
   const new({
     required this.item,
     required this.config,
+    required this.links,
     required this.onOpenLink,
     super.key,
   });
@@ -21,6 +24,9 @@ class PartView extends StatelessWidget {
 
   /// The app's words.
   final ChatsConfig config;
+
+  /// Which links open.
+  final AnswerLinks links;
 
   /// Opens the address of a link.
   final ValueChanged<String> onOpenLink;
@@ -40,7 +46,7 @@ class PartView extends StatelessWidget {
             ),
         ],
         child: Markdown(
-          text: text,
+          text: links.shown(context, text),
           streaming: item.live,
           onOpenLink: onOpenLink,
           copyLabel: texts.copy,
@@ -75,6 +81,7 @@ class PartView extends StatelessWidget {
             Message(sender: MessageSender.user, child: Text(answer)),
         ],
       ),
+      final CompactedPart part => CompactedView(part: part),
       NoticePart(:final level, :final text) => Note(
         variant: switch (level) {
           Level.info || Level.unrecognized => NoteVariant.plain,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:allied_harness/src/chats/view_models/new_chat_view_model.dart';
 import 'package:allied_harness/src/chats/widgets/chats_config.dart';
 import 'package:allied_harness/src/chats/widgets/dock/dock_frame.dart';
+import 'package:allied_harness/src/chats/widgets/settings_rows.dart';
 import 'package:allied_harness/src/l10n/harness_localizations.dart';
 import 'package:allied_harness_api/allied_harness_api.dart' hide RunStatus;
 import 'package:allied_ui/allied_ui.dart';
@@ -99,6 +100,15 @@ class _NewChatScreenState extends State<NewChatScreen> {
             Center(child: Spinner(label: texts.loading)),
           if (widget.about.isNotEmpty)
             ListSection(title: texts.about, children: widget.about),
+          ListSection(
+            title: texts.runsWith,
+            children: settingsRows(
+              context,
+              settings: widget.start.settings,
+              choices: widget.start.choices,
+              onChanged: widget.start.configure,
+            ),
+          ),
           if (openings.isEmpty)
             EmptyState(title: texts.newChat, hint: texts.newChatHint)
           else

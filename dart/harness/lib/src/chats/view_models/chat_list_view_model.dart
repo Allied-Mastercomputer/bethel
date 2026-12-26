@@ -37,6 +37,8 @@ class ChatListViewModel extends ChangeNotifier {
   Cursor? _next;
   String _query = '';
   final Set<ChatFilter> _filters = {};
+  bool _archived = false;
+  SessionRow? _putAway;
   bool _loading = true;
   bool _failed = false;
   bool _refused = false;
@@ -70,6 +72,12 @@ class ChatListViewModel extends ChangeNotifier {
   /// Whether the person narrowed the list.
   bool get narrowed => _query.isNotEmpty || _filters.isNotEmpty;
 
+  /// Whether the archived chats are shown in place of the others.
+  bool get archived => _archived;
+
+  /// The chat that was archived last, to take it back at once.
+  SessionRow? get putAway => _putAway;
+
   /// Whether [filter] is on.
   bool isOn(ChatFilter filter) => _filters.contains(filter);
 
@@ -81,6 +89,14 @@ class ChatListViewModel extends ChangeNotifier {
       _filters.remove(filter);
     }
     _tell();
+  }
+
+  /// Shows the archived chats, or the others again.
+  void showArchived({required bool on}) {
+    _archived = on;
+    _rows = const [];
+    _next = null;
+    unawaited(load());
   }
 
   /// Searches for [text] once the person stops typing.
@@ -108,6 +124,7 @@ class ChatListViewModel extends ChangeNotifier {
         final page = await _chats.list(
           query: _query.isEmpty ? null : _query,
           cursor: next,
+          archived: _archived,
         );
         if (run != _run) return;
         rows.addAll(page.items);
@@ -127,6 +144,26 @@ class ChatListViewModel extends ChangeNotifier {
   /// Pins [row], or lets it go.
   Future<void> pin(SessionRow row) =>
       _act(() => _chats.pin(row.info.id, pinned: !row.pinned));
+
+  /// Puts [row] away, or takes it back when it is.
+  Future<void> archive(SessionRow row) => _act(() async {
+    await _chats.archive(row.info.id, archived: !row.archived);
+    _putAway = row.archived ? null : row;
+  });
+
+  /// Takes back the chat that was archived last.
+  Future<void> undoArchive() async {
+    final row = _putAway;
+    if (row == null) return;
+    forgetArchive();
+    await _act(() => _chats.archive(row.info.id, archived: false));
+  }
+
+  /// The time to take it back at once is over.
+  void forgetArchive() {
+    _putAway = null;
+    _tell();
+  }
 
   /// Removes [row] with all that was said.
   Future<void> delete(SessionRow row) => _act(() => _chats.delete(row.info.id));

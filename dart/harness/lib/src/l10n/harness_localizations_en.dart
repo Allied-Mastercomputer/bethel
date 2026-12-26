@@ -581,4 +581,45 @@ class HarnessLocalizationsEn extends HarnessLocalizations {
 
   @override
   String get linkNotOpened => 'This link does not open on the phone.';
+
+  @override
+  String get filterForked => 'Forks';
+
+  @override
+  String get filterArchived => 'Archived';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get unarchive => 'Take back';
+
+  @override
+  String get chatArchived => 'Chat archived';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get noArchived => 'No archived chats';
+
+  @override
+  String get noArchivedHint =>
+      'A chat you archive keeps all that was said and waits here.';
+
+  @override
+  String get runsWith => 'Runs with';
+
+  @override
+  String get compacted => 'The chat up to here was summed up.';
+
+  @override
+  String get compactedFull =>
+      'The context was full, so the chat up to here was summed up.';
+
+  @override
+  String get summary => 'Summary';
+
+  @override
+  String get compactions => 'Times summed up';
 }

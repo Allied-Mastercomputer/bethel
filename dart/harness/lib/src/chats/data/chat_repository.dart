@@ -8,14 +8,24 @@ typedef ChatsConnector = ChatRepository Function(Remote client);
 /// The chats of the host. Each call throws an `ApiException` when it fails.
 abstract interface class ChatRepository {
   /// The chats, the pinned first and then the latest changed: those whose title
-  /// fits [query], a page from [cursor].
-  Future<PageForSessionRow> list({String? query, Cursor? cursor});
+  /// fits [query], a page from [cursor]. The [archived] ones are a list of
+  /// their own.
+  Future<PageForSessionRow> list({
+    String? query,
+    Cursor? cursor,
+    bool archived = false,
+  });
 
   /// Tells that a chat of the list changed, whoever changed it.
   Stream<void> get changes;
 
-  /// Opens an idle chat called [title].
-  Future<SessionRow> open(String title);
+  /// Opens an idle chat called [title] that works in [workspace], or in none.
+  /// Its first turn runs with [settings], or with what the host picks.
+  Future<SessionRow> open(
+    String title, {
+    WorkspaceId? workspace,
+    SessionSettings? settings,
+  });
 
   /// The chat [id] now, and again after each change. After a lost connection it
   /// begins anew with all that was said.
@@ -62,6 +72,10 @@ abstract interface class ChatRepository {
   /// The models, efforts and modes the chat may run with.
   Future<SessionChoices> choices(SessionId id);
 
+  /// The same for a chat that is not there yet and will work in [workspace], or
+  /// in none.
+  Future<SessionChoices> choicesForNew({WorkspaceId? workspace});
+
   /// Sets what the next turns run with.
   Future<SessionSettings> configure(SessionId id, SessionSettings settings);
 
@@ -76,6 +90,10 @@ abstract interface class ChatRepository {
 
   /// Keeps the chat at the top of the list, or not.
   Future<void> pin(SessionId id, {required bool pinned});
+
+  /// Puts the chat away, or takes it back into the list. It keeps all that was
+  /// said, and its next prompt takes it back by itself.
+  Future<void> archive(SessionId id, {required bool archived});
 
   /// Marks the chat read or unread.
   Future<void> mark(SessionId id, {required bool unread});
