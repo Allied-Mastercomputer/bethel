@@ -10,20 +10,10 @@ class Fingerprint extends StatelessWidget {
   /// The key.
   final HostKey hostKey;
 
-  String get _grouped {
-    final [kind, ...rest] = hostKey.fingerprint.split(':');
-    final value = rest.join(':');
-    final groups = [
-      for (var i = 0; i < value.length; i += 4)
-        value.substring(i, (i + 4).clamp(0, value.length)),
-    ];
-    return '$kind:${groups.join(' ')}';
-  }
-
   @override
   Widget build(BuildContext context) => Card(
     child: Text(
-      '${hostKey.type}\n$_grouped',
+      '${hostKey.type}\n${hostKey.grouped}',
       semanticsLabel: hostKey.toString(),
       style: AlliedType.copy13Mono,
     ),

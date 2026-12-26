@@ -47,8 +47,8 @@ class FailureCard extends StatelessWidget {
           ),
           if (actions.isNotEmpty)
             Wrap(
-              spacing: AlliedPhone.touchGap,
-              runSpacing: AlliedPhone.touchGap,
+              spacing: AlliedMobile.touchGap,
+              runSpacing: AlliedMobile.touchGap,
               children: actions,
             ),
         ],

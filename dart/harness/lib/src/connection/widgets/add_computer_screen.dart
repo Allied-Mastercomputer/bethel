@@ -89,7 +89,7 @@ class _AddComputerScreenState extends State<AddComputerScreen> {
       );
       return Screen(
         label: texts.addTitle,
-        padding: const EdgeInsets.all(AlliedPhone.marginCompact),
+        padding: const EdgeInsets.all(AlliedMobile.marginCompact),
         top: ScreenHeader(
           title: texts.addTitle,
           large: widget.onLeave == null,
