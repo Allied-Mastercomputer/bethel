@@ -30,6 +30,10 @@ export const keys = {
     reviews: () => ["project", "review"] as const,
     review: (project: string) => ["project", "review", project] as const,
   },
+  run: {
+    all: () => ["run"] as const,
+    list: (workspace: string) => ["run", "list", workspace] as const,
+  },
   search: {
     all: () => ["search"] as const,
     query: (workspace: string, query: string, kinds: readonly string[]) => ["search", workspace, query, kinds] as const,

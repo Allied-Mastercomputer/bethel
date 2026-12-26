@@ -9,6 +9,7 @@ import { transcript } from "./vi/transcript";
 import { composer } from "./vi/composer";
 import { chips } from "./vi/chips";
 import { palette } from "./vi/palette";
+import { runs } from "./vi/runs";
 
 /** The harness's Vietnamese messages, part by part as in English. */
 export const vi = {
@@ -22,4 +23,5 @@ export const vi = {
   ...composer,
   ...chips,
   ...palette,
+  ...runs,
 } as const satisfies HarnessMessages;

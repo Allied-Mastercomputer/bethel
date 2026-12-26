@@ -10,6 +10,8 @@ export type Change = Streams["harness/changes/follow"]["item"]["change"];
 /** The harness's own queries a change makes stale. */
 function staleAfter(change: Change): readonly QueryKey[] {
   switch (change.type) {
+    case "run":
+      return [keys.run.all()];
     case "session":
     case "session_gone":
       return [keys.session.lists()];

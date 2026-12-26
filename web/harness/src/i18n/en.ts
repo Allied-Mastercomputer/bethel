@@ -8,6 +8,7 @@ import { transcript } from "./en/transcript";
 import { composer } from "./en/composer";
 import { chips } from "./en/chips";
 import { palette } from "./en/palette";
+import { runs } from "./en/runs";
 
 /** The harness's English messages; an app spreads them into its own table and may override any of them. */
 export const en = {
@@ -21,4 +22,5 @@ export const en = {
   ...composer,
   ...chips,
   ...palette,
+  ...runs,
 } as const;
