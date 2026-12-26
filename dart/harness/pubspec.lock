@@ -19,20 +19,20 @@ packages:
     dependency: transitive
     description:
       path: "design/flutter/tokens"
-      ref: ccc8c03c00ac2ad1e3f6c725447bc3f868db7b5a
-      resolved-ref: ccc8c03c00ac2ad1e3f6c725447bc3f868db7b5a
+      ref: b258be73d0f6119727bf35c76922e9b38856f8bd
+      resolved-ref: b258be73d0f6119727bf35c76922e9b38856f8bd
       url: "https://github.com/Allied-Mastercomputer/roselle.git"
     source: git
-    version: "0.16.0"
+    version: "0.17.0"
   allied_ui:
     dependency: "direct main"
     description:
       path: "design/flutter/ui"
-      ref: "v0.16.0"
-      resolved-ref: ccc8c03c00ac2ad1e3f6c725447bc3f868db7b5a
+      ref: "v0.17.0"
+      resolved-ref: b258be73d0f6119727bf35c76922e9b38856f8bd
       url: "https://github.com/Allied-Mastercomputer/roselle.git"
     source: git
-    version: "0.16.0"
+    version: "0.17.0"
   args:
     dependency: transitive
     description:
