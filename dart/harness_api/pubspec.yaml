@@ -1,0 +1,16 @@
+name: allied_harness_api
+description: The types and calls of the groups every harness API has, generated from their contract.
+version: 0.1.0
+repository: https://github.com/Allied-Mastercomputer/bethel
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  allied_remote:
+    path: ../remote
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.26.0

@@ -18,6 +18,7 @@ let
       ../taplo.toml
       ../rust-toolchain.toml
       ../crates
+      ../dart/harness_api
       ../web
     ];
   };
@@ -136,6 +137,52 @@ in
     };
   };
 
+  # the Dart packages (dart/remote by hand, dart/harness_api from the contract): their format, the analyzer with every
+  # finding an error, and their tests, among them that the generated types keep the fixtures of web/harness as they are.
+  # Their packages are those of the lock files, fetched by hash
+  dart =
+    let
+      packages = [ "remote" "harness_api" ];
+      each = script: lib.concatMapStrings (package: ''
+        (cd dart/${package}
+        ${script})
+      '') packages;
+      src = lib.fileset.toSource {
+        inherit root;
+        fileset = lib.fileset.unions [ ../dart ../web/harness/fixtures ];
+      };
+      copied = ''
+        cp -r ${src} work
+        chmod -R u+w work
+        cd work
+        export HOME=$TMPDIR PUB_CACHE=$TMPDIR/pub
+      '';
+      pub = pkgs.runCommand "${name}-dart-packages"
+        {
+          nativeBuildInputs = [ pkgs.dart pkgs.cacert ];
+          outputHashMode = "recursive";
+          outputHash = "sha256-MuvQnijdXWc42oB46PjF+lvKCwyVNcmUOUGfCWA2vEc=";
+        } ''
+        ${copied}
+        ${each "dart pub get --enforce-lockfile"}
+        # what is there without the times and lists of this fetch
+        rm -rf $PUB_CACHE/hosted/*/.cache $PUB_CACHE/active_roots $PUB_CACHE/log $PUB_CACHE/README.md
+        mv $PUB_CACHE $out
+      '';
+    in
+    pkgs.runCommand "${name}-check-dart" { nativeBuildInputs = [ pkgs.dart ]; } ''
+      ${copied}
+      cp -r ${pub} $PUB_CACHE
+      chmod -R u+w $PUB_CACHE
+      ${each ''
+        dart pub get --offline --enforce-lockfile
+        dart format --output=none --set-exit-if-changed .
+        dart analyze --fatal-infos .
+        dart test
+      ''}
+      touch $out
+    '';
+
   taplo = pkgs.runCommand "${name}-check-taplo" { nativeBuildInputs = [ pkgs.taplo ]; } ''
     cd ${src}
     taplo fmt --check
@@ -144,7 +191,7 @@ in
 
   # a shared crate names no application: no NYXORA crate, command or variable in code, tests or snapshots
   names = pkgs.runCommand "${name}-check-names" { } ''
-    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../web}; then
+    if grep -rnIiE 'nyxora|\bnyx\b|NYX_' ${../crates} ${../dart} ${../web}; then
       echo "a shared crate names an application (above)"
       exit 1
     fi

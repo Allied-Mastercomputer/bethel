@@ -1,0 +1,25 @@
+[package]
+name = "am-harness-api"
+description = "Every shared group of a harness API together, over the plain parts: what a client that knows no harness is generated from"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+am-changes-api = { path = "../am-changes-api" }
+am-model-api = { path = "../am-model-api" }
+am-project-api = { path = "../am-project-api" }
+am-remote = { path = "../am-remote", features = ["ts"] }
+am-run-api = { path = "../am-run-api" }
+am-search-api = { path = "../am-search-api" }
+am-session-api = { path = "../am-session-api" }
+am-settings-api = { path = "../am-settings-api" }
+am-system-api = { path = "../am-system-api" }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

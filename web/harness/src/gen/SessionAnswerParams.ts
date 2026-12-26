@@ -8,6 +8,7 @@ import type { SessionId } from "./SessionId.ts";
  */
 export type SessionAnswerParams = { request_id: RequestId, session: SessionId, question: QuestionId, 
 /**
- * The answer: one of the options as it was offered, or free text.
+ * The answer: one of the options as it was offered, or free text. An empty text skips the question: the agent goes on
+ * without an answer.
  */
 text: string, };

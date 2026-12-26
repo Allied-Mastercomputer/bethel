@@ -4,7 +4,8 @@
 //! and the [`Catalog`] that lists them and derives the published documents: the `OpenAPI` document of the unary
 //! methods, the JSON Schemas, the fixtures and a page to read them in. [`host`] dispatches calls and streams by name
 //! to the application's handlers. [`common`] holds the types every group shares (request ids, moments, paging). With
-//! the `ts` feature, `ts` writes the TypeScript bindings too, and `published` keeps the generated files current.
+//! the `ts` feature, `ts` writes the TypeScript bindings and `dart` the Dart ones too, and `published` keeps the generated
+//! files current.
 //!
 //! Each method carries its documentation: its text, its [`Group`] with the owner and the place of the code, and its
 //! errors ([`ErrorDoc`]). A group every harness mounts is shared, and its names start with `harness/`; the other
@@ -12,6 +13,8 @@
 
 mod catalog;
 pub mod common;
+#[cfg(feature = "ts")]
+pub mod dart;
 mod doc;
 mod envelope;
 mod error;

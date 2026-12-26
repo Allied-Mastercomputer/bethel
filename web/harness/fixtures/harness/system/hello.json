@@ -1,0 +1,16 @@
+{
+  "examples": [
+    {
+      "args": {},
+      "name": "hello",
+      "result": {
+        "ok": {
+          "app": "notes",
+          "protocol": 2,
+          "version": "1.0.0"
+        }
+      }
+    }
+  ],
+  "method": "harness/system/hello"
+}

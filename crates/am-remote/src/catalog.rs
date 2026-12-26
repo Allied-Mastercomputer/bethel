@@ -340,6 +340,23 @@ impl Catalog {
         JsonSchemas { methods, streams }
     }
 
+    /// What a client needs of the contract: every method and stream with its text and types, and the definitions they use.
+    #[cfg(feature = "ts")]
+    pub(crate) fn surface(&self) -> crate::dart::Surface {
+        let mut generator = SchemaSettings::draft2020_12().into_generator();
+        let mut calls = Vec::new();
+        for entry in self.methods.values() {
+            let types = (entry.types)(&mut generator).map(Schema::to_value);
+            calls.push(((entry.doc)(), types.to_vec()));
+        }
+        for entry in self.streams.values() {
+            let types = (entry.types)(&mut generator).map(Schema::to_value);
+            calls.push(((entry.doc)(), types.to_vec()));
+        }
+        calls.sort_by_key(|(entry, _)| entry.name);
+        crate::dart::Surface { definitions: generator.take_definitions(true), calls }
+    }
+
     /// The fixture of every method ([`MethodFixture`]) and stream ([`StreamFixture`]), by name.
     ///
     /// # Errors

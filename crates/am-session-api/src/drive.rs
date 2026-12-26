@@ -47,7 +47,8 @@ pub struct SessionAnswerParams {
     pub request_id: RequestId,
     pub session: SessionId,
     pub question: QuestionId,
-    /// The answer: one of the options as it was offered, or free text.
+    /// The answer: one of the options as it was offered, or free text. An empty text skips the question: the agent goes on
+    /// without an answer.
     pub text: String,
 }
 

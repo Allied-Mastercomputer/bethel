@@ -1,32 +1,24 @@
-//! The generated parts of `web/harness` (`src/gen`: the TypeScript types and the method table of the groups its screens
-//! use: sessions, models, projects, settings, runs, changes, the search and the logs, with nothing of a harness's own beside them;
-//! `fixtures`: their examples) are what the contract crates make today.
-//! `AM_HARNESS_WEB_BLESS=1` rewrites them (and drops the files no longer made); read the diff before committing it.
+//! The generated parts of `web/harness` (`src/gen`: the TypeScript types and the method table of the shared groups, with
+//! nothing of a harness's own beside them; `fixtures`: their examples) and of `dart/harness_api` (its types and calls) are
+//! what the contract crates make today.
+//! `AM_HARNESS_BLESS=1` rewrites them (and drops the files no longer made); read the diff before committing it.
 
 #![allow(clippy::unwrap_used, reason = "tests")]
 
 use am_model_api::ModelErrorCode;
 use am_project_api::ProjectErrorCode;
 use am_remote::{
+    dart::DartPackage,
     published::{ts_config, Published},
-    ts::{Bindings, Register},
-    Catalog, ErrorCode,
+    ts::Bindings,
+    ErrorCode,
 };
 use am_run_api::RunErrorCode;
 use am_session_api::SessionErrorCode;
 use am_settings_api::SettingsErrorCode;
 use std::path::Path;
 
-const BLESS: &str = "AM_HARNESS_WEB_BLESS";
-
-fn register<R: Register>(registry: R) -> R {
-    let registry = am_model_api::register(am_session_api::register(registry));
-    let registry = am_settings_api::register(am_project_api::register(registry));
-    let registry = am_run_api::register::<am_run_api::Plain, _>(registry);
-    let registry = am_changes_api::register::<am_changes_api::PlainChanges, _>(registry);
-    let registry = am_search_api::register::<am_search_api::PlainKind, _>(registry);
-    am_system_api::register_logs::<am_system_api::PlainLog, _>(registry)
-}
+const BLESS: &str = "AM_HARNESS_BLESS";
 
 /// `<name>.ts`: the codes the methods of a group add to the wire's own, as a string union.
 fn error_codes(name: &str, group: &str, codes: impl IntoIterator<Item = ErrorCode>) -> String {
@@ -41,9 +33,9 @@ fn error_codes(name: &str, group: &str, codes: impl IntoIterator<Item = ErrorCod
 #[test]
 fn the_web_harness_files_are_current() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../web/harness");
-    let types = register(Bindings::new()).files(&ts_config()).unwrap();
+    let types = am_harness_api::register(Bindings::new()).files(&ts_config()).unwrap();
     let published = Published::new(&["fixtures", "src/gen"])
-        .fixtures(&register(Catalog::new()))
+        .fixtures(&am_harness_api::catalog())
         .unwrap()
         .folder("src/gen", types)
         .file(
@@ -63,14 +55,28 @@ fn the_web_harness_files_are_current() {
             error_codes("SettingsErrorCode", "settings", SettingsErrorCode::ALL.map(SettingsErrorCode::code)),
         )
         .file("src/gen/RunErrorCode.ts", error_codes("RunErrorCode", "run", RunErrorCode::ALL.map(RunErrorCode::code)));
+    current(&published, &root);
+}
+
+#[test]
+fn the_dart_harness_files_are_current() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../dart/harness_api");
+    let package = DartPackage { name: "allied_harness_api", api: "HarnessApi", shared: None };
+    let files = am_remote::dart::files(&am_harness_api::catalog(), package).unwrap();
+    let published = Published::new(&["lib", "test/fixture_types.dart"]).folder("", files);
+    current(&published, &root);
+}
+
+/// Checks the files under `root`, or writes them when asked to.
+fn current(published: &Published, root: &Path) {
     if std::env::var_os(BLESS).is_some() {
-        published.write(&root).unwrap();
+        published.write(root).unwrap();
         return;
     }
-    let problems = published.differences(&root).unwrap();
+    let problems = published.differences(root).unwrap();
     assert!(
         problems.is_empty(),
-        "{}\nregenerate: {BLESS}=1 cargo test -p am-model-api --test web",
+        "{}\nregenerate: {BLESS}=1 cargo test -p am-harness-api --test generated",
         problems.join("\n")
     );
 }

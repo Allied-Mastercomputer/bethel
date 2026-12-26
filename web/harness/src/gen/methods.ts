@@ -3,6 +3,8 @@ import type { Accepted } from "./Accepted.ts";
 import type { ChangeItem } from "./ChangeItem.ts";
 import type { ChangeNothing } from "./ChangeNothing.ts";
 import type { ChangesFollowParams } from "./ChangesFollowParams.ts";
+import type { HelloParams } from "./HelloParams.ts";
+import type { HelloReply } from "./HelloReply.ts";
 import type { Kind } from "./Kind.ts";
 import type { LogItem } from "./LogItem.ts";
 import type { LogParams } from "./LogParams.ts";
@@ -198,6 +200,8 @@ export type Methods = {
   "harness/settings/get": { params: SettingsReadParams; result: SettingsView };
   /** Changes settings in one layer: sets them, or resets them so that the layer below holds again. */
   "harness/settings/set": { params: SettingsChangeParams; result: SettingsChanged };
+  /** Tells who answers. */
+  "harness/system/hello": { params: HelloParams; result: HelloReply };
 };
 
 /** What each unary method does: a query, or a command with its risk. */
@@ -254,6 +258,7 @@ export const METHODS = {
   "harness/session/usage": { kind: "query" },
   "harness/settings/get": { kind: "query" },
   "harness/settings/set": { kind: "command", risk: "plain" },
+  "harness/system/hello": { kind: "query" },
 } as const satisfies { readonly [M in keyof Methods]: Kind };
 
 /** The streams by name: their params, their items and what the client may send. */

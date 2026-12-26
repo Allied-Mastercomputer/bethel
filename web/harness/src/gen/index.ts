@@ -18,6 +18,8 @@ export type * from "./Ending.ts";
 export type * from "./ErrorCode.ts";
 export type * from "./Example.ts";
 export type * from "./GatedSetting.ts";
+export type * from "./HelloParams.ts";
+export type * from "./HelloReply.ts";
 export type * from "./HostChange.ts";
 export type * from "./Kind.ts";
 export type * from "./Level.ts";

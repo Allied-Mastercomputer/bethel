@@ -57,6 +57,7 @@ import harnessSessionRevert from "./harness/session/revert.json" with { type: "j
 import harnessSessionUsage from "./harness/session/usage.json" with { type: "json" };
 import harnessSettingsGet from "./harness/settings/get.json" with { type: "json" };
 import harnessSettingsSet from "./harness/settings/set.json" with { type: "json" };
+import harnessSystemHello from "./harness/system/hello.json" with { type: "json" };
 import harnessSystemLogs from "./harness/system/logs.json" with { type: "json" };
 
 /** The fixture of every unary method, typed by its params and result. */
@@ -123,6 +124,7 @@ export const methodFixtures = {
   "harness/session/usage": harnessSessionUsage,
   "harness/settings/get": harnessSettingsGet,
   "harness/settings/set": harnessSettingsSet,
+  "harness/system/hello": harnessSystemHello,
 } satisfies Record<keyof Methods, unknown> as unknown as MethodFixtures;
 
 /** The fixture of every stream, by name. */
