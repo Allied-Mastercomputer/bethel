@@ -61,7 +61,10 @@ class PartView extends StatelessWidget {
         spacing: AlliedDensity.stackGap,
         children: [
           Message(sender: MessageSender.assistant, child: Text(text)),
-          Message(sender: MessageSender.user, child: Text(answer)),
+          if (answer.isEmpty)
+            Note(small: true, child: Text(texts.youSkipped))
+          else
+            Message(sender: MessageSender.user, child: Text(answer)),
         ],
       ),
       NoticePart(:final level, :final text) => Note(

@@ -1051,6 +1051,18 @@ abstract class HarnessLocalizations {
   /// In en, this message translates to:
   /// **'About'**
   String get about;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @youSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'You skipped this question.'**
+  String get youSkipped;
 }
 
 class _HarnessLocalizationsDelegate

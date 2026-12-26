@@ -158,5 +158,7 @@
   "chatName": "Tên",
   "newChatHint": "Cuộc trò chuyện được lưu khi bạn gửi tin đầu tiên.",
   "beginWith": "Bắt đầu với",
-  "about": "Về"
+  "about": "Về",
+  "skip": "Bỏ qua",
+  "youSkipped": "Bạn đã bỏ qua câu hỏi này."
 }

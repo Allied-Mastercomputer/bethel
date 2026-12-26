@@ -364,5 +364,7 @@
   "chatName": "Name",
   "newChatHint": "The chat is kept once you send something.",
   "beginWith": "Begin with",
-  "about": "About"
+  "about": "About",
+  "skip": "Skip",
+  "youSkipped": "You skipped this question."
 }

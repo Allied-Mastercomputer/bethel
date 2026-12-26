@@ -550,4 +550,10 @@ class HarnessLocalizationsVi extends HarnessLocalizations {
 
   @override
   String get about => 'Về';
+
+  @override
+  String get skip => 'Bỏ qua';
+
+  @override
+  String get youSkipped => 'Bạn đã bỏ qua câu hỏi này.';
 }

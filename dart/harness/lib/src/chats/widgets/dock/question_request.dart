@@ -54,6 +54,14 @@ class _QuestionRequestState extends State<QuestionRequest> {
             );
           },
         ),
+        // an empty answer: the agent goes on without one
+        Button(
+          variant: ButtonVariant.ghost,
+          onPressed: widget.chat.isAnswering(widget.part)
+              ? null
+              : () => unawaited(widget.chat.answer(widget.part, '')),
+          child: Text(texts.skip),
+        ),
       ],
       children: [
         Text(text),

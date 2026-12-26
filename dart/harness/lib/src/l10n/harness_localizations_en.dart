@@ -572,4 +572,10 @@ class HarnessLocalizationsEn extends HarnessLocalizations {
 
   @override
   String get about => 'About';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get youSkipped => 'You skipped this question.';
 }

@@ -147,6 +147,26 @@ void main() {
     expect(chats.asked, contains('answer s 4 The child'));
   });
 
+  testWidgets('a question that is skipped gets an empty answer', (
+    tester,
+  ) async {
+    await show(tester, const [
+      SessionEventPrompt(text: 'go'),
+      SessionEventQuestion(id: QuestionId(4), text: 'Who?', options: []),
+      SessionEventState(state: SessionState.waiting),
+    ]);
+    await tester.tap(find.text('Skip'));
+    await rest(tester);
+    expect(chats.asked, contains('answer s 4 '));
+    talk.tell(const [
+      SessionEventAnswered(id: QuestionId(4), text: ''),
+      _running,
+    ]);
+    await rest(tester);
+    expect(find.text('You skipped this question.'), findsOneWidget);
+    expect(find.byType(Composer), findsOneWidget);
+  });
+
   testWidgets('a long press on send asks how', (tester) async {
     await show(tester, const [SessionEventPrompt(text: 'go'), _running]);
     await tester.enterText(find.byType(EditableText), 'wait');
